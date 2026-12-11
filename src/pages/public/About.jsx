@@ -1,6 +1,10 @@
 import React from "react";
 import { Link } from "react-router";
-import { Target, Eye, HeartHandshake, Landmark, MapPin, Users, FileCheck2, ShieldCheck } from "lucide-react";
+import {
+  Target, Eye, HeartHandshake, Landmark, MapPin, Users, FileCheck2, ShieldCheck,
+  Leaf, Waves, Castle, Mountain, UtensilsCrossed, Sun, Ship, Camera, Flower2,
+  BookOpen, Anchor, Ruler,
+} from "lucide-react";
 import { district, adminTeam, talukas } from "../../data/district";
 import { SectionHeading, Avatar } from "../../components/ui";
 
@@ -8,7 +12,7 @@ const values = [
   { icon: Target, title: "Time-bound Redressal", text: "Every complaint carries a service-level timeline of 7–21 days, enforced by automatic escalation." },
   { icon: Eye, title: "Total Transparency", text: "Citizens see the same live timeline as officers: remarks, dates and action taken at every stage." },
   { icon: HeartHandshake, title: "Citizen First", text: "Free for all, accessible in simple language, and supported by taluka help counters and CSCs." },
-  { icon: ShieldCheck, title: "Data Protection", text: "Personal details are used only for redressal. Public listings always mask contact information." },
+  { icon: ShieldCheck, title: "Data Protection", text: "Personal details are used only for redressal. Complaint data is never listed publicly." },
 ];
 
 const stats = [
@@ -16,6 +20,63 @@ const stats = [
   { icon: Users, label: "Departments onboard", value: "10+" },
   { icon: FileCheck2, label: "Complaints resolved", value: "2,800+" },
   { icon: MapPin, label: "Gram Panchayats", value: "800+" },
+];
+
+const districtFacts = [
+  { icon: Ruler, label: "Area", value: "8,208 km²" },
+  { icon: Landmark, label: "District HQ", value: "Ratnagiri" },
+  { icon: MapPin, label: "Talukas", value: "9" },
+  { icon: Waves, label: "Coastline", value: "220 km" },
+  { icon: Users, label: "Population", value: "1.6 million+" },
+  { icon: Anchor, label: "Division", value: "Konkan" },
+];
+
+const famousFor = [
+  {
+    icon: Leaf,
+    title: "Alphonso (Hapus) Mango",
+    text: "Ratnagiri's GI-tagged Alphonso mango is called the king of mangoes, exported across the world every summer from the orchards of Devgad, Rajapur and Sangameshwar.",
+  },
+  {
+    icon: Flower2,
+    title: "Cashew & Kokum",
+    text: "Cashew processing and kokum cultivation are part of everyday Konkan life. Kokum sherbat and sol kadhi are famous coolers enjoyed far beyond the district.",
+  },
+  {
+    icon: Waves,
+    title: "Konkan Beaches",
+    text: "From Ganpatipule and Bhatye to Velneshwar and Guhagar, the district has some of Maharashtra's cleanest and most scenic beaches along the Arabian Sea.",
+  },
+  {
+    icon: Castle,
+    title: "Sea Forts & Heritage",
+    text: "Ratnadurg, Jaigad, Bankot and Sumargad stand guard over the coast, echoing the naval legacy of Shivaji Maharaj and the Maratha empire.",
+  },
+  {
+    icon: UtensilsCrossed,
+    title: "Konkan Cuisine",
+    text: "Kombdi vade, sol kadhi, modak, amboli and fresh seafood make Ratnagiri's cuisine one of the most loved in Maharashtra.",
+  },
+  {
+    icon: Sun,
+    title: "Temples & Spirituality",
+    text: "The Swayambhu Ganpati at Ganpatipule, the cave shrine of Marleshwar, Pawas and Kunkeshwar draw lakhs of devotees and travellers every year.",
+  },
+];
+
+const places = [
+  { icon: Sun, name: "Ganpatipule", text: "Swayambhu Ganpati temple set right on a pristine beach; one of India's most revered coastal shrines." },
+  { icon: Castle, name: "Ratnadurg Fort", text: "Sea fort with a lighthouse and sweeping views of the Arabian Sea, home to the Bhagwati temple." },
+  { icon: Anchor, name: "Jaigad Fort", text: "Dramatic sea fort at the Shastri river estuary, with a lighthouse and beautiful backwaters." },
+  { icon: Mountain, name: "Marleshwar", text: "Cave temple of Lord Shiva reached through the hills, with a scenic waterfall popular in the monsoon." },
+  { icon: Flower2, name: "Pawas", text: "Serene ashram of Swami Swaroopanand, a major spiritual centre of the Konkan." },
+  { icon: Waves, name: "Bhatye Beach", text: "A long, quiet stretch of flat golden sand close to Ratnagiri city, loved by morning walkers." },
+  { icon: Sun, name: "Kunkeshwar", text: "Ancient Shiva temple beside a pristine beach in Devgad taluka, famous for its peace and sunsets." },
+  { icon: Landmark, name: "Thibaw Palace", text: "Heritage residence of Thibaw, the exiled last king of Burma, who lived in Ratnagiri." },
+  { icon: Camera, name: "Velneshwar", text: "Calm coconut-grove beach with an old Shiva temple, perfect for a quiet weekend." },
+  { icon: Waves, name: "Guhagar", text: "Known for its long virgin beach, coconut plantations and the ancient Vyadeshwar temple." },
+  { icon: BookOpen, name: "Tilak Ali Museum", text: "The ancestral home of freedom fighter Lokmanya Tilak in Ratnagiri city, now a memorial museum." },
+  { icon: Ship, name: "Anjarle", text: "The Kadyawarcha Ganpati temple stands on a hillock by the beach, with panoramic sea views." },
 ];
 
 export default function About() {
@@ -54,7 +115,7 @@ export default function About() {
               </p>
               <p>
                 The platform supports online filing, counter-assisted filing at taluka help desks and
-                Common Service Centres, and public tracking with complaint ID and mobile OTP.
+                Common Service Centres, and private tracking with complaint ID and mobile OTP.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -95,11 +156,92 @@ export default function About() {
         </div>
       </section>
 
-      {/* Geography */}
+      {/* Know Ratnagiri */}
       <section className="container-x py-16">
+        <div className="grid items-start gap-12 lg:grid-cols-[1.15fr_.85fr]">
+          <div>
+            <SectionHeading center={false} kicker="Know your district" title="Ratnagiri: the jewel of the Konkan" />
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-600">
+              <p>
+                Ratnagiri is a coastal district in the Konkan division of Maharashtra, tucked between
+                the green ridges of the Sahyadri hills and the blue waters of the Arabian Sea. Its nine
+                talukas, from Guhagar in the north to Rajapur in the south, are threaded together by
+                rivers, mango orchards and a 220-kilometre coastline of beaches, creeks and sea forts.
+              </p>
+              <p>
+                The district is world famous for its <b className="text-ink-800">Alphonso (Hapus) mango</b>,
+                as well as cashew, kokum and coconut. Agriculture, fishing, horticulture and trade
+                sustain its rural economy, while its ports and jetties connect the Konkan coast.
+              </p>
+              <p>
+                History stands tall in its sea forts. The last king of Burma, King Thibaw, spent his
+                years of exile here, and freedom fighter Lokmanya Tilak's ancestral home still stands
+                in Ratnagiri city. Spiritual landmarks like Ganpatipule, Marleshwar and Pawas welcome
+                visitors all year round, making tourism a growing part of the district's identity.
+              </p>
+              <p>
+                Rivers such as the Shastri, Vashishti, Savitri and Karli flow west from the Sahyadris
+                to the sea, feeding the rice fields, orchards and villages that make the Konkan one of
+                India's greenest regions.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {districtFacts.map((f) => (
+              <div key={f.label} className="card p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-royal-500 to-royal-700 text-white">
+                  <f.icon size={19} />
+                </div>
+                <p className="mt-3 text-xl font-bold tracking-tight text-ink-900">{f.value}</p>
+                <p className="text-xs font-medium text-ink-500">{f.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Famous for */}
+      <section className="bg-linear-to-b from-card to-royal-50/60 py-16">
+        <div className="container-x">
+          <SectionHeading kicker="Famous things" title="What makes Ratnagiri famous" />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {famousFor.map((f) => (
+              <div key={f.title} className="card p-7 transition-all hover:-translate-y-1 hover:shadow-lift">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-flame-400 to-flame-500 text-white">
+                  <f.icon size={22} />
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-ink-900">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-500">{f.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Places to visit */}
+      <section className="container-x py-16">
+        <SectionHeading kicker="Places to visit" title="Landmarks across the district" />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {places.map((p) => (
+            <div key={p.name} className="card group p-6 transition-all hover:-translate-y-1 hover:shadow-lift">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-royal-50 text-royal-600 transition-transform group-hover:scale-110">
+                  <p.icon size={20} />
+                </div>
+                <h3 className="font-bold text-ink-900">{p.name}</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-ink-500">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Geography */}
+      <section className="container-x pb-16">
         <div className="card overflow-hidden">
           <div className="grid lg:grid-cols-2">
-            <div className="bg-linear-to-br from-royal-700 to-royal-900 p-10 text-white">
+            <div className="bg-linear-to-br from-royal-700 to-royal-900 p-8 text-white sm:p-10">
               <h2 className="text-2xl font-bold">Nine talukas, one connected district</h2>
               <p className="mt-3 leading-relaxed text-royal-100/90">
                 From the beaches of Guhagar and the hills of Mandangad to the mango orchards of
@@ -114,7 +256,7 @@ export default function About() {
                 ))}
               </div>
             </div>
-            <img src="/images/hero-ratnagiri.jpg" alt="Ratnagiri landscape" className="h-full min-h-[340px] w-full object-cover" />
+            <img src="/images/hero-konkan-coast.jpg" alt="Ratnagiri coastline" className="h-full min-h-[300px] w-full object-cover sm:min-h-[340px]" />
           </div>
         </div>
       </section>

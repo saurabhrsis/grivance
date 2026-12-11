@@ -55,7 +55,7 @@ export default function TrackComplaint() {
         </div>
 
         {/* Search card */}
-        <div className="mx-auto mt-9 max-w-2xl rounded-3xl bg-card p-8 shadow-lift">
+        <div className="mx-auto mt-9 max-w-2xl rounded-3xl bg-card p-5 shadow-lift sm:p-8">
           <form onSubmit={search} noValidate>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Complaint ID">
@@ -93,7 +93,7 @@ export default function TrackComplaint() {
         {/* Result */}
         {result && (
           <div className="mx-auto mt-8 max-w-4xl rounded-3xl bg-card shadow-lift overflow-hidden animate-fadeUp">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink-100 bg-linear-to-r from-royal-50 to-sand-50 px-8 py-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink-100 bg-linear-to-r from-royal-50 to-sand-50 px-5 py-5 sm:px-8 sm:py-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-royal-600">{result.id}</p>
                 <h2 className="mt-1 text-xl font-bold text-ink-900">{result.title}</h2>
@@ -107,7 +107,7 @@ export default function TrackComplaint() {
               </div>
             </div>
 
-            <div className="grid gap-8 px-8 py-8 lg:grid-cols-2">
+            <div className="grid gap-8 px-5 py-6 sm:px-8 sm:py-8 lg:grid-cols-2">
               <div>
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-ink-400">Status timeline</h3>
                 <div className="mt-5">

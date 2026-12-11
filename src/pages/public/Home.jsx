@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import {
   FilePlus2, SearchCheck, Building2, PhoneCall, ArrowRight, ShieldCheck,
-  Clock, TrendingUp, Users, MapPin, Star, ChevronRight,
+  Clock, TrendingUp, Users, MapPin, Star, ChevronRight, ChevronLeft,
 } from "lucide-react";
 import { district, adminTeam, howItWorks, categories, faqs } from "../../data/district";
 import { counts } from "../../data/store";
@@ -19,9 +19,39 @@ const counterTone = {
   closed: { icon: TrendingUp, tone: "text-violet-600 bg-violet-50" },
 };
 
+const heroSlides = (t) => [
+  {
+    img: "/images/hero-ratnagiri.jpg",
+    kicker: t("hero.tag"),
+    h1a: t("hero.h1a"),
+    h1b: t("hero.h1b"),
+    h1c: t("hero.h1c"),
+    sub: t("hero.sub"),
+  },
+  {
+    img: "/images/hero-konkan-coast.jpg",
+    kicker: "Ganpatipule · Jaigad · Marleshwar",
+    h1a: "Forts, beaches and",
+    h1b: "living heritage",
+    h1c: "of the Konkan.",
+    sub: "From the Swayambhu Ganpati temple at Ganpatipule and the ramparts of Ratnadurg to the cave shrine of Marleshwar, Ratnagiri's coastline is a journey through nature and history.",
+  },
+  {
+    img: "/images/hero-mango-orchard.jpg",
+    kicker: "Hapus mango · Cashew · Kokum",
+    h1a: "The land of Alphonso.",
+    h1b: "Agriculture & trade",
+    h1c: "famous across India.",
+    sub: "Ratnagiri's Alphonso mangoes, cashews and kokum are celebrated far and wide. The district administration keeps rural services, irrigation and farmer support responsive and transparent.",
+  },
+];
+
 function Hero() {
   const { t } = usePreferences();
   const [visitors, setVisitors] = useState(district.websiteVisitors);
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const slides = heroSlides(t);
 
   useEffect(() => {
     let alive = true;
@@ -39,65 +69,118 @@ function Hero() {
     };
   }, []);
 
+  useEffect(() => {
+    if (paused) return undefined;
+    const id = setInterval(() => setIdx((i) => (i + 1) % slides.length), 7000);
+    return () => clearInterval(id);
+  }, [paused, slides.length]);
+
+  const go = (n) => setIdx((n + slides.length) % slides.length);
+  const s = slides[idx];
+
   return (
-    <section className="relative flex min-h-[calc(100svh-104px)] items-center overflow-hidden">
-      {/* background image + overlays */}
-      <div className="absolute inset-0">
-        <img src="/images/hero-ratnagiri.jpg" alt="Ratnagiri coastline" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-linear-to-r from-ink-950/92 via-ink-950/70 to-royal-950/40" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(76,99,245,0.25),transparent_55%)]" />
-        <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-flame-500/15 blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-royal-500/15 blur-3xl" />
-      </div>
+    <section
+      className="relative min-h-[calc(100svh-104px)] overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* slide backgrounds (crossfade) */}
+      {slides.map((sl, i) => (
+        <div
+          key={sl.img}
+          className={clsx("absolute inset-0 transition-opacity duration-1000", i === idx ? "opacity-100" : "opacity-0")}
+          aria-hidden={i !== idx}
+        >
+          <img src={sl.img} alt="" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-linear-to-r from-ink-950/92 via-ink-950/70 to-royal-950/40" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(76,99,245,0.22),transparent_55%)]" />
+        </div>
+      ))}
 
-      <div className="container-x relative w-full py-16 lg:py-20">
-        <div className="max-w-3xl animate-fadeUp">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-royal-100 backdrop-blur">
-            <MapPin size={13} className="text-flame-300" />
-            {t("hero.tag")}
-          </span>
-
-          <h1 className="mt-6 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.45rem]">
-            {t("hero.h1a")}
-            <br />
-            <span className="bg-linear-to-r from-royal-300 via-royal-200 to-flame-300 bg-clip-text text-transparent">
-              {t("hero.h1b")}
-            </span>{" "}
-            {t("hero.h1c")}
-          </h1>
-
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-royal-100/90">
-            {t("hero.sub")}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link to="/raise-complaint" className="btn-accent px-7 py-3.5 text-base">
-              <FilePlus2 size={18} /> {t("cta.raise")}
-            </Link>
-            <Link
-              to="/track-complaint"
-              className="btn border border-white/25 bg-white/10 px-7 py-3.5 text-base text-white backdrop-blur hover:bg-white/20"
-            >
-              <SearchCheck size={18} /> {t("cta.trackStatus")}
-            </Link>
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-royal-100/80">
-            <span className="flex items-center gap-2">
-              <ShieldCheck size={16} className="text-emerald-300" /> {t("hero.free")}
+      {/* content */}
+      <div className="relative flex min-h-[calc(100svh-104px)] items-center">
+        <div key={idx} className="container-x w-full animate-fadeUp py-16 lg:py-20">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-royal-100 backdrop-blur">
+              <MapPin size={13} className="text-flame-300" />
+              {s.kicker}
             </span>
-            <span className="flex items-center gap-2">
-              <Clock size={16} className="text-emerald-300" /> {t("hero.sla")}
-            </span>
-            <span className="flex items-center gap-2">
-              <Users size={16} className="text-emerald-300" /> {visitors.toLocaleString("en-IN")}+ {t("hero.served")}
-            </span>
+
+            <h1 className="mt-6 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.45rem]">
+              {s.h1a}
+              <br />
+              <span className="bg-linear-to-r from-royal-300 via-royal-200 to-flame-300 bg-clip-text text-transparent">
+                {s.h1b}
+              </span>{" "}
+              {s.h1c}
+            </h1>
+
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-royal-100/90">{s.sub}</p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link to="/raise-complaint" className="btn-accent px-7 py-3.5 text-base">
+                <FilePlus2 size={18} /> {t("cta.raise")}
+              </Link>
+              <Link
+                to="/track-complaint"
+                className="btn border border-white/25 bg-white/10 px-7 py-3.5 text-base text-white hover:bg-white/20"
+              >
+                <SearchCheck size={18} /> {t("cta.trackStatus")}
+              </Link>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-royal-100/80">
+              <span className="flex items-center gap-2">
+                <ShieldCheck size={16} className="text-emerald-300" /> {t("hero.free")}
+              </span>
+              <span className="flex items-center gap-2">
+                <Clock size={16} className="text-emerald-300" /> {t("hero.sla")}
+              </span>
+              <span className="flex items-center gap-2">
+                <Users size={16} className="text-emerald-300" /> {visitors.toLocaleString("en-IN")}+ {t("hero.served")}
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
+      {/* carousel controls */}
+      <div className="absolute bottom-24 right-5 z-20 flex items-center gap-2.5 lg:bottom-28 lg:right-10">
+        <button
+          onClick={() => go(idx - 1)}
+          aria-label="Previous slide"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/25"
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2.5 backdrop-blur">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => go(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={clsx(
+                "h-2 rounded-full transition-all duration-300",
+                i === idx ? "w-7 bg-flame-400" : "w-2 bg-white/50 hover:bg-white/80"
+              )}
+            />
+          ))}
+        </div>
+        <button
+          onClick={() => go(idx + 1)}
+          aria-label="Next slide"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/25"
+        >
+          <ChevronRight size={18} />
+        </button>
+      </div>
+
       {/* wave divider */}
-      <svg viewBox="0 0 1440 74" className="relative block w-full fill-sand-50" preserveAspectRatio="none" height="74">
+      <svg
+        viewBox="0 0 1440 74"
+        className="absolute inset-x-0 bottom-0 z-10 block h-[56px] w-full fill-sand-50 lg:h-[74px]"
+        preserveAspectRatio="none"
+      >
         <path d="M0,40 C240,80 480,0 720,24 C960,48 1200,72 1440,32 L1440,74 L0,74 Z" />
       </svg>
     </section>

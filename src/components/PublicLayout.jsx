@@ -13,13 +13,25 @@ function RatnagiriLogo({ size = "md" }) {
 function Logo({ light = false }) {
   const { t } = usePreferences();
   return (
-    <Link to="/" className="flex items-center gap-2.5">
-      <RatnagiriLogo />
-      <span className="leading-tight">
-        <span className={clsx("block text-[15px] font-bold tracking-tight", light ? "text-white" : "text-ink-900")}>
+    <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+      <span className="shrink-0">
+        <RatnagiriLogo />
+      </span>
+      <span className="min-w-0 leading-tight">
+        <span
+          className={clsx(
+            "block truncate text-[13px] font-bold tracking-tight sm:text-[15px]",
+            light ? "text-white" : "text-ink-900"
+          )}
+        >
           {district.portalName}
         </span>
-        <span className={clsx("block text-[11px] font-medium", light ? "text-white/70" : "text-ink-400")}>
+        <span
+          className={clsx(
+            "block truncate text-[10px] font-medium sm:text-[11px]",
+            light ? "text-white/70" : "text-ink-400"
+          )}
+        >
           {district.portalNameMr} · {district.name}
         </span>
       </span>
@@ -147,7 +159,7 @@ export default function PublicLayout() {
           scrolled ? "border-ink-100 shadow-soft" : "border-transparent"
         )}
       >
-        <div className="container-x flex h-[68px] items-center justify-between gap-4">
+        <div className="container-x flex h-16 items-center justify-between gap-2 sm:h-[68px] sm:gap-4">
           <Logo />
 
           <nav className="hidden items-center gap-1 lg:flex">
@@ -158,12 +170,13 @@ export default function PublicLayout() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <Link to="/track-complaint" className="btn-ghost btn-sm hidden sm:inline-flex">
               {t("cta.track")}
             </Link>
-            <Link to="/raise-complaint" className="btn-accent btn-sm">
-              {t("cta.raise")}
+            <Link to="/raise-complaint" className="btn-accent btn-sm px-3 sm:px-4">
+              <span className="sm:hidden">Raise</span>
+              <span className="hidden sm:inline">{t("cta.raise")}</span>
             </Link>
             <button
               onClick={() => setOpen(!open)}

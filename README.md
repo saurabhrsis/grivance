@@ -14,11 +14,11 @@ from traditional government-software look-and-feel.
 ### Public portal
 | Page | Highlights |
 |---|---|
-| **Home** | Hero with live counters, quick actions, resolution-rate ring, how-it-works, departments, district administration, FAQ preview, testimonial, CTA band |
+| **Home** | Hero carousel (3 slides with wave divider), live counters, quick actions, resolution-rate ring, how-it-works, departments, district administration, FAQ preview, CTA band |
 | **Raise a Complaint** | 3-step flow: mobile OTP verification → complaint form (category, taluka, village, priority) → confirmation with complaint ID |
 | **Track Complaint** | Lookup by complaint ID + mobile, full status timeline, SLA info |
 | **Departments** | All 10 district departments with heads & coverage |
-| **About / Contact / FAQ / Terms / Privacy** | Full content pages, contact form, taluka office directory |
+| **About / Contact / FAQ / Terms / Privacy** | Full content pages incl. Know Ratnagiri (facts, famous things, places to visit), contact form, taluka office directory |
 
 ### Office dashboard (role-based)
 | Panel | Role | Features |
