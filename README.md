@@ -4,6 +4,10 @@ A complete, modern rebuild of the district **Public Grievance Redressal System**
 **Ratnagiri district** (Konkan Division, Maharashtra), with a fresh design language that moves away
 from traditional government-software look-and-feel.
 
+> 🖥️ **Backend included** (`backend/`): the legacy Vande Mataram Node/MongoDB backend, converted to a
+> modern **Mongoose schema + indexing** architecture (Express 5, Zod, helmet, rate limiting) with the
+> **exact same API endpoints and response contract**. See [backend/README.md](backend/README.md).
+
 > 🎨 Design system: vivid **royal blue** (#4c63f5) + **flame orange** (#f96007) + gold accents, soft
 > cards, glass headers, Inter typography. A clean, contemporary SaaS-style experience with no dull
 > greens. The official **Ratnagiri Nagar Parishad** emblem and the **Government of Maharashtra** mudra
