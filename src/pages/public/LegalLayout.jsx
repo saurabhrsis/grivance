@@ -6,9 +6,9 @@ export default function LegalLayout({ kicker, title, updated, children }) {
       <section className="relative overflow-hidden bg-ink-950">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(24,158,154,0.2),transparent_60%)]" />
         <div className="container-x relative py-14">
-          <span className="section-kicker border-white/20 bg-white/10 text-ocean-100">{kicker}</span>
+          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">{kicker}</span>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h1>
-          {updated && <p className="mt-2 text-sm text-ink-300">Last updated: {updated}</p>}
+          {updated && <p className="mt-2 text-sm text-white/70">Last updated: {updated}</p>}
         </div>
       </section>
       <section className="container-x py-12">

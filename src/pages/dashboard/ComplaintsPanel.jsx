@@ -114,7 +114,7 @@ export default function ComplaintsPanel() {
     const sync = syncByStatus[newStatus];
     if (sync) {
       sync({ complaintId: detail.id, status: newStatus, remark: remark.trim() }).catch(() => {
-        /* demo mode — local store remains the source of truth */
+        /* demo mode: local store remains the source of truth */
       });
     }
 
@@ -141,7 +141,7 @@ export default function ComplaintsPanel() {
       </div>
 
       {/* Status tabs */}
-      <div className="flex gap-1.5 overflow-x-auto rounded-2xl border border-ink-100 bg-white p-1.5 shadow-soft">
+      <div className="flex gap-1.5 overflow-x-auto rounded-2xl border border-ink-100 bg-card p-1.5 shadow-soft">
         {statusTabs.map((t) => {
           const count = t.status ? all.filter((c) => c.status === t.status).length : all.length;
           return (
@@ -152,7 +152,7 @@ export default function ComplaintsPanel() {
                 clsx(
                   "flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all",
                   isActive
-                    ? "bg-linear-to-r from-ocean-600 to-ocean-500 text-white shadow-soft"
+                    ? "bg-linear-to-r from-royal-600 to-royal-500 text-white shadow-soft"
                     : "text-ink-500 hover:bg-ink-50 hover:text-ink-800"
                 )
               }
@@ -223,7 +223,7 @@ export default function ComplaintsPanel() {
             <tbody>
               {rows.map((c) => (
                 <tr key={c.id}>
-                  <td><span className="font-mono text-xs font-semibold text-ocean-700">{c.id}</span></td>
+                  <td><span className="font-mono text-xs font-semibold text-royal-700">{c.id}</span></td>
                   <td>
                     <p className="max-w-[230px] truncate font-semibold text-ink-800">{c.title}</p>
                     <p className="text-xs text-ink-400">{c.category}</p>
@@ -278,7 +278,7 @@ export default function ComplaintsPanel() {
                 {[
                   ["Applicant", `${detail.applicant} · ${detail.mobile}`],
                   ["Category", detail.category],
-                  ["Department", `${detail.department} · ${detail.subDepartment || "—"}`],
+                  ["Department", `${detail.department} · ${detail.subDepartment || ""}`],
                   ["Location", `${detail.village}, ${detail.taluka} taluka`],
                   ["Registered", formatDate(detail.createdAt)],
                   ["SLA / Elapsed", `${detail.slaDays} days / ${detail.daysElapsed} days`],
@@ -295,8 +295,8 @@ export default function ComplaintsPanel() {
               </p>
 
               {/* actions */}
-              <div className="mt-5 rounded-2xl border border-ocean-100 bg-ocean-50/50 p-5">
-                <p className="flex items-center gap-2 text-sm font-bold text-ocean-800">
+              <div className="mt-5 rounded-2xl border border-royal-100 bg-royal-50/50 p-5">
+                <p className="flex items-center gap-2 text-sm font-bold text-royal-800">
                   <ArrowRightCircle size={17} /> Take action
                 </p>
                 <div className="mt-3">

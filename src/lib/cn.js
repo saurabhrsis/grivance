@@ -4,7 +4,7 @@ export function clsx(...args) {
 }
 
 export function formatDate(d) {
-  if (!d) return "—";
+  if (!d) return "";
   const dt = new Date(d);
   if (Number.isNaN(dt.getTime())) return d;
   return dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });

@@ -32,7 +32,7 @@ export default function Profile() {
 
       {/* Profile card */}
       <div className="card overflow-hidden">
-        <div className="h-24 bg-linear-to-r from-ocean-600 via-ocean-500 to-sunset-400" />
+        <div className="h-24 bg-linear-to-r from-royal-600 via-royal-500 to-flame-400" />
         <div className="px-8 pb-8">
           <div className="-mt-10 flex flex-wrap items-end justify-between gap-4">
             <div className="flex items-end gap-4">
@@ -44,7 +44,7 @@ export default function Profile() {
                 <p className="text-sm text-ink-500">{user?.designation} · {user?.department}</p>
               </div>
             </div>
-            <span className="chip bg-ocean-50 text-ocean-700 ring-1 ring-ocean-200">
+            <span className="chip bg-royal-50 text-royal-700 ring-1 ring-royal-200">
               <Shield size={13} /> {user?.role}
             </span>
           </div>
@@ -86,7 +86,7 @@ export default function Profile() {
         {/* Notifications */}
         <div className="card p-7">
           <h3 className="flex items-center gap-2 font-bold text-ink-900">
-            <Bell size={18} className="text-ocean-600" /> Notification preferences
+            <Bell size={18} className="text-royal-600" /> Notification preferences
           </h3>
           <div className="mt-5 space-y-4">
             {[
@@ -94,7 +94,7 @@ export default function Profile() {
               { key: "smsAlerts", label: "SMS alerts for escalations", text: "Immediate SMS when a complaint breaches its SLA." },
               { key: "weeklyDigest", label: "Weekly performance digest", text: "A summary of your department’s resolution metrics." },
             ].map((p) => (
-              <label key={p.key} className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-ink-100 p-4 transition-colors hover:border-ocean-200">
+              <label key={p.key} className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-ink-100 p-4 transition-colors hover:border-royal-200">
                 <div>
                   <p className="text-sm font-semibold text-ink-800">{p.label}</p>
                   <p className="mt-0.5 text-xs text-ink-400">{p.text}</p>
@@ -103,7 +103,7 @@ export default function Profile() {
                   type="checkbox"
                   checked={prefs[p.key]}
                   onChange={(e) => setPrefs({ ...prefs, [p.key]: e.target.checked })}
-                  className="mt-1 h-5 w-5 rounded border-ink-300 text-ocean-600 focus:ring-ocean-400"
+                  className="mt-1 h-5 w-5 rounded border-ink-300 text-royal-600 focus:ring-royal-400"
                 />
               </label>
             ))}
@@ -113,7 +113,7 @@ export default function Profile() {
         {/* Password */}
         <div className="card p-7">
           <h3 className="flex items-center gap-2 font-bold text-ink-900">
-            <KeyRound size={18} className="text-ocean-600" /> Change password
+            <KeyRound size={18} className="text-royal-600" /> Change password
           </h3>
           <div className="mt-5 space-y-4">
             <Field label="Current password">

@@ -7,7 +7,7 @@ import { publicApi } from "../../services/publicApi";
 import { SectionHeading, Field, Input, Select } from "../../components/ui";
 import { clsx } from "../../lib/cn";
 
-const tones = ["from-ocean-500 to-ocean-700", "from-sunset-400 to-sunset-500", "from-emerald-500 to-emerald-600", "from-violet-500 to-violet-600", "from-sky-500 to-sky-600", "from-ink-500 to-ink-700"];
+const tones = ["from-royal-500 to-royal-700", "from-flame-400 to-flame-500", "from-emerald-500 to-emerald-600", "from-violet-500 to-violet-600", "from-sky-500 to-sky-600", "from-ink-500 to-ink-700"];
 
 export default function Departments() {
   const [query, setQuery] = useState("");
@@ -50,12 +50,12 @@ export default function Departments() {
       <section className="relative overflow-hidden bg-ink-950">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(251,125,56,0.18),transparent_55%)]" />
         <div className="container-x relative py-16">
-          <span className="section-kicker border-white/20 bg-white/10 text-ocean-100">Departments</span>
+          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">Departments</span>
           <h1 className="mt-3 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             The desks that resolve your complaints
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-ink-200">
-            Ten departments, field offices in all nine talukas and auto-routing by category — so your
+          <p className="mt-4 max-w-2xl text-lg text-white/75">
+            Ten departments, field offices in all nine talukas and auto-routing by category: so your
             grievance always reaches the right officer.
           </p>
 
@@ -89,8 +89,8 @@ export default function Departments() {
               </div>
               <h3 className="mt-5 text-lg font-bold text-ink-900">{d.name}</h3>
               <div className="mt-2 space-y-1 text-sm text-ink-500">
-                <p className="flex items-center gap-2"><Users size={14} className="text-ocean-500" /> {d.head}</p>
-                <p className="flex items-center gap-2"><Phone size={14} className="text-ocean-500" /> {d.talukas} talukas covered</p>
+                <p className="flex items-center gap-2"><Users size={14} className="text-royal-500" /> {d.head}</p>
+                <p className="flex items-center gap-2"><Phone size={14} className="text-royal-500" /> {d.talukas} talukas covered</p>
               </div>
 
               <div className="mt-4 flex-1">
@@ -100,7 +100,7 @@ export default function Departments() {
                     ? subDepartments.filter((s) => s.department === d.name).map((s) => s.name)
                     : categories.slice(0, 2)
                   ).slice(0, 3).map((c) => (
-                    <span key={c} className="rounded-full bg-ocean-50 px-3 py-1 text-xs font-medium text-ocean-700">{c}</span>
+                    <span key={c} className="rounded-full bg-royal-50 px-3 py-1 text-xs font-medium text-royal-700">{c}</span>
                   ))}
                 </div>
               </div>

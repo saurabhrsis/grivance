@@ -1,5 +1,5 @@
 /**
- * httpClient — single place for every network call to the grievance backend.
+ * httpClient: single place for every network call to the grievance backend.
  *
  * Improvements over the legacy axios-per-call pattern:
  *  - base URL / timeout / auth cookie come from .env (import.meta.env)
@@ -8,7 +8,7 @@
  *  - axios-compatible response shape ({ data }) so the legacy response contract
  *    ({ status: "SUCCESS" | "JWT_INVALID" | ... , message, ... }) still works
  *  - optional graceful fallback to bundled demo data when the backend is down
- *    (VITE_USE_MOCK_FALLBACK=true) — the portal never breaks in demo mode
+ *    (VITE_USE_MOCK_FALLBACK=true): the portal never breaks in demo mode
  */
 
 const BASE_URL = (import.meta.env?.VITE_API_BASE_URL || "http://localhost:3013").replace(/\/+$/, "");
@@ -150,7 +150,7 @@ export async function request(path, options = {}) {
     clearTimeout(timer);
     const aborted = err?.name === "AbortError";
     throw new ApiError(
-      aborted ? `Request timed out after ${timeout}ms` : "Network error — backend unreachable",
+      aborted ? `Request timed out after ${timeout}ms` : "Network error: backend unreachable",
       { isNetworkError: true, status: 0, payload: { status: "NETWORK_ERROR", message: err?.message } }
     );
   }
@@ -187,7 +187,7 @@ export const http = {
 /* --------------------------- demo fallback ---------------------------- */
 
 /**
- * withFallback(apiCall, mockFactory) — try the real backend first; if it is
+ * withFallback(apiCall, mockFactory): try the real backend first; if it is
  * unreachable (or mock fallback is disabled), either return demo data or
  * rethrow, keeping the UI fully functional in demo environments.
  */
@@ -197,7 +197,7 @@ export async function withFallback(apiCall, mockFactory) {
   } catch (err) {
     if (MOCK_FALLBACK && err instanceof ApiError && err.isNetworkError) {
       if (typeof console !== "undefined") {
-        console.info(`[api] backend unreachable (${err.message}) — using demo data`);
+        console.info(`[api] backend unreachable (${err.message}): using demo data`);
       }
       return typeof mockFactory === "function" ? mockFactory() : mockFactory;
     }

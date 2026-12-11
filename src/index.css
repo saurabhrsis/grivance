@@ -1,61 +1,72 @@
 @import "@fontsource-variable/inter";
 @import "tailwindcss";
 
+/* class-based dark mode for the few dark: utilities we use */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ---------------------------------------------------------------
-   Tailwind v4 CSS-first theme (replaces tailwind.config.js)
-   Palette: deep Konkan-coast teal + warm sunset coral + ink neutrals
+   Tailwind v4 CSS-first theme
+   Palette: ACTIVE royal blue + vivid flame orange + gold accents
 ---------------------------------------------------------------- */
 @theme {
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
 
-  /* brand primary — Konkan coast teal */
-  --color-ocean-50: #eefbf9;
-  --color-ocean-100: #d2f5f1;
-  --color-ocean-200: #a8eae4;
-  --color-ocean-300: #71d8d1;
-  --color-ocean-400: #3bbcb6;
-  --color-ocean-500: #189e9a;
-  --color-ocean-600: #0d7f7e;
-  --color-ocean-700: #0d6666;
-  --color-ocean-800: #0e5152;
-  --color-ocean-900: #0d4445;
-  --color-ocean-950: #05282a;
+  /* brand primary: vivid royal blue */
+  --color-royal-50: #eef2ff;
+  --color-royal-100: #dfe6ff;
+  --color-royal-200: #c4d0ff;
+  --color-royal-300: #9db0fe;
+  --color-royal-400: #7188fb;
+  --color-royal-500: #4c63f5;
+  --color-royal-600: #3448e6;
+  --color-royal-700: #2936c4;
+  --color-royal-800: #262f9c;
+  --color-royal-900: #242c7c;
+  --color-royal-950: #161b4b;
 
-  /* accent — warm sunset coral */
-  --color-sunset-50: #fff5ed;
-  --color-sunset-100: #ffe8d4;
-  --color-sunset-200: #fecda8;
-  --color-sunset-300: #fdab71;
-  --color-sunset-400: #fb7d38;
-  --color-sunset-500: #f95d16;
-  --color-sunset-600: #ea430c;
-  --color-sunset-700: #c2310c;
-  --color-sunset-800: #9a2812;
-  --color-sunset-900: #7c2412;
+  /* accent: vivid flame orange */
+  --color-flame-50: #fff4e8;
+  --color-flame-100: #ffe5cc;
+  --color-flame-200: #ffc597;
+  --color-flame-300: #ff9e5c;
+  --color-flame-400: #ff7420;
+  --color-flame-500: #f96007;
+  --color-flame-600: #e44704;
+  --color-flame-700: #bd3507;
+  --color-flame-800: #962c0e;
+  --color-flame-900: #7a270f;
 
-  /* neutrals — slate-teal ink */
-  --color-ink-50: #f4f7f9;
-  --color-ink-100: #e8eef2;
-  --color-ink-200: #cbdae2;
-  --color-ink-300: #9dbcbb;
-  --color-ink-400: #6b93a2;
-  --color-ink-500: #4c7887;
-  --color-ink-600: #3a606e;
-  --color-ink-700: #304e5a;
-  --color-ink-800: #2b424c;
-  --color-ink-900: #1d2f38;
-  --color-ink-950: #12212a;
+  /* gold highlight */
+  --color-gold-300: #f8d477;
+  --color-gold-400: #f7c948;
+  --color-gold-500: #eeb111;
 
-  /* warm off-whites */
-  --color-sand-50: #faf8f5;
-  --color-sand-100: #f3efe9;
-  --color-sand-200: #e7dfd2;
+  /* neutrals: cool slate */
+  --color-ink-50: #f2f5f9;
+  --color-ink-100: #e3eaf2;
+  --color-ink-200: #c7d3e1;
+  --color-ink-300: #9db0c5;
+  --color-ink-400: #6e8399;
+  --color-ink-500: #50647a;
+  --color-ink-600: #3d4f63;
+  --color-ink-700: #32404f;
+  --color-ink-800: #26313d;
+  --color-ink-900: #1a232c;
+  --color-ink-950: #10161d;
+
+  /* page background */
+  --color-sand-50: #f7f8fa;
+  --color-sand-100: #eef0f4;
+  --color-sand-200: #dfe3ea;
+
+  /* surfaces (flips in dark mode) */
+  --color-card: #ffffff;
 
   /* soft modern shadows */
-  --shadow-soft: 0 2px 12px rgba(18, 33, 42, 0.06);
-  --shadow-card: 0 8px 30px rgba(18, 33, 42, 0.08);
-  --shadow-lift: 0 18px 50px rgba(18, 33, 42, 0.16);
-  --shadow-glow: 0 0 0 4px rgba(24, 158, 154, 0.12);
+  --shadow-soft: 0 2px 12px rgba(16, 22, 29, 0.06);
+  --shadow-card: 0 8px 30px rgba(16, 22, 29, 0.08);
+  --shadow-lift: 0 18px 50px rgba(16, 22, 29, 0.16);
+  --shadow-glow: 0 0 0 4px rgba(76, 99, 245, 0.14);
 
   --radius-2xl: 1.15rem;
   --radius-3xl: 1.6rem;
@@ -86,6 +97,32 @@
   }
 }
 
+/* ---------------------------------------------------------------
+   Dark theme: remap the surface/text tokens (utilities read these
+   CSS variables at runtime, so the whole app flips consistently)
+---------------------------------------------------------------- */
+.dark {
+  --color-sand-50: #0f1720;
+  --color-sand-100: #141d27;
+  --color-sand-200: #1c2733;
+  --color-card: #18222d;
+  --color-ink-50: #1b2530;
+  --color-ink-100: #232f3a;
+  --color-ink-200: #2c3945;
+  --color-ink-300: #46545f;
+  --color-ink-400: #647584;
+  --color-ink-500: #7a8c9c;
+  --color-ink-600: #93a3b2;
+  --color-ink-700: #b3c1ce;
+  --color-ink-800: #d2dce5;
+  --color-ink-900: #e7edf3;
+  --color-ink-950: #0c1218;
+  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 18px 50px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
 @layer base {
   :root {
     color-scheme: light;
@@ -100,7 +137,7 @@
   }
 
   ::selection {
-    @apply bg-ocean-200 text-ocean-900;
+    @apply bg-royal-200 text-royal-900;
   }
 }
 
@@ -119,28 +156,28 @@
     @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
       text-sm font-semibold transition-all duration-200
       focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50
-      bg-linear-to-r from-ocean-600 to-ocean-500 text-white shadow-soft
-      hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-ocean-200 active:translate-y-0;
+      bg-linear-to-r from-royal-600 to-royal-500 text-white shadow-soft
+      hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-royal-200 active:translate-y-0;
   }
   .btn-accent {
     @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
       text-sm font-semibold transition-all duration-200
       focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50
-      bg-linear-to-r from-sunset-500 to-sunset-400 text-white shadow-soft
-      hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-sunset-200 active:translate-y-0;
+      bg-linear-to-r from-flame-500 to-flame-400 text-white shadow-soft
+      hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-flame-200 active:translate-y-0;
   }
   .btn-ghost {
     @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
       text-sm font-semibold transition-all duration-200
       focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50
-      border border-ink-200 bg-white text-ink-700 hover:border-ocean-300
-      hover:text-ocean-700 focus-visible:ring-ocean-100;
+      border border-ink-200 bg-card text-ink-700 hover:border-royal-300
+      hover:text-royal-700 focus-visible:ring-royal-100;
   }
   .btn-soft {
     @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
       text-sm font-semibold transition-all duration-200
       focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50
-      bg-ocean-50 text-ocean-700 hover:bg-ocean-100 focus-visible:ring-ocean-100;
+      bg-royal-50 text-royal-700 hover:bg-royal-100 focus-visible:ring-royal-100;
   }
   .btn-danger {
     @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
@@ -153,9 +190,9 @@
   }
 
   .input {
-    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-sm text-ink-900
+    @apply w-full rounded-xl border border-ink-200 bg-card px-4 py-2.5 text-sm text-ink-900
       shadow-soft transition-all placeholder:text-ink-400
-      focus:border-ocean-400 focus:outline-none focus:ring-4 focus:ring-ocean-100;
+      focus:border-royal-400 focus:outline-none focus:ring-4 focus:ring-royal-100;
   }
   .label {
     @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-500;
@@ -165,7 +202,7 @@
   }
 
   .card {
-    @apply rounded-2xl border border-ink-100 bg-white shadow-card;
+    @apply rounded-2xl border border-ink-100 bg-card shadow-card;
   }
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
@@ -182,40 +219,40 @@
     @apply border-b border-ink-100 px-4 py-3.5 align-middle text-ink-700;
   }
   .table-x tbody tr {
-    @apply transition-colors hover:bg-ocean-50/40;
+    @apply transition-colors hover:bg-royal-50/40;
   }
 
   .sidebar-link {
-    @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-100/90
+    @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85
       transition-all hover:bg-white/10 hover:text-white;
   }
   .sidebar-link.active {
-    @apply bg-linear-to-r from-ocean-500/90 to-ocean-600/90 text-white shadow-soft;
+    @apply bg-linear-to-r from-royal-500/90 to-royal-600/90 text-white shadow-soft;
   }
 
   .nav-link {
     @apply relative rounded-lg px-3 py-2 text-sm font-medium text-ink-600 transition-colors
-      hover:text-ocean-700;
+      hover:text-royal-700;
   }
   .nav-link.active {
-    @apply text-ocean-700;
+    @apply text-royal-700;
   }
   .nav-link.active::after {
     content: "";
-    @apply absolute inset-x-3 -bottom-[3px] h-[3px] rounded-full bg-linear-to-r from-ocean-500 to-sunset-400;
+    @apply absolute inset-x-3 -bottom-[3px] h-[3px] rounded-full bg-linear-to-r from-royal-500 to-flame-400;
   }
 
   .section-title {
     @apply text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl;
   }
   .section-kicker {
-    @apply mb-2 inline-flex items-center gap-2 rounded-full border border-ocean-200 bg-ocean-50
-      px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-ocean-700;
+    @apply mb-2 inline-flex items-center gap-2 rounded-full border border-royal-200 bg-royal-50
+      px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-royal-700;
   }
 
   /* gradient text helper */
   .text-gradient {
-    @apply bg-linear-to-r from-ocean-600 via-ocean-500 to-sunset-500 bg-clip-text text-transparent;
+    @apply bg-linear-to-r from-royal-600 via-royal-500 to-flame-500 bg-clip-text text-transparent;
   }
 
   /* glass header */
@@ -223,6 +260,9 @@
     background: rgba(255, 255, 255, 0.82);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+  }
+  .dark .glass {
+    background: rgba(15, 23, 32, 0.82);
   }
 }
 

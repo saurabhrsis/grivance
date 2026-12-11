@@ -1,5 +1,5 @@
 // Mock dataset for the Ratnagiri Grievance Portal demo build.
-// Sample data only — no real citizen information.
+// Sample data only: no real citizen information.
 
 export const departments = [
   { id: "D01", name: "Public Works (PWD)", code: "PWD", head: "Executive Engineer", talukas: 9, status: "Active" },
@@ -56,12 +56,12 @@ export const superUsers = [
 ];
 
 export const notifications = [
-  { id: "N01", title: "Escalation — complaint pending beyond SLA", body: "Complaint RNG-2026-0118 (Roads & Potholes, Khed) is pending for 24 days and has been escalated to the District Collector.", time: "12 min ago", type: "escalation", read: false },
+  { id: "N01", title: "Escalation: complaint pending beyond SLA", body: "Complaint RNG-2026-0118 (Roads & Potholes, Khed) is pending for 24 days and has been escalated to the District Collector.", time: "12 min ago", type: "escalation", read: false },
   { id: "N02", title: "New complaint assigned", body: "Complaint RNG-2026-0142 has been assigned to Water Supply & Sanitation, Chiplun.", time: "1 hr ago", type: "assignment", read: false },
-  { id: "N03", title: "Complaint resolved — feedback pending", body: "Complaint RNG-2026-0127 was marked resolved by PWD, Dapoli. Citizen feedback is pending.", time: "3 hrs ago", type: "resolution", read: true },
+  { id: "N03", title: "Complaint resolved: feedback pending", body: "Complaint RNG-2026-0127 was marked resolved by PWD, Dapoli. Citizen feedback is pending.", time: "3 hrs ago", type: "resolution", read: true },
   { id: "N04", title: "Weekly review meeting", body: "District Grievance Redressal Committee meeting is scheduled on Monday, 10:30 AM at Collectorate, Ratnagiri.", time: "Yesterday", type: "info", read: true },
-  { id: "N05", title: "Complaint reopened by citizen", body: "Complaint RNG-2026-0104 was reopened — citizen marked the resolution as unsatisfactory.", time: "Yesterday", type: "reopen", read: true },
-  { id: "N06", title: "SLA reminder — 2 days left", body: "8 complaints in Public Health are approaching their service-level deadlines this week.", time: "2 days ago", type: "info", read: true },
+  { id: "N05", title: "Complaint reopened by citizen", body: "Complaint RNG-2026-0104 was reopened: citizen marked the resolution as unsatisfactory.", time: "Yesterday", type: "reopen", read: true },
+  { id: "N06", title: "SLA reminder: 2 days left", body: "8 complaints in Public Health are approaching their service-level deadlines this week.", time: "2 days ago", type: "info", read: true },
 ];
 
 export const STATUS = {
@@ -136,7 +136,7 @@ export const complaints = [
     timeline: [
       { label: "Complaint registered", date: "02 Dec 2026", note: "Registered online by citizen" },
       { label: "Assigned to PWD, Khed subdivision", date: "03 Dec 2026", note: "Junior Engineer deputed for site inspection" },
-      { label: "Site inspection completed", date: "07 Dec 2026", note: "Estimate prepared — patching work scheduled" },
+      { label: "Site inspection completed", date: "07 Dec 2026", note: "Estimate prepared: patching work scheduled" },
     ],
   },
   {
@@ -154,7 +154,7 @@ export const complaints = [
     createdAt: "2026-11-28",
     slaDays: 14,
     daysElapsed: 13,
-    description: "Water supply through the village overhead tank is very irregular — only 20 minutes every alternate day. Tanker supply has stopped since last month.",
+    description: "Water supply through the village overhead tank is very irregular: only 20 minutes every alternate day. Tanker supply has stopped since last month.",
     timeline: [
       { label: "Complaint registered", date: "28 Nov 2026", note: "Registered online by citizen" },
       { label: "Assigned to WSS, Dapoli", date: "29 Nov 2026", note: "Pumping schedule under review" },
@@ -180,7 +180,7 @@ export const complaints = [
     timeline: [
       { label: "Complaint registered", date: "20 Nov 2026", note: "Registered online by citizen" },
       { label: "Assigned to Gram Panchayat", date: "21 Nov 2026", note: "Sanitation supervisor instructed" },
-      { label: "Resolved — daily collection resumed", date: "26 Nov 2026", note: "Compactor vehicle assigned to the market route" },
+      { label: "Resolved: daily collection resumed", date: "26 Nov 2026", note: "Compactor vehicle assigned to the market route" },
     ],
   },
   {
@@ -202,7 +202,7 @@ export const complaints = [
     timeline: [
       { label: "Complaint registered", date: "18 Nov 2026", note: "Registered at Hedavi CSC" },
       { label: "Assigned to District Health Officer", date: "19 Nov 2026", note: "Stock audit ordered" },
-      { label: "Resolved — supply replenished", date: "27 Nov 2026", note: "Quarterly stock dispatched from district store" },
+      { label: "Resolved: supply replenished", date: "27 Nov 2026", note: "Quarterly stock dispatched from district store" },
     ],
   },
   {
@@ -220,7 +220,7 @@ export const complaints = [
     createdAt: "2026-11-10",
     slaDays: 10,
     daysElapsed: 31,
-    description: "The drainage line alongside the main market road is broken and sewage flows onto the street. The earlier repair only covered half the stretch — the problem returned within a week.",
+    description: "The drainage line alongside the main market road is broken and sewage flows onto the street. The earlier repair only covered half the stretch: the problem returned within a week.",
     timeline: [
       { label: "Complaint registered", date: "10 Nov 2026", note: "Registered online by citizen" },
       { label: "Temporary patch work done", date: "18 Nov 2026", note: "Marked resolved by field staff" },
@@ -247,7 +247,7 @@ export const complaints = [
     timeline: [
       { label: "Complaint registered", date: "16 Nov 2026", note: "Registered on behalf of hospital" },
       { label: "Assigned to PWD, Khed", date: "17 Nov 2026", note: "Included in patching plan" },
-      { label: "Escalated — SLA exceeded", date: "05 Dec 2026", note: "Auto-escalated to District Collector" },
+      { label: "Escalated: SLA exceeded", date: "05 Dec 2026", note: "Auto-escalated to District Collector" },
     ],
   },
   {
@@ -269,7 +269,7 @@ export const complaints = [
     timeline: [
       { label: "Complaint registered", date: "12 Nov 2026", note: "Registered at Lanja taluka counter" },
       { label: "Assigned to Tahsildar, Lanja", date: "13 Nov 2026", note: "Records verification in process" },
-      { label: "Escalated — SLA exceeded", date: "08 Dec 2026", note: "Referred to Additional Collector" },
+      { label: "Escalated: SLA exceeded", date: "08 Dec 2026", note: "Referred to Additional Collector" },
     ],
   },
   {
@@ -291,7 +291,7 @@ export const complaints = [
     timeline: [
       { label: "Complaint registered", date: "05 Nov 2026", note: "Registered online by citizen" },
       { label: "Assigned to Divisional Controller", date: "06 Nov 2026", note: "Depot enquiry initiated" },
-      { label: "Resolved — schedule restored", date: "21 Nov 2026", note: "Two additional buses allotted to the route" },
+      { label: "Resolved: schedule restored", date: "21 Nov 2026", note: "Two additional buses allotted to the route" },
     ],
   },
   {
@@ -313,7 +313,7 @@ export const complaints = [
     timeline: [
       { label: "Complaint registered", date: "02 Nov 2026", note: "Registered at Rajapur help counter" },
       { label: "Site inspection by CDPO", date: "10 Nov 2026", note: "Repair proposal submitted to ZP" },
-      { label: "Escalated — SLA exceeded", date: "07 Dec 2026", note: "Pending technical sanction" },
+      { label: "Escalated: SLA exceeded", date: "07 Dec 2026", note: "Pending technical sanction" },
     ],
   },
   {
@@ -334,7 +334,7 @@ export const complaints = [
     description: "Frequent voltage fluctuations in Adavli village have damaged two home appliances. The earlier complaint was closed without replacing the faulty transformer.",
     timeline: [
       { label: "Complaint registered", date: "28 Oct 2026", note: "Registered online by citizen" },
-      { label: "Line crew visit — closed", date: "08 Nov 2026", note: "Marked resolved after temporary regulation" },
+      { label: "Line crew visit: closed", date: "08 Nov 2026", note: "Marked resolved after temporary regulation" },
       { label: "Reopened by citizen", date: "25 Nov 2026", note: "Same issue recurred, transformer replacement demanded" },
     ],
   },
@@ -357,13 +357,13 @@ export const complaints = [
     timeline: [
       { label: "Complaint registered", date: "20 Oct 2026", note: "Registered online by citizen" },
       { label: "Verified with district treasury", date: "28 Oct 2026", note: "Payment file re-processed" },
-      { label: "Resolved — amount credited", date: "05 Nov 2026", note: "Transaction reference shared with applicant" },
-      { label: "Closed — citizen confirmed receipt", date: "07 Nov 2026", note: "Feedback: Satisfactory" },
+      { label: "Resolved: amount credited", date: "05 Nov 2026", note: "Transaction reference shared with applicant" },
+      { label: "Closed: citizen confirmed receipt", date: "07 Nov 2026", note: "Feedback: Satisfactory" },
     ],
   },
   {
     id: "RNG-2026-0097",
-    title: "Duplicate complaint — mango crop insurance query",
+    title: "Duplicate complaint: mango crop insurance query",
     category: "Agriculture Support",
     department: "Agriculture",
     subDepartment: "Krishi Vigyan Kendra",
@@ -379,7 +379,7 @@ export const complaints = [
     description: "Query about PMFBY mango crop insurance claim status. The same query is already registered under complaint RNG-2026-0091.",
     timeline: [
       { label: "Complaint registered", date: "14 Oct 2026", note: "Registered online by citizen" },
-      { label: "Rejected — duplicate of RNG-2026-0091", date: "18 Oct 2026", note: "Track the earlier complaint for updates" },
+      { label: "Rejected: duplicate of RNG-2026-0091", date: "18 Oct 2026", note: "Track the earlier complaint for updates" },
     ],
   },
   {
@@ -402,7 +402,7 @@ export const complaints = [
       { label: "Complaint registered", date: "08 Oct 2026", note: "Registered at Lanja help counter" },
       { label: "MGNREGA works sanctioned", date: "12 Oct 2026", note: "Filling and levelling completed" },
       { label: "Resolved", date: "18 Oct 2026", note: "Motorable access restored" },
-      { label: "Closed — auto closure", date: "20 Oct 2026", note: "No citizen response within 15 days" },
+      { label: "Closed: auto closure", date: "20 Oct 2026", note: "No citizen response within 15 days" },
     ],
   },
   {
@@ -425,7 +425,7 @@ export const complaints = [
       { label: "Complaint registered", date: "30 Sep 2026", note: "Registered at Mandangad CSC" },
       { label: "Verified with treasury", date: "06 Oct 2026", note: "Two pending instalments released" },
       { label: "Resolved", date: "14 Oct 2026", note: "Arrears credited to bank account" },
-      { label: "Closed — citizen confirmed", date: "19 Oct 2026", note: "Feedback: Satisfactory" },
+      { label: "Closed: citizen confirmed", date: "19 Oct 2026", note: "Feedback: Satisfactory" },
     ],
   },
   {

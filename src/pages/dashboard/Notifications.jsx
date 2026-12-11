@@ -12,7 +12,7 @@ const typeMeta = {
   assignment: { icon: UserPlus, tone: "bg-sky-50 text-sky-600 ring-1 ring-sky-100", label: "Assignment" },
   resolution: { icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100", label: "Resolution" },
   reopen: { icon: RefreshCcw, tone: "bg-violet-50 text-violet-600 ring-1 ring-violet-100", label: "Re-opened" },
-  info: { icon: Info, tone: "bg-ocean-50 text-ocean-600 ring-1 ring-ocean-100", label: "Info" },
+  info: { icon: Info, tone: "bg-royal-50 text-royal-600 ring-1 ring-royal-100", label: "Info" },
 };
 
 export default function Notifications() {
@@ -43,12 +43,12 @@ export default function Notifications() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-ink-900">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-ocean-50 text-ocean-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-royal-50 text-royal-600">
               <Bell size={20} />
             </span>
             Notifications
             {unread > 0 && (
-              <span className="chip bg-sunset-50 text-sunset-600 ring-1 ring-sunset-200">{unread} unread</span>
+              <span className="chip bg-flame-50 text-flame-600 ring-1 ring-flame-200">{unread} unread</span>
             )}
           </h1>
           <p className="mt-1 text-sm text-ink-500">
@@ -76,8 +76,8 @@ export default function Notifications() {
             className={clsx(
               "rounded-full px-4 py-2 text-sm font-semibold transition-all",
               filter === f.id
-                ? "bg-linear-to-r from-ocean-600 to-ocean-500 text-white shadow-soft"
-                : "border border-ink-200 bg-white text-ink-500 hover:border-ocean-300 hover:text-ocean-700"
+                ? "bg-linear-to-r from-royal-600 to-royal-500 text-white shadow-soft"
+                : "border border-ink-200 bg-card text-ink-500 hover:border-royal-300 hover:text-royal-700"
             )}
           >
             {f.label}
@@ -94,7 +94,7 @@ export default function Notifications() {
               key={n.id}
               className={clsx(
                 "card flex items-start gap-4 p-5 transition-all hover:shadow-card",
-                !n.read && "border-l-4 border-l-sunset-400 bg-sunset-50/20"
+                !n.read && "border-l-4 border-l-flame-400 bg-flame-50/20"
               )}
             >
               <div className={clsx("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", meta.tone)}>
@@ -106,7 +106,7 @@ export default function Notifications() {
                     {n.title}
                   </p>
                   <span className={clsx("chip", meta.tone)}>{meta.label}</span>
-                  {!n.read && <span className="h-2 w-2 rounded-full bg-sunset-500" />}
+                  {!n.read && <span className="h-2 w-2 rounded-full bg-flame-500" />}
                 </div>
                 <p className="mt-1 text-sm leading-relaxed text-ink-500">{n.body}</p>
                 <p className="mt-1.5 text-xs text-ink-400">{n.time}</p>

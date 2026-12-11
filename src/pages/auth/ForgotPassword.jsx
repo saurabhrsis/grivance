@@ -33,7 +33,7 @@ export default function ForgotPassword() {
       subtitle="Verify your registered email or mobile number and we will send a one-time password to reset your credentials."
     >
       {/* Mode switch */}
-      <div className="flex rounded-2xl border border-ink-200 bg-white p-1.5">
+      <div className="flex rounded-2xl border border-ink-200 bg-card p-1.5">
         {[
           { id: "email", label: "Email OTP", icon: Mail },
           { id: "mobile", label: "Mobile OTP", icon: Smartphone },
@@ -45,8 +45,8 @@ export default function ForgotPassword() {
             className={clsx(
               "flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all",
               mode === m.id
-                ? "bg-linear-to-r from-ocean-600 to-ocean-500 text-white shadow-soft"
-                : "text-ink-500 hover:text-ocean-700"
+                ? "bg-linear-to-r from-royal-600 to-royal-500 text-white shadow-soft"
+                : "text-ink-500 hover:text-royal-700"
             )}
           >
             <m.icon size={16} /> {m.label}
@@ -120,12 +120,12 @@ export default function ForgotPassword() {
       <p className="mt-8 flex items-start gap-2 rounded-xl bg-sand-100 p-4 text-xs leading-relaxed text-ink-500">
         <ShieldCheck size={18} className="mt-0.5 shrink-0 text-emerald-500" />
         For security, password resets are allowed only for registered office accounts. If you are a citizen,
-        you don’t need an account — use the complaint ID and mobile number to track your complaints.
+        you don’t need an account: use the complaint ID and mobile number to track your complaints.
       </p>
 
       <p className="mt-6 text-center text-sm text-ink-500">
         Remembered it?{" "}
-        <Link to="/login" className="font-semibold text-ocean-600 hover:underline">Back to sign in</Link>
+        <Link to="/login" className="font-semibold text-royal-600 hover:underline">Back to sign in</Link>
       </p>
     </AuthShell>
   );

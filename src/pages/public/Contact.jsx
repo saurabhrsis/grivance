@@ -10,7 +10,7 @@ const talukaOffices = talukas.map((t) => ({
 }));
 
 const faqContact = [
-  { q: "Grievance not resolved within SLA", a: "Escalate automatically — or call the helpline with your complaint ID." },
+  { q: "Grievance not resolved within SLA", a: "Escalate automatically: or call the helpline with your complaint ID." },
   { q: "Wrong department assigned", a: "Use the ‘Request Re-assignment’ option on your complaint timeline." },
   { q: "Need help filing online", a: "Visit any taluka help counter or Common Service Centre for assisted filing." },
 ];
@@ -37,12 +37,12 @@ export default function Contact() {
       <section className="relative overflow-hidden bg-ink-950">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(24,158,154,0.22),transparent_55%)]" />
         <div className="container-x relative py-16 text-center">
-          <span className="section-kicker border-white/20 bg-white/10 text-ocean-100">Contact us</span>
+          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">Contact us</span>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             We are here to help
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-ink-200">
-            Reach the district helpline, drop us a message, or walk into your taluka office — whatever is easiest for you.
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/75">
+            Reach the district helpline, drop us a message, or walk into your taluka office: whatever is easiest for you.
           </p>
         </div>
       </section>
@@ -57,13 +57,13 @@ export default function Contact() {
             { icon: Clock, title: "Office Hours", lines: ["Monday – Saturday", "10:30 AM to 6:00 PM"] },
           ].map((c) => (
             <div key={c.title} className="card p-6">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ocean-50 text-ocean-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-royal-50 text-royal-600">
                 <c.icon size={21} />
               </div>
               <h3 className="mt-4 font-bold text-ink-900">{c.title}</h3>
               {c.lines.map((l, i) =>
                 c.href && i === 0 ? (
-                  <a key={i} href={c.href} className="mt-1 block text-sm font-medium text-ocean-600 hover:underline">{l}</a>
+                  <a key={i} href={c.href} className="mt-1 block text-sm font-medium text-royal-600 hover:underline">{l}</a>
                 ) : (
                   <p key={i} className="mt-1 text-sm text-ink-500">{l}</p>
                 )
@@ -123,20 +123,20 @@ export default function Contact() {
 
         <div className="space-y-6">
           <div className="card overflow-hidden">
-            <div className="bg-linear-to-r from-ocean-600 to-ocean-700 px-6 py-5 text-white">
+            <div className="bg-linear-to-r from-royal-600 to-royal-700 px-6 py-5 text-white">
               <h3 className="flex items-center gap-2 font-bold">
                 <Building2 size={19} /> Taluka Offices
               </h3>
-              <p className="mt-1 text-sm text-ocean-100/85">Walk-in help counters across the district</p>
+              <p className="mt-1 text-sm text-royal-100/85">Walk-in help counters across the district</p>
             </div>
             <ul className="max-h-[330px] divide-y divide-ink-100 overflow-y-auto">
               {talukaOffices.map((t) => (
-                <li key={t.taluka} className="flex items-center justify-between px-6 py-3.5 hover:bg-ocean-50/40">
+                <li key={t.taluka} className="flex items-center justify-between px-6 py-3.5 hover:bg-royal-50/40">
                   <div>
                     <p className="text-sm font-semibold text-ink-800">{t.taluka}</p>
                     <p className="text-xs text-ink-400">{t.office}</p>
                   </div>
-                  <a href={`tel:${t.phone}`} className="text-sm font-medium text-ocean-600 hover:underline">{t.phone}</a>
+                  <a href={`tel:${t.phone}`} className="text-sm font-medium text-royal-600 hover:underline">{t.phone}</a>
                 </li>
               ))}
             </ul>
@@ -148,7 +148,7 @@ export default function Contact() {
               {faqContact.map((f) => (
                 <li key={f.q}>
                   <p className="flex items-start gap-2 text-sm font-semibold text-ink-800">
-                    <ChevronDown size={16} className="mt-0.5 shrink-0 text-ocean-500" /> {f.q}
+                    <ChevronDown size={16} className="mt-0.5 shrink-0 text-royal-500" /> {f.q}
                   </p>
                   <p className="mt-1 pl-6 text-sm text-ink-500">{f.a}</p>
                 </li>

@@ -1,5 +1,5 @@
 /**
- * officeApi — every authenticated endpoint of the grievance backend
+ * officeApi: every authenticated endpoint of the grievance backend
  * (`/user/*`, `/department/*`, `/sub-department/*`, `/post-department/*`,
  * `/user-department/*`, `/complaint-management/*`, `/data-to-export/*`).
  *

@@ -112,13 +112,13 @@ export default function RaiseComplaintCC() {
     <div className="mx-auto max-w-3xl space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3.5">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-sunset-400 to-sunset-500 text-white shadow-soft">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-flame-400 to-flame-500 text-white shadow-soft">
           <Headphones size={22} />
         </div>
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-ink-900">Raise Complaint · Citizen Desk</h1>
           <p className="mt-0.5 text-sm text-ink-500">
-            Counter-assisted filing — verify the citizen’s mobile number, then register the grievance.
+            Counter-assisted filing: verify the citizen’s mobile number, then register the grievance.
           </p>
         </div>
       </div>
@@ -133,7 +133,7 @@ export default function RaiseComplaintCC() {
                   className={clsx(
                     "flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold",
                     i < step && "bg-emerald-500 text-white",
-                    i === step && "bg-linear-to-br from-ocean-500 to-ocean-700 text-white shadow-soft",
+                    i === step && "bg-linear-to-br from-royal-500 to-royal-700 text-white shadow-soft",
                     i > step && "bg-ink-100 text-ink-400"
                   )}
                 >
@@ -151,7 +151,7 @@ export default function RaiseComplaintCC() {
       <div className="card p-8">
         {step === 0 && (
           <div className="animate-fadeUp">
-            <h2 className="text-lg font-bold text-ink-900">Step 1 — Mobile verification</h2>
+            <h2 className="text-lg font-bold text-ink-900">Step 1: Mobile verification</h2>
             <p className="mt-1 text-sm text-ink-500">An OTP is sent to the citizen’s mobile before filing.</p>
 
             <div className="mt-6">
@@ -173,9 +173,9 @@ export default function RaiseComplaintCC() {
             </div>
 
             {otpSent && (
-              <div className="mt-5 rounded-2xl border border-ocean-100 bg-ocean-50/60 p-5 animate-fadeUp">
-                <p className="flex items-center gap-2 text-sm font-semibold text-ocean-800">
-                  <ShieldCheck size={16} /> OTP sent to +91 {mobile} — ask the citizen for the code
+              <div className="mt-5 rounded-2xl border border-royal-100 bg-royal-50/60 p-5 animate-fadeUp">
+                <p className="flex items-center gap-2 text-sm font-semibold text-royal-800">
+                  <ShieldCheck size={16} /> OTP sent to +91 {mobile}: ask the citizen for the code
                 </p>
                 <div className="mt-4">
                   <Field label="Enter OTP" error={otpErr} hint="Demo: any 6 digits">
@@ -199,9 +199,9 @@ export default function RaiseComplaintCC() {
 
         {step === 1 && (
           <form className="animate-fadeUp" onSubmit={submit} noValidate>
-            <h2 className="text-lg font-bold text-ink-900">Step 2 — Complaint details</h2>
+            <h2 className="text-lg font-bold text-ink-900">Step 2: Complaint details</h2>
             <p className="mt-1 text-sm text-ink-500">
-              Verified mobile: <b className="text-ocean-700">+91 {mobile}</b>
+              Verified mobile: <b className="text-royal-700">+91 {mobile}</b>
             </p>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -276,11 +276,11 @@ export default function RaiseComplaintCC() {
             </div>
             <h2 className="mt-5 text-xl font-bold text-ink-900">Complaint registered!</h2>
             <p className="mt-2 text-sm text-ink-500">
-              Share the complaint ID with the citizen — they can track it on the public portal with their mobile number.
+              Share the complaint ID with the citizen: they can track it on the public portal with their mobile number.
             </p>
-            <div className="mx-auto mt-6 max-w-xs rounded-2xl border-2 border-dashed border-ocean-300 bg-ocean-50/70 px-6 py-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-ocean-600">Complaint ID</p>
-              <p className="mt-1.5 text-2xl font-bold tracking-wide text-ocean-800">{complaintId}</p>
+            <div className="mx-auto mt-6 max-w-xs rounded-2xl border-2 border-dashed border-royal-300 bg-royal-50/70 px-6 py-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-royal-600">Complaint ID</p>
+              <p className="mt-1.5 text-2xl font-bold tracking-wide text-royal-800">{complaintId}</p>
               <button className="btn-soft btn-sm mt-3" onClick={() => {
                 navigator.clipboard?.writeText(complaintId);
                 setCopied(true);

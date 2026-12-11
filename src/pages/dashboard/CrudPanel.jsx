@@ -205,7 +205,7 @@ export default function CrudPanel({ kind }) {
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-ocean-500 to-ocean-700 text-white shadow-soft">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-royal-500 to-royal-700 text-white shadow-soft">
             <Icon size={22} />
           </div>
           <div>
@@ -247,10 +247,10 @@ export default function CrudPanel({ kind }) {
             <tbody>
               {pageRows.map((r) => (
                 <tr key={r.id}>
-                  <td><span className="font-mono text-xs font-semibold text-ocean-700">{r.id}</span></td>
+                  <td><span className="font-mono text-xs font-semibold text-royal-700">{r.id}</span></td>
                   {cfg.columns.map((c) => (
                     <td key={c.key} className={clsx(c.key === "name" && "font-semibold text-ink-800")}>
-                      {c.badge ? <StatusBadge status={r[c.key]} /> : <span className="text-xs">{r[c.key] ?? "—"}</span>}
+                      {c.badge ? <StatusBadge status={r[c.key]} /> : <span className="text-xs">{r[c.key] ?? ""}</span>}
                     </td>
                   ))}
                   <td>
@@ -318,7 +318,7 @@ export default function CrudPanel({ kind }) {
       <ConfirmDialog
         open={!!confirm}
         title="Delete record?"
-        message={`This will permanently remove ${confirm?.id ? `${confirm.id} — ` : ""}${confirm?.name || "this record"}. This action cannot be undone.`}
+        message={`This will permanently remove ${confirm?.id ? `${confirm.id}: ` : ""}${confirm?.name || "this record"}. This action cannot be undone.`}
         onCancel={() => setConfirm(null)}
         onConfirm={() => {
           remove(cfg.collection, confirm.id);

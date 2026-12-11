@@ -61,10 +61,10 @@ export default function SignIn() {
 
         <div className="flex items-center justify-between text-sm">
           <label className="flex cursor-pointer items-center gap-2 text-ink-600">
-            <input type="checkbox" className="h-4 w-4 rounded border-ink-300 text-ocean-600 focus:ring-ocean-400" />
+            <input type="checkbox" className="h-4 w-4 rounded border-ink-300 text-royal-600 focus:ring-royal-400" />
             Remember me
           </label>
-          <Link to="/forgot-password" className="font-semibold text-ocean-600 hover:underline">
+          <Link to="/forgot-password" className="font-semibold text-royal-600 hover:underline">
             Forgot password?
           </Link>
         </div>
@@ -75,8 +75,8 @@ export default function SignIn() {
       </form>
 
       {/* Demo accounts */}
-      <div className="mt-8 rounded-2xl border border-ocean-100 bg-ocean-50/60 p-5">
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ocean-700">
+      <div className="mt-8 rounded-2xl border border-royal-100 bg-royal-50/60 p-5">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-royal-700">
           <Info size={14} /> Demo accounts
         </p>
         <div className="mt-3 space-y-2">
@@ -85,7 +85,7 @@ export default function SignIn() {
               key={a.id}
               type="button"
               onClick={() => { setUsername(a.username); setPassword(a.password); setError(""); }}
-              className="flex w-full items-center justify-between rounded-xl border border-ocean-100 bg-white px-4 py-2.5 text-left transition-all hover:border-ocean-300 hover:shadow-soft"
+              className="flex w-full items-center justify-between rounded-xl border border-royal-100 bg-card px-4 py-2.5 text-left transition-all hover:border-royal-300 hover:shadow-soft"
             >
               <div>
                 <p className="text-sm font-semibold text-ink-800">{a.role}</p>

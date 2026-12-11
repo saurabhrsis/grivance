@@ -37,16 +37,16 @@ export function PriorityBadge({ priority }) {
   const map = {
     High: "bg-rose-50 text-rose-600 ring-1 ring-rose-200",
     Medium: "bg-amber-50 text-amber-600 ring-1 ring-amber-200",
-    Low: "bg-ocean-50 text-ocean-700 ring-1 ring-ocean-200",
+    Low: "bg-royal-50 text-royal-700 ring-1 ring-royal-200",
   };
   return <span className={clsx("chip", map[priority] || map.Low)}>{priority}</span>;
 }
 
 /* ---------- Stat card ---------- */
-export function StatCard({ icon: Icon, label, value, sub, tone = "ocean" }) {
+export function StatCard({ icon: Icon, label, value, sub, tone = "royal" }) {
   const tones = {
-    ocean: "from-ocean-500 to-ocean-600",
-    sunset: "from-sunset-400 to-sunset-500",
+    royal: "from-royal-500 to-royal-600",
+    flame: "from-flame-400 to-flame-500",
     ink: "from-ink-500 to-ink-700",
     emerald: "from-emerald-400 to-emerald-600",
     violet: "from-violet-400 to-violet-600",
@@ -65,7 +65,7 @@ export function StatCard({ icon: Icon, label, value, sub, tone = "ocean" }) {
         <div
           className={clsx(
             "flex h-11 w-11 items-center justify-center rounded-2xl bg-linear-to-br text-white shadow-soft transition-transform group-hover:scale-110",
-            tones[tone] || tones.ocean
+            tones[tone] || tones.royal
           )}
         >
           <Icon size={20} />
@@ -114,7 +114,7 @@ export function Modal({ open, onClose, title, children, footer, wide }) {
       <div className="absolute inset-0 bg-ink-950/50 backdrop-blur-sm" onClick={onClose} />
       <div
         className={clsx(
-          "relative z-10 max-h-[88vh] w-full overflow-hidden rounded-2xl bg-white shadow-lift animate-pop",
+          "relative z-10 max-h-[88vh] w-full overflow-hidden rounded-2xl bg-card shadow-lift animate-pop",
           wide ? "max-w-3xl" : "max-w-lg"
         )}
       >
@@ -179,7 +179,7 @@ export function Pagination({ page, pageCount, onChange }) {
             onClick={() => onChange(p)}
             className={clsx(
               "h-8 w-8 rounded-lg text-xs font-semibold transition-colors",
-              p === page ? "bg-ocean-600 text-white shadow-soft" : "text-ink-500 hover:bg-ink-100"
+              p === page ? "bg-royal-600 text-white shadow-soft" : "text-ink-500 hover:bg-ink-100"
             )}
           >
             {p}
@@ -201,7 +201,7 @@ export function Pagination({ page, pageCount, onChange }) {
 export function EmptyState({ icon: Icon, title = "Nothing here yet", text }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-ocean-50 text-ocean-500">
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-royal-50 text-royal-500">
         <Icon size={28} />
       </div>
       <h3 className="mt-4 text-base font-semibold text-ink-800">{title}</h3>
@@ -213,17 +213,17 @@ export function EmptyState({ icon: Icon, title = "Nothing here yet", text }) {
 /* ---------- Timeline ---------- */
 export function Timeline({ items }) {
   return (
-    <ol className="relative ml-2 space-y-6 border-l-2 border-dashed border-ocean-200 pl-6">
+    <ol className="relative ml-2 space-y-6 border-l-2 border-dashed border-royal-200 pl-6">
       {items.map((t, i) => (
         <li key={i} className="relative">
           <span
             className={clsx(
               "absolute -left-[31px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-white",
-              i === items.length - 1 ? "bg-sunset-500" : "bg-ocean-500"
+              i === items.length - 1 ? "bg-flame-500" : "bg-royal-500"
             )}
           />
           <p className="text-sm font-semibold text-ink-800">{t.label}</p>
-          <p className="text-xs font-medium text-ocean-600">{t.date}</p>
+          <p className="text-xs font-medium text-royal-600">{t.date}</p>
           {t.note && <p className="mt-1 text-sm text-ink-500">{t.note}</p>}
         </li>
       ))}
@@ -232,7 +232,7 @@ export function Timeline({ items }) {
 }
 
 /* ---------- Progress ring ---------- */
-export function ProgressRing({ value = 0, size = 72, stroke = 8, color = "#0d7f7e", track = "#e8eef2", children }) {
+export function ProgressRing({ value = 0, size = 72, stroke = 8, color = "#3448e6", track = "#e3eaf2", children }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return (
@@ -261,13 +261,13 @@ export function SectionHeading({ kicker, title, subtitle, center = true, light =
   return (
     <div className={clsx("max-w-2xl", center && "mx-auto text-center")}>
       {kicker && (
-        <span className={clsx("section-kicker", light && "border-white/20 bg-white/10 text-ocean-100")}>
+        <span className={clsx("section-kicker", light && "border-white/20 bg-white/10 text-royal-100")}>
           {kicker}
         </span>
       )}
       <h2 className={clsx("section-title", light && "text-white")}>{title}</h2>
       {subtitle && (
-        <p className={clsx("mt-3 text-base leading-relaxed", light ? "text-ocean-100/90" : "text-ink-500")}>
+        <p className={clsx("mt-3 text-base leading-relaxed", light ? "text-royal-100/90" : "text-ink-500")}>
           {subtitle}
         </p>
       )}
@@ -288,7 +288,7 @@ export function Avatar({ name = "", size = "md" }) {
   return (
     <div
       className={clsx(
-        "flex shrink-0 items-center justify-center rounded-full bg-linear-to-br from-ocean-500 to-ocean-700 font-bold text-white shadow-soft",
+        "flex shrink-0 items-center justify-center rounded-full bg-linear-to-br from-royal-500 to-royal-700 font-bold text-white shadow-soft",
         sizes[size]
       )}
     >

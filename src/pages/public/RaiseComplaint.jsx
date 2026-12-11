@@ -19,21 +19,21 @@ export default function RaiseComplaint() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
 
-  // step 0 — mobile + OTP
+  // step 0: mobile + OTP
   const [mobile, setMobile] = useState("");
   const [mobileErr, setMobileErr] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [otp, setOtp] = useState("");
   const [otpErr, setOtpErr] = useState("");
 
-  // step 1 — details
+  // step 1: details
   const [form, setForm] = useState({
     name: "", email: "", category: "", taluka: "", village: "",
     landmark: "", title: "", description: "", priority: "Medium",
   });
   const [errors, setErrors] = useState({});
 
-  // step 2 — confirmation
+  // step 2: confirmation
   const [complaintId, setComplaintId] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -119,11 +119,11 @@ export default function RaiseComplaint() {
 
       <div className="container-x relative pt-12">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="section-kicker border-white/20 bg-white/10 text-ocean-100">Raise a complaint</span>
+          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">Raise a complaint</span>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Let’s get your issue to the right desk
           </h1>
-          <p className="mt-3 text-lg text-ink-200">
+          <p className="mt-3 text-lg text-white/75">
             Free · No paperwork · Tracked end-to-end with your complaint ID.
           </p>
         </div>
@@ -137,13 +137,13 @@ export default function RaiseComplaint() {
                   className={clsx(
                     "flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold transition-all",
                     i < step && "bg-emerald-500 text-white",
-                    i === step && "bg-linear-to-br from-sunset-400 to-sunset-500 text-white shadow-lift scale-110",
-                    i > step && "bg-white/10 text-ocean-200"
+                    i === step && "bg-linear-to-br from-flame-400 to-flame-500 text-white shadow-lift scale-110",
+                    i > step && "bg-white/10 text-royal-200"
                   )}
                 >
                   {i < step ? <CheckCircle2 size={20} /> : <s.icon size={19} />}
                 </div>
-                <span className={clsx("text-xs font-semibold", i <= step ? "text-white" : "text-ocean-200/70")}>
+                <span className={clsx("text-xs font-semibold", i <= step ? "text-white" : "text-royal-200/70")}>
                   {s.label}
                 </span>
               </div>
@@ -155,12 +155,12 @@ export default function RaiseComplaint() {
         </div>
 
         {/* Card */}
-        <div className="mx-auto mt-8 max-w-3xl rounded-3xl bg-white p-8 shadow-lift sm:p-10">
+        <div className="mx-auto mt-8 max-w-3xl rounded-3xl bg-card p-8 shadow-lift sm:p-10">
           {/* ---- STEP 0: mobile verification ---- */}
           {step === 0 && (
             <div className="animate-fadeUp">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ocean-50 text-ocean-600">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-royal-50 text-royal-600">
                   <Smartphone size={21} />
                 </div>
                 <div>
@@ -193,8 +193,8 @@ export default function RaiseComplaint() {
               </div>
 
               {otpSent && (
-                <div className="mt-6 rounded-2xl border border-ocean-100 bg-ocean-50/60 p-5 animate-fadeUp">
-                  <p className="flex items-center gap-2 text-sm font-semibold text-ocean-800">
+                <div className="mt-6 rounded-2xl border border-royal-100 bg-royal-50/60 p-5 animate-fadeUp">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-royal-800">
                     <ShieldCheck size={16} /> OTP sent to +91 {mobile}
                   </p>
                   <div className="mt-4">
@@ -221,7 +221,7 @@ export default function RaiseComplaint() {
                 <ShieldCheck size={20} className="mt-0.5 shrink-0 text-emerald-500" />
                 Your mobile number is used only for complaint updates and is never displayed publicly.
                 By continuing you agree to the{" "}
-                <Link to="/terms" className="font-semibold text-ocean-600 hover:underline">Terms & Conditions</Link>.
+                <Link to="/terms" className="font-semibold text-royal-600 hover:underline">Terms & Conditions</Link>.
               </div>
             </div>
           )}
@@ -230,13 +230,13 @@ export default function RaiseComplaint() {
           {step === 1 && (
             <form className="animate-fadeUp" onSubmit={submitComplaint} noValidate>
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ocean-50 text-ocean-600">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-royal-50 text-royal-600">
                   <FileText size={21} />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-ink-900">Complaint details</h2>
                   <p className="text-sm text-ink-500">
-                    Verified mobile: <b className="text-ocean-700">+91 {mobile}</b>
+                    Verified mobile: <b className="text-royal-700">+91 {mobile}</b>
                   </p>
                 </div>
               </div>
@@ -296,7 +296,7 @@ export default function RaiseComplaint() {
 
                 <div className="sm:col-span-2">
                   <Field label="Complaint title" error={errors.title}>
-                    <Input placeholder="Short summary — e.g. Pipeline leakage near bus stop" value={form.title} error={errors.title}
+                    <Input placeholder="Short summary: e.g. Pipeline leakage near bus stop" value={form.title} error={errors.title}
                       onChange={(e) => setForm({ ...form, title: e.target.value })} />
                   </Field>
                 </div>
@@ -332,9 +332,9 @@ export default function RaiseComplaint() {
                 A confirmation has been sent to <b>+91 {mobile}</b>. Save your complaint ID to track status updates.
               </p>
 
-              <div className="mx-auto mt-7 max-w-sm rounded-2xl border-2 border-dashed border-ocean-300 bg-ocean-50/70 px-6 py-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-ocean-600">Your complaint ID</p>
-                <p className="mt-1.5 text-2xl font-bold tracking-wide text-ocean-800">{complaintId}</p>
+              <div className="mx-auto mt-7 max-w-sm rounded-2xl border-2 border-dashed border-royal-300 bg-royal-50/70 px-6 py-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-royal-600">Your complaint ID</p>
+                <p className="mt-1.5 text-2xl font-bold tracking-wide text-royal-800">{complaintId}</p>
                 <button
                   className="btn-soft btn-sm mt-3"
                   onClick={() => {
@@ -384,9 +384,9 @@ export default function RaiseComplaint() {
         </div>
 
         {/* helpline strip */}
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ocean-100/80">
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-royal-100/80">
           Prefer to file offline? Call the toll-free helpline{" "}
-          <a href={`tel:${district.helpline}`} className="font-semibold text-sunset-300 hover:underline">{district.helpline}</a>{" "}
+          <a href={`tel:${district.helpline}`} className="font-semibold text-flame-300 hover:underline">{district.helpline}</a>{" "}
           or visit your nearest taluka help counter.
         </p>
       </div>

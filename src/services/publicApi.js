@@ -1,5 +1,5 @@
 /**
- * publicApi — every `/public-portal/*` endpoint of the grievance backend.
+ * publicApi: every `/public-portal/*` endpoint of the grievance backend.
  * Paths match the legacy backend 1:1 (Vande-Matram Node API) so the existing
  * server works unchanged; calling code benefits from the new httpClient.
  */
@@ -97,9 +97,9 @@ export const publicApi = {
           title: cd.complaintTitle || String(cd.complaintDescription || "New complaint").slice(0, 70),
           category: cd.complaintType || "Other",
           department: cd.departmentName || "Revenue & Disaster Management",
-          subDepartment: cd.subDepartmentName || "—",
+          subDepartment: cd.subDepartmentName || "",
           taluka: cd.panchayatSamiti || pd.taluka || "Ratnagiri",
-          village: cd.city || cd.gramPanchayat || pd.village || "—",
+          village: cd.city || cd.gramPanchayat || pd.village || "",
           applicant: pd.applicantName || pd.name || "Citizen",
           mobile: f.mobileNumber || pd.mobileNumber || "",
           priority: cd.priority || "Medium",

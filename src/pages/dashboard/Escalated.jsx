@@ -30,7 +30,7 @@ export default function Escalated() {
       timeline: [
         ...detail.timeline,
         {
-          label: `Collector review — ${newStatus}`,
+          label: `Collector review: ${newStatus}`,
           date: today,
           note: remark.trim() || "Escalation reviewed at district level",
         },
@@ -47,7 +47,7 @@ export default function Escalated() {
     const sync = syncByStatus[newStatus];
     if (sync) {
       sync({ complaintId: detail.id, status: newStatus, remark: remark.trim(), escalatedReview: true }).catch(() => {
-        /* demo mode — local store remains the source of truth */
+        /* demo mode: local store remains the source of truth */
       });
     }
 
@@ -72,7 +72,7 @@ export default function Escalated() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-rose-100 bg-linear-to-r from-rose-50 to-sunset-50 p-5">
+      <div className="rounded-2xl border border-rose-100 bg-linear-to-r from-rose-50 to-flame-50 p-5">
         <p className="flex items-center gap-2 text-sm font-semibold text-rose-700">
           <Timer size={17} /> {rows.length} complaints are past SLA
           <span className="font-normal text-rose-600/80">
@@ -99,7 +99,7 @@ export default function Escalated() {
             <tbody>
               {rows.map((c) => (
                 <tr key={c.id}>
-                  <td><span className="font-mono text-xs font-semibold text-ocean-700">{c.id}</span></td>
+                  <td><span className="font-mono text-xs font-semibold text-royal-700">{c.id}</span></td>
                   <td>
                     <p className="max-w-[230px] truncate font-semibold text-ink-800">{c.title}</p>
                     <p className="text-xs text-ink-400">{c.category}</p>

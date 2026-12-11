@@ -17,7 +17,7 @@ function ChartCard({ title, icon: Icon, children }) {
   return (
     <div className="card p-6">
       <h3 className="flex items-center gap-2 font-bold text-ink-900">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ocean-50 text-ocean-600">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-royal-50 text-royal-600">
           <Icon size={16} />
         </span>
         {title}
@@ -100,9 +100,9 @@ export default function Reports() {
       {/* KPI strip */}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard icon={TrendingUp} label="Avg. resolution days" value="11.4" sub="↓ 2.1 days vs last period" tone="emerald" />
-        <StatCard icon={BarChart3} label="Complaints this period" value="858" sub="↑ 12% vs last period" tone="ocean" />
+        <StatCard icon={BarChart3} label="Complaints this period" value="858" sub="↑ 12% vs last period" tone="royal" />
         <StatCard icon={PieIcon} label="First-call resolution" value="64%" sub="Resolved without reopening" tone="violet" />
-        <StatCard icon={Map} label="Talukas active" value="9 / 9" sub="All field offices reporting" tone="sunset" />
+        <StatCard icon={Map} label="Talukas active" value="9 / 9" sub="All field offices reporting" tone="flame" />
       </div>
 
       {/* Charts */}
@@ -111,13 +111,13 @@ export default function Reports() {
           <div className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthlyTrend} margin={{ top: 5, right: 5, left: -18, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e8eef2" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e3eaf2" />
                 <XAxis dataKey="month" tick={{ fontSize: 12, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 12, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12 }} />
+                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12 }} />
                 <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="registered" fill="#189e9a" radius={[6, 6, 0, 0]} barSize={22} name="Registered" />
-                <Bar dataKey="resolved" fill="#fb7d38" radius={[6, 6, 0, 0]} barSize={22} name="Resolved" />
+                <Bar dataKey="registered" fill="#4c63f5" radius={[6, 6, 0, 0]} barSize={22} name="Registered" />
+                <Bar dataKey="resolved" fill="#ff7420" radius={[6, 6, 0, 0]} barSize={22} name="Resolved" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -130,7 +130,7 @@ export default function Reports() {
                 <Pie data={statusSummary} dataKey="value" nameKey="label" outerRadius={105} paddingAngle={3} cornerRadius={6}>
                   {statusSummary.map((entry, i) => <Cell key={entry.label} fill={entry.color} />)}
                 </Pie>
-                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12 }} />
+                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12 }} />
                 <Legend iconType="circle" iconSize={8} formatter={(v) => <span style={{ fontSize: 11, color: "#4c7887" }}>{v}</span>} />
               </PieChart>
             </ResponsiveContainer>
@@ -141,11 +141,11 @@ export default function Reports() {
           <div className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={departmentWise} layout="vertical" margin={{ left: 10, right: 16 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e8eef2" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e3eaf2" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 11, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
                 <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#4c7887" }} axisLine={false} tickLine={false} width={92} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12 }} />
-                <Bar dataKey="value" fill="#0d7f7e" radius={[0, 8, 8, 0]} barSize={17} name="Complaints" />
+                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12 }} />
+                <Bar dataKey="value" fill="#3448e6" radius={[0, 8, 8, 0]} barSize={17} name="Complaints" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -161,10 +161,10 @@ export default function Reports() {
                     <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e8eef2" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e3eaf2" />
                 <XAxis dataKey="name" tick={{ fontSize: 10, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12 }} />
+                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12 }} />
                 <Area type="monotone" dataKey="value" stroke="#7c3aed" strokeWidth={2.5} fill="url(#gTal)" name="Complaints" />
               </AreaChart>
             </ResponsiveContainer>
@@ -176,7 +176,7 @@ export default function Reports() {
       <div className="card overflow-hidden">
         <div className="border-b border-ink-100 px-6 py-4">
           <h3 className="flex items-center gap-2 font-bold text-ink-900">
-            <CalendarRange size={17} className="text-ocean-600" /> Month-wise summary · {period}
+            <CalendarRange size={17} className="text-royal-600" /> Month-wise summary · {period}
           </h3>
         </div>
         <div className="overflow-x-auto">
@@ -204,7 +204,7 @@ export default function Reports() {
                       <div className="flex items-center gap-2">
                         <div className="h-2 w-28 overflow-hidden rounded-full bg-ink-100">
                           <div
-                            className="h-full rounded-full bg-linear-to-r from-ocean-500 to-emerald-400"
+                            className="h-full rounded-full bg-linear-to-r from-royal-500 to-emerald-400"
                             style={{ width: `${rate}%` }}
                           />
                         </div>

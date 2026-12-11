@@ -43,19 +43,19 @@ export default function TrackComplaint() {
 
       <div className="container-x relative pt-12">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="section-kicker border-white/20 bg-white/10 text-ocean-100">
+          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">
             <FileSearch size={13} /> Track complaint
           </span>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Where is my complaint right now?
           </h1>
-          <p className="mt-3 text-lg text-ink-200">
-            Enter your complaint ID to see the full status timeline — live from the department desk.
+          <p className="mt-3 text-lg text-white/75">
+            Enter your complaint ID to see the full status timeline: live from the department desk.
           </p>
         </div>
 
         {/* Search card */}
-        <div className="mx-auto mt-9 max-w-2xl rounded-3xl bg-white p-8 shadow-lift">
+        <div className="mx-auto mt-9 max-w-2xl rounded-3xl bg-card p-8 shadow-lift">
           <form onSubmit={search} noValidate>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Complaint ID">
@@ -84,7 +84,7 @@ export default function TrackComplaint() {
               <SearchCheck size={17} /> Track status
             </button>
             <p className="mt-3 text-center text-xs text-ink-400">
-              Try the demo ID <button type="button" className="font-semibold text-ocean-600 hover:underline"
+              Try the demo ID <button type="button" className="font-semibold text-royal-600 hover:underline"
                 onClick={() => { setId("RNG-2026-0142"); setMobile("4412"); }}>RNG-2026-0142</button>
             </p>
           </form>
@@ -92,10 +92,10 @@ export default function TrackComplaint() {
 
         {/* Result */}
         {result && (
-          <div className="mx-auto mt-8 max-w-4xl rounded-3xl bg-white shadow-lift overflow-hidden animate-fadeUp">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink-100 bg-linear-to-r from-ocean-50 to-sand-50 px-8 py-6">
+          <div className="mx-auto mt-8 max-w-4xl rounded-3xl bg-card shadow-lift overflow-hidden animate-fadeUp">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink-100 bg-linear-to-r from-royal-50 to-sand-50 px-8 py-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-ocean-600">{result.id}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-royal-600">{result.id}</p>
                 <h2 className="mt-1 text-xl font-bold text-ink-900">{result.title}</h2>
                 <p className="mt-1 text-sm text-ink-500">
                   {result.category} · {result.village}, {result.taluka} taluka
@@ -141,9 +141,9 @@ export default function TrackComplaint() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-ocean-100 bg-ocean-50/60 p-5">
-                  <p className="text-sm font-semibold text-ocean-800">Need to add information?</p>
-                  <p className="mt-1 text-sm text-ocean-700/80">
+                <div className="rounded-2xl border border-royal-100 bg-royal-50/60 p-5">
+                  <p className="text-sm font-semibold text-royal-800">Need to add information?</p>
+                  <p className="mt-1 text-sm text-royal-700/80">
                     Call the helpline with your complaint ID, or respond to the SMS link sent at registration.
                   </p>
                 </div>
@@ -153,16 +153,16 @@ export default function TrackComplaint() {
         )}
 
         {searched && !result && !error && (
-          <div className="mx-auto mt-8 max-w-2xl rounded-3xl bg-white p-12 text-center shadow-lift">
+          <div className="mx-auto mt-8 max-w-2xl rounded-3xl bg-card p-12 text-center shadow-lift">
             <Inbox size={40} className="mx-auto text-ink-300" />
             <p className="mt-4 text-ink-500">Enter a complaint ID to begin.</p>
           </div>
         )}
 
         <div className="mx-auto mt-10 max-w-2xl text-center">
-          <p className="text-sm text-ocean-100/80">
+          <p className="text-sm text-royal-100/80">
             Don’t have a complaint yet?{" "}
-            <Link to="/raise-complaint" className="inline-flex items-center gap-1 font-semibold text-sunset-300 hover:underline">
+            <Link to="/raise-complaint" className="inline-flex items-center gap-1 font-semibold text-flame-300 hover:underline">
               Raise a new complaint <ArrowRight size={14} />
             </Link>
           </p>

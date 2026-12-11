@@ -13,7 +13,7 @@ export default function Privacy() {
       </Clause>
       <Clause n="2" title="How we use your information">
         <p>
-          Your information is used solely for grievance redressal — routing the complaint to the concerned
+          Your information is used solely for grievance redressal: routing the complaint to the concerned
           officer, sending status updates via SMS, and generating anonymised district statistics. We do not
           sell or share personal data with any commercial entity.
         </p>

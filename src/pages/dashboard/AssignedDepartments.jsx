@@ -8,7 +8,7 @@ import { useAuth } from "../../context/AuthContext";
 import { clsx } from "../../lib/cn";
 import { EmptyState, Toast } from "../../components/ui";
 
-const tones = ["from-ocean-500 to-ocean-700", "from-sunset-400 to-sunset-500", "from-emerald-500 to-emerald-600", "from-violet-500 to-violet-600", "from-sky-500 to-sky-600", "from-ink-500 to-ink-700"];
+const tones = ["from-royal-500 to-royal-700", "from-flame-400 to-flame-500", "from-emerald-500 to-emerald-600", "from-violet-500 to-violet-600", "from-sky-500 to-sky-600", "from-ink-500 to-ink-700"];
 
 export default function AssignedDepartments() {
   const { user } = useAuth();
@@ -64,13 +64,13 @@ export default function AssignedDepartments() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-ink-900">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-ocean-50 text-ocean-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-royal-50 text-royal-600">
               <Building2 size={21} />
             </span>
             Assigned Departments
           </h1>
           <p className="mt-1 text-sm text-ink-500">
-            Departments under your oversight as <b>{user?.designation || "Super User"}</b> — cross-department
+            Departments under your oversight as <b>{user?.designation || "Super User"}</b>: cross-department
             complaint visibility and escalation review.
           </p>
         </div>
@@ -87,7 +87,7 @@ export default function AssignedDepartments() {
       {/* summary strip */}
       <div className="grid gap-5 sm:grid-cols-3">
         <div className="card flex items-center gap-4 p-5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ocean-50 text-ocean-600">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-royal-50 text-royal-600">
             <Building2 size={20} />
           </div>
           <div>
@@ -130,7 +130,7 @@ export default function AssignedDepartments() {
                 <div className={clsx("flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-soft bg-linear-to-br", tones[i % tones.length])}>
                   <Building2 size={20} />
                 </div>
-                <span className="chip bg-ocean-50 text-ocean-700 ring-1 ring-ocean-100">
+                <span className="chip bg-royal-50 text-royal-700 ring-1 ring-royal-100">
                   <Network size={12} /> {d.code || "DEPT"}
                 </span>
               </div>
@@ -166,12 +166,12 @@ export default function AssignedDepartments() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-ocean-100 bg-ocean-50/50 p-5">
+      <div className="rounded-2xl border border-royal-100 bg-royal-50/50 p-5">
         <p className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-600">
           <ShieldCheck size={18} className="mt-0.5 shrink-0 text-emerald-500" />
           Super users see complaints across every department in their scope. Escalated (SLA-breached)
           complaints from these departments are queued in <b>Escalated Review</b> for district-level
-          disposition — mirroring the weekly District Grievance Redressal Committee process.
+          disposition: mirroring the weekly District Grievance Redressal Committee process.
         </p>
       </div>
     </div>

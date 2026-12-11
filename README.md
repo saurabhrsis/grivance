@@ -1,11 +1,13 @@
 # Ratnagiri Grievance Portal · जनसमाधान
 
-A complete, modern rebuild of the district **Public Grievance Redressal System** — this time for
+A complete, modern rebuild of the district **Public Grievance Redressal System**: this time for
 **Ratnagiri district** (Konkan Division, Maharashtra), with a fresh design language that moves away
 from traditional government-software look-and-feel.
 
-> 🎨 Design system: deep Konkan-coast **teal** + warm **sunset coral** accents, soft cards, glass
-> headers, Inter typography — a clean, contemporary SaaS-style experience.
+> 🎨 Design system: vivid **royal blue** (#4c63f5) + **flame orange** (#f96007) + gold accents, soft
+> cards, glass headers, Inter typography. A clean, contemporary SaaS-style experience with no dull
+> greens. The official **Ratnagiri Nagar Parishad** emblem and the **Government of Maharashtra** mudra
+> are used in the header, footer and auth screens.
 
 ## ✨ What's inside
 
@@ -13,7 +15,7 @@ from traditional government-software look-and-feel.
 | Page | Highlights |
 |---|---|
 | **Home** | Hero with live counters, quick actions, resolution-rate ring, how-it-works, departments, district administration, FAQ preview, testimonial, CTA band |
-| **Raise a Complaint** | 3-step flow — mobile OTP verification → complaint form (category, taluka, village, priority) → confirmation with complaint ID |
+| **Raise a Complaint** | 3-step flow: mobile OTP verification → complaint form (category, taluka, village, priority) → confirmation with complaint ID |
 | **Track Complaint** | Lookup by complaint ID + mobile, full status timeline, SLA info |
 | **Complaint Register** | Public list with search + filters (status / taluka / category), pagination, detail modal |
 | **Departments** | All 10 district departments with heads & coverage |
@@ -25,12 +27,13 @@ from traditional government-software look-and-feel.
 | **Dashboard overview** | All | KPI cards, complaint trend chart, status donut, dept-wise bars, recent complaints, notifications |
 | **Complaint Lookups** | All | Tabs: All / New / In Progress / Resolved / Re-opened / Closed / Rejected · filters · CSV export · manage modal with status actions + remark timeline |
 | **Escalated Complaints** | Admin / Dept | SLA-breached complaints, overdue badges, district-review actions |
-| **Department / Sub-Department / Post / User / Super-User Management** | Admin | Full CRUD — search, create/edit modals, delete confirm, pagination |
+| **Department / Sub-Department / Post / User / Super-User Management** | Admin | Full CRUD: search, create/edit modals, delete confirm, pagination |
 | **Notifications** | All | Type filters (escalation / assignment / resolution / info), mark-read |
 | **Reports** | All | Period & dept filters, 4 charts, month-wise summary table, CSV export, print |
 | **Raise Complaint (Citizen Desk)** | Customer Care | Counter-assisted filing with mobile OTP |
 | **Profile** | All | Account details, notification preferences, change password |
-| **Auth** | — | Split-screen sign-in with demo accounts, forgot-password (email/mobile OTP), reset password |
+| **Auth** | All | Split-screen sign-in with demo accounts, forgot-password (email/mobile OTP), reset password |
+| **Topbar tools** | All | Dark/light theme toggle · A-/A/A+ font-size multiplier · EN/हिंदी/मराठी language switcher (all persisted) |
 
 ## 🧭 Demo accounts
 
@@ -44,27 +47,27 @@ from traditional government-software look-and-feel.
 ## 🏛 District data
 - **9 talukas**: Ratnagiri, Chiplun, Dapoli, Guhagar, Khed, Lanja, Mandangad, Rajapur, Sangameshwar
 - 10 departments, complaint categories, gram panchayats, taluka offices
-- All complaint/officer data is **sample data** for demonstration — no real citizen information.
+- All complaint/officer data is **sample data** for demonstration: no real citizen information.
 
 ## 🛠 Tech stack (all latest stable, Dec 2026)
-- **React 19.3** + **Vite 8** (Rolldown) — latest compiler & dev server
-- **Tailwind CSS 4** — CSS-first `@theme` design tokens (ocean/sunset/ink/sand palette), `bg-linear-*` gradients
-- **React Router 8** — declarative `BrowserRouter` SPA routing (public + private role-based)
+- **React 19.3** + **Vite 8** (Rolldown): latest compiler & dev server
+- **Tailwind CSS 4**: CSS-first `@theme` design tokens (ocean/sunset/ink/sand palette), `bg-linear-*` gradients
+- **React Router 8**: declarative `BrowserRouter` SPA routing (public + private role-based)
 - **Recharts 3** analytics charts · **lucide-react** icons · **Inter Variable** font (bundled)
 - Modern React idioms: `createRoot`, `useSyncExternalStore` for the reactive store, no legacy APIs
 - Client-side mock store with `localStorage` persistence (create/update/delete work across panels)
 
 ## 🔌 API layer (same endpoints as the legacy backend)
 All network calls go through `src/services/` and hit the **exact same endpoints** as the old
-Vande-Matram backend — but with one clean pipeline instead of copy-pasted axios blocks:
+Vande-Matram backend: but with one clean pipeline instead of copy-pasted axios blocks:
 
-- `httpClient.js` — base URL + timeout + auth cookie from **`.env`** (`VITE_API_BASE_URL`, …),
+- `httpClient.js`: base URL + timeout + auth cookie from **`.env`** (`VITE_API_BASE_URL`, …),
   Bearer JWT (legacy `vandeMataramToken` cookie contract kept), AbortController timeouts,
   uniform `ApiError`, session-expiry handling (`JWT_INVALID` → auto sign-out), and a graceful
   **demo fallback** (`VITE_USE_MOCK_FALLBACK`) so the portal works fully even with the backend offline
-- `publicApi.js` — all `/public-portal/*` routes (OTP flows, raise-complaint, track-complaint,
+- `publicApi.js`: all `/public-portal/*` routes (OTP flows, raise-complaint, track-complaint,
   counts, departments, files)
-- `officeApi.js` — all authenticated routes grouped by domain: `/user/*`, `/department/*`,
+- `officeApi.js`: all authenticated routes grouped by domain: `/user/*`, `/department/*`,
   `/sub-department/*`, `/post-department/*`, `/user-department/*`, `/complaint-management/*`,
   `/data-to-export/*` (CRUD, lookups, escalated, graphs, notifications, exports)
 

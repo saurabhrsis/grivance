@@ -78,7 +78,7 @@ export default function ResetPassword() {
       )}
 
       <p className="mt-8 text-center text-sm text-ink-500">
-        <Link to="/login" className="font-semibold text-ocean-600 hover:underline">Back to sign in</Link>
+        <Link to="/login" className="font-semibold text-royal-600 hover:underline">Back to sign in</Link>
       </p>
     </AuthShell>
   );

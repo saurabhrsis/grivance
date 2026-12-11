@@ -73,7 +73,7 @@ export default function Overview() {
 
       {/* Stat cards */}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard icon={Inbox} label="Total Complaints" value={c.total.toLocaleString("en-IN")} sub="All time · district wide" tone="ocean" />
+        <StatCard icon={Inbox} label="Total Complaints" value={c.total.toLocaleString("en-IN")} sub="All time · district wide" tone="royal" />
         <StatCard icon={Clock} label="In Progress" value={c.inProgress} sub={`${c.new} new awaiting assignment`} tone="amber" />
         <StatCard icon={CheckCircle2} label="Resolved" value={c.resolved.toLocaleString("en-IN")} sub={`${c.resolutionRate}% resolution rate`} tone="emerald" />
         <StatCard icon={AlertTriangle} label="Escalated" value={c.escalated} sub="SLA breached · collector review" tone="rose" />
@@ -83,7 +83,7 @@ export default function Overview() {
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         <ChartCard
           title="Complaint trend"
-          subtitle="Registered vs resolved — last 6 months"
+          subtitle="Registered vs resolved: last 6 months"
           action={
             <span className="chip bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
               <TrendingUp size={13} /> +12% resolution
@@ -95,22 +95,22 @@ export default function Overview() {
               <AreaChart data={monthlyTrend} margin={{ top: 5, right: 5, left: -18, bottom: 0 }}>
                 <defs>
                   <linearGradient id="gReg" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#189e9a" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#189e9a" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#4c63f5" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="#4c63f5" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="gRes" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#fb7d38" stopOpacity={0.3} />
-                    <stop offset="100%" stopColor="#fb7d38" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#ff7420" stopOpacity={0.3} />
+                    <stop offset="100%" stopColor="#ff7420" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e8eef2" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e3eaf2" />
                 <XAxis dataKey="month" tick={{ fontSize: 12, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 12, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
                 <Tooltip
-                  contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12, boxShadow: "0 8px 30px rgba(18,33,42,.08)" }}
+                  contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12, boxShadow: "0 8px 30px rgba(18,33,42,.08)" }}
                 />
-                <Area type="monotone" dataKey="registered" stroke="#0d7f7e" strokeWidth={2.5} fill="url(#gReg)" name="Registered" />
-                <Area type="monotone" dataKey="resolved" stroke="#ea430c" strokeWidth={2.5} fill="url(#gRes)" name="Resolved" />
+                <Area type="monotone" dataKey="registered" stroke="#3448e6" strokeWidth={2.5} fill="url(#gReg)" name="Registered" />
+                <Area type="monotone" dataKey="resolved" stroke="#f96007" strokeWidth={2.5} fill="url(#gRes)" name="Resolved" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -134,7 +134,7 @@ export default function Overview() {
                   ))}
                 </Pie>
                 <Tooltip
-                  contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12 }}
+                  contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12 }}
                 />
                 <Legend
                   verticalAlign="bottom"
@@ -154,7 +154,7 @@ export default function Overview() {
         <div className="card lg:col-span-2">
           <div className="flex items-center justify-between border-b border-ink-100 px-6 py-4">
             <h3 className="font-bold text-ink-900">Recent complaints</h3>
-            <Link to="/dashboard/complaints" className="flex items-center gap-1 text-sm font-semibold text-ocean-600 hover:underline">
+            <Link to="/dashboard/complaints" className="flex items-center gap-1 text-sm font-semibold text-royal-600 hover:underline">
               View all <ArrowRight size={14} />
             </Link>
           </div>
@@ -173,7 +173,7 @@ export default function Overview() {
               <tbody>
                 {recent.map((x) => (
                   <tr key={x.id}>
-                    <td><span className="font-mono text-xs font-semibold text-ocean-700">{x.id}</span></td>
+                    <td><span className="font-mono text-xs font-semibold text-royal-700">{x.id}</span></td>
                     <td>
                       <p className="max-w-[220px] truncate font-semibold text-ink-800">{x.title}</p>
                       <p className="text-xs text-ink-400">{x.village}, {x.taluka}</p>
@@ -197,11 +197,11 @@ export default function Overview() {
             <div className="h-[220px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={departmentWise.slice(0, 5)} layout="vertical" margin={{ left: 4, right: 12, top: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e8eef2" horizontal={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e3eaf2" horizontal={false} />
                   <XAxis type="number" hide />
                   <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#4c7887" }} axisLine={false} tickLine={false} width={86} />
-                  <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12 }} />
-                  <Bar dataKey="value" fill="#189e9a" radius={[0, 8, 8, 0]} barSize={18} name="Complaints" />
+                  <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12 }} />
+                  <Bar dataKey="value" fill="#4c63f5" radius={[0, 8, 8, 0]} barSize={18} name="Complaints" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -211,7 +211,7 @@ export default function Overview() {
           <div className="card">
             <div className="flex items-center justify-between border-b border-ink-100 px-6 py-4">
               <h3 className="font-bold text-ink-900">Notifications</h3>
-              <Link to="/dashboard/notifications" className="text-sm font-semibold text-ocean-600 hover:underline">
+              <Link to="/dashboard/notifications" className="text-sm font-semibold text-royal-600 hover:underline">
                 See all
               </Link>
             </div>
@@ -220,7 +220,7 @@ export default function Overview() {
                 <li key={n.id} className="flex gap-3 px-6 py-3.5">
                   <span
                     className={`mt-1 h-2 w-2 shrink-0 rounded-full ${
-                      n.type === "escalation" ? "bg-rose-500" : n.type === "resolution" ? "bg-emerald-500" : "bg-ocean-400"
+                      n.type === "escalation" ? "bg-rose-500" : n.type === "resolution" ? "bg-emerald-500" : "bg-royal-400"
                     }`}
                   />
                   <div>

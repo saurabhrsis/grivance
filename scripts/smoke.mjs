@@ -1,4 +1,4 @@
-// SSR smoke test — renders every route to string to catch runtime errors.
+// SSR smoke test: renders every route to string to catch runtime errors.
 import { createServer } from "vite";
 import React from "react";
 import { renderToString } from "react-dom/server";
@@ -57,12 +57,17 @@ const server = await createServer({
 
 try {
   const { default: App } = await server.ssrLoadModule("/src/App.jsx");
+  const { PreferencesProvider } = await server.ssrLoadModule("/src/context/PreferencesContext.jsx");
   const render = (route) =>
     renderToString(
-      React.createElement(MemoryRouter, { initialEntries: [route] }, React.createElement(App))
+      React.createElement(
+        MemoryRouter,
+        { initialEntries: [route] },
+        React.createElement(PreferencesProvider, null, React.createElement(App))
+      )
     );
 
-  console.log("— signed-in pass (admin) —");
+  console.log("signed-in pass (admin)");
   for (const route of routes) {
     // when signed in, /login redirects to /dashboard → intentionally empty
     const min = route === "/login" ? 0 : 200;
@@ -71,7 +76,7 @@ try {
     console.log("OK  ", route.padEnd(36), html.length, "chars");
   }
 
-  console.log("\n— signed-out pass —");
+  console.log("\nsigned-out pass");
   storage.clear();
   for (const route of ["/", "/login", "/forgot-password", "/reset-password", "/track-complaint", "/complaints"]) {
     // when signed out, /dashboard would redirect; public routes must render fully

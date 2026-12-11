@@ -7,6 +7,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { list } from "../../data/store";
 import { district } from "../../data/district";
+import { PreferenceControls } from "../../components/PublicLayout";
 import { Avatar } from "../../components/ui";
 import { clsx as cx } from "../../lib/cn";
 
@@ -135,16 +136,12 @@ export default function DashboardLayout() {
         {/* brand */}
         <div className="flex items-center gap-2.5 border-b border-white/10 px-5 py-4">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-ocean-500 to-ocean-700">
-              <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
-                <path d="M18 40c6-16 22-16 28 0" stroke="#fb7d38" strokeWidth="6" strokeLinecap="round" />
-                <circle cx="32" cy="23" r="7" fill="#fff" />
-                <path d="M20 48h24" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".85" />
-              </svg>
+            <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-card">
+              <img src="/images/ratnagiri-logo.jpeg" alt="Ratnagiri emblem" className="h-full w-full object-contain" />
             </span>
             <span>
               <span className="block text-sm font-bold text-white">{district.portalName}</span>
-              <span className="block text-[11px] text-ocean-300">Office Dashboard</span>
+              <span className="block text-[11px] text-royal-300">Office Dashboard</span>
             </span>
           </Link>
           <button className="ml-auto text-white/60 lg:hidden" onClick={() => setSidebarOpen(false)}>
@@ -154,16 +151,16 @@ export default function DashboardLayout() {
 
         {/* role chip */}
         <div className="mx-4 mt-4 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-ocean-300">Signed in as</p>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-royal-300">Signed in as</p>
           <p className="mt-0.5 text-sm font-semibold text-white">{user?.role}</p>
-          <p className="text-xs text-ink-300">{user?.department}</p>
+          <p className="text-xs text-white/70">{user?.department}</p>
         </div>
 
         {/* nav */}
         <nav className="mt-4 flex-1 space-y-6 overflow-y-auto px-3 pb-6">
           {roleMenus.map((group) => (
             <div key={group.section}>
-              <p className="px-3.5 pb-2 text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+              <p className="px-3.5 pb-2 text-[10px] font-semibold uppercase tracking-wider text-white/45">
                 {group.section}
               </p>
               <div className="space-y-1">
@@ -178,7 +175,7 @@ export default function DashboardLayout() {
                     <item.icon size={18} />
                     <span>{item.label}</span>
                     {item.badge && unread > 0 && (
-                      <span className="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-sunset-500 px-1.5 text-[10px] font-bold text-white">
+                      <span className="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-flame-500 px-1.5 text-[10px] font-bold text-white">
                         {unread}
                       </span>
                     )}
@@ -193,7 +190,7 @@ export default function DashboardLayout() {
         <div className="border-t border-white/10 p-4">
           <button
             onClick={() => { logout(); navigate("/login"); }}
-            className="flex w-full items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium text-ink-300 transition-colors hover:bg-white/10 hover:text-rose-300"
+            className="flex w-full items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-rose-300"
           >
             <LogOut size={17} /> Sign out
           </button>
@@ -215,7 +212,7 @@ export default function DashboardLayout() {
               <Menu size={20} />
             </button>
 
-            <div className="hidden flex-1 items-center gap-2 rounded-xl border border-ink-200 bg-white px-4 py-2 md:flex max-w-md">
+            <div className="hidden flex-1 items-center gap-2 rounded-xl border border-ink-200 bg-card px-4 py-2 md:flex max-w-md">
               <SearchCheck size={16} className="text-ink-400" />
               <input
                 placeholder="Search complaint ID, name or village…"
@@ -227,10 +224,11 @@ export default function DashboardLayout() {
             </div>
 
             <div className="ml-auto flex items-center gap-2.5">
-              <Link to="/dashboard/notifications" className="relative rounded-xl border border-ink-200 bg-white p-2.5 text-ink-600 transition-colors hover:border-ocean-300 hover:text-ocean-600">
+              <PreferenceControls compact />
+              <Link to="/dashboard/notifications" className="relative rounded-xl border border-ink-200 bg-card p-2.5 text-ink-600 transition-colors hover:border-royal-300 hover:text-royal-600">
                 <Bell size={18} />
                 {unread > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-sunset-500 px-1 text-[10px] font-bold text-white">
+                  <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-flame-500 px-1 text-[10px] font-bold text-white">
                     {unread}
                   </span>
                 )}
@@ -240,7 +238,7 @@ export default function DashboardLayout() {
               <div className="relative">
                 <button
                   onClick={() => setProfileOpen(!profileOpen)}
-                  className="flex items-center gap-2.5 rounded-xl border border-ink-200 bg-white py-1.5 pl-1.5 pr-3 transition-colors hover:border-ocean-300"
+                  className="flex items-center gap-2.5 rounded-xl border border-ink-200 bg-card py-1.5 pl-1.5 pr-3 transition-colors hover:border-royal-300"
                 >
                   <Avatar name={user?.name} size="sm" />
                   <span className="hidden text-left sm:block">
@@ -253,13 +251,13 @@ export default function DashboardLayout() {
                 {profileOpen && (
                   <>
                     <div className="fixed inset-0 z-10" onClick={() => setProfileOpen(false)} />
-                    <div className="absolute right-0 z-20 mt-2 w-56 rounded-2xl border border-ink-100 bg-white p-2 shadow-lift animate-pop">
+                    <div className="absolute right-0 z-20 mt-2 w-56 rounded-2xl border border-ink-100 bg-card p-2 shadow-lift animate-pop">
                       <div className="border-b border-ink-100 px-3 py-2.5">
                         <p className="text-sm font-semibold text-ink-800">{user?.name}</p>
                         <p className="text-xs text-ink-400">{user?.email}</p>
                       </div>
                       <Link to="/dashboard/profile" onClick={() => setProfileOpen(false)}
-                        className="mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-ink-600 hover:bg-ocean-50 hover:text-ocean-700">
+                        className="mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-ink-600 hover:bg-royal-50 hover:text-royal-700">
                         <UserRound size={16} /> My Profile
                       </Link>
                       <button

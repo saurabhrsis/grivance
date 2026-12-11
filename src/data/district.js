@@ -1,4 +1,4 @@
-// Ratnagiri District — Konkan Division, Maharashtra
+// Ratnagiri District: Konkan Division, Maharashtra
 export const district = {
   name: "Ratnagiri",
   state: "Maharashtra",
@@ -96,11 +96,11 @@ export const adminTeam = [
 export const faqs = [
   {
     q: "How do I file a complaint on the portal?",
-    a: "Click on ‘Raise a Complaint’, verify your mobile number with the OTP, fill in the complaint details — category, taluka, location and description — and submit. You will receive a complaint ID such as RNG-2026-0142 via SMS.",
+    a: "Click on ‘Raise a Complaint’, verify your mobile number with the OTP, fill in the complaint details (category, taluka, location and description) and submit. You will receive a complaint ID such as RNG-2026-0142 via SMS.",
   },
   {
     q: "How can I track the status of my complaint?",
-    a: "Use the ‘Track Complaint’ option from the home page. Enter your complaint ID and registered mobile number to see the full status timeline — from registration to resolution.",
+    a: "Use the ‘Track Complaint’ option from the home page. Enter your complaint ID and registered mobile number to see the full status timeline: from registration to resolution.",
   },
   {
     q: "Is there any fee for filing a complaint?",
@@ -120,7 +120,7 @@ export const faqs = [
   },
   {
     q: "Which departments handle complaints on this portal?",
-    a: "Public Works, Water Supply & Sanitation, Health, Education, Electricity, Revenue, Agriculture, Transport, Rural Development and Women & Child Development — covering all 9 talukas of the district.",
+    a: "Public Works, Water Supply & Sanitation, Health, Education, Electricity, Revenue, Agriculture, Transport, Rural Development and Women & Child Development, covering all 9 talukas of the district.",
   },
   {
     q: "How is my personal data protected?",
@@ -142,7 +142,7 @@ export const howItWorks = [
   {
     step: "03",
     title: "Track Progress",
-    text: "Follow every update on a live timeline — action taken remarks, officer names and dates.",
+    text: "Follow every update on a live timeline: action taken remarks, officer names and dates.",
   },
   {
     step: "04",
@@ -170,7 +170,7 @@ export const importantLinks = [
   { label: "District Collectorate, Ratnagiri", url: "https://ratnagiri.gov.in" },
   { label: "Government of Maharashtra", url: "https://maharashtra.gov.in" },
   { label: "Aaple Sarkar (RTS)", url: "https://aaplesarkar.mahaonline.gov.in" },
-  { label: "Lokshahi Bhawan — Right to Information", url: "https://rtionline.maharashtra.gov.in" },
-  { label: "MahaDBT — Scholarships & Benefits", url: "https://mahadbt.maharashtra.gov.in" },
+  { label: "Lokshahi Bhawan: Right to Information", url: "https://rtionline.maharashtra.gov.in" },
+  { label: "MahaDBT: Scholarships & Benefits", url: "https://mahadbt.maharashtra.gov.in" },
   { label: "Zilla Parishad, Ratnagiri", url: "https://ratnagiri.gov.in/zp" },
 ];

@@ -6,7 +6,7 @@ import { SectionHeading, Avatar } from "../../components/ui";
 
 const values = [
   { icon: Target, title: "Time-bound Redressal", text: "Every complaint carries a service-level timeline of 7–21 days, enforced by automatic escalation." },
-  { icon: Eye, title: "Total Transparency", text: "Citizens see the same live timeline as officers — remarks, dates and action taken at every stage." },
+  { icon: Eye, title: "Total Transparency", text: "Citizens see the same live timeline as officers: remarks, dates and action taken at every stage." },
   { icon: HeartHandshake, title: "Citizen First", text: "Free for all, accessible in simple language, and supported by taluka help counters and CSCs." },
   { icon: ShieldCheck, title: "Data Protection", text: "Personal details are used only for redressal. Public listings always mask contact information." },
 ];
@@ -25,11 +25,11 @@ export default function About() {
       <section className="relative overflow-hidden bg-ink-950">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(24,158,154,0.22),transparent_55%)]" />
         <div className="container-x relative py-16 lg:py-20">
-          <span className="section-kicker border-white/20 bg-white/10 text-ocean-100">About the portal</span>
+          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">About the portal</span>
           <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Building a responsive, accountable <span className="text-ocean-300">{district.name}</span> — one resolved grievance at a time.
+            Building a responsive, accountable <span className="text-royal-300">{district.name}</span>: one resolved grievance at a time.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-200">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">
             The {district.portalName} is the district administration’s unified platform for receiving,
             routing, monitoring and closing public grievances across all nine talukas of the Konkan division.
           </p>
@@ -45,12 +45,12 @@ export default function About() {
               <p>
                 For too long, filing a government complaint meant paper forms, repeated visits to offices
                 and no way to know what happened next. This portal replaces that with a simple digital
-                workflow built around a single question — <em className="text-ocean-700">“What is the status of my complaint?”</em>
+                workflow built around a single question: <em className="text-royal-700">“What is the status of my complaint?”</em>
               </p>
               <p>
                 Each grievance is auto-routed to the concerned department and taluka officer, monitored
                 against service-level timelines, and escalated to the District Collector when deadlines
-                lapse. Closure requires citizen feedback — so “resolved” truly means resolved.
+                lapse. Closure requires citizen feedback: so “resolved” truly means resolved.
               </p>
               <p>
                 The platform supports online filing, counter-assisted filing at taluka help desks and
@@ -66,7 +66,7 @@ export default function About() {
           <div className="grid grid-cols-2 gap-4">
             {stats.map((s) => (
               <div key={s.label} className="card p-6">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ocean-50 text-ocean-600">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-royal-50 text-royal-600">
                   <s.icon size={22} />
                 </div>
                 <p className="mt-4 text-3xl font-bold tracking-tight text-ink-900">{s.value}</p>
@@ -78,13 +78,13 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="bg-linear-to-b from-white to-ocean-50/60 py-16">
+      <section className="bg-linear-to-b from-white to-royal-50/60 py-16">
         <div className="container-x">
           <SectionHeading kicker="What we stand for" title="Principles guiding the redressal system" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <div key={v.title} className="card p-7 transition-all hover:-translate-y-1 hover:shadow-lift">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-ocean-500 to-ocean-700 text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-royal-500 to-royal-700 text-white">
                   <v.icon size={22} />
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-ink-900">{v.title}</h3>
@@ -99,11 +99,11 @@ export default function About() {
       <section className="container-x py-16">
         <div className="card overflow-hidden">
           <div className="grid lg:grid-cols-2">
-            <div className="bg-linear-to-br from-ocean-700 to-ocean-900 p-10 text-white">
+            <div className="bg-linear-to-br from-royal-700 to-royal-900 p-10 text-white">
               <h2 className="text-2xl font-bold">Nine talukas, one connected district</h2>
-              <p className="mt-3 leading-relaxed text-ocean-100/90">
+              <p className="mt-3 leading-relaxed text-royal-100/90">
                 From the beaches of Guhagar and the hills of Mandangad to the mango orchards of
-                Rajapur and the ports of Ratnagiri — every corner of the district is covered by the
+                Rajapur and the ports of Ratnagiri: every corner of the district is covered by the
                 same transparent grievance workflow.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
@@ -130,10 +130,10 @@ export default function About() {
                   <Avatar name={m.name} size="lg" />
                   <div>
                     <h3 className="font-bold">{m.name}</h3>
-                    <p className="text-sm text-ocean-300">{m.designation}</p>
+                    <p className="text-sm text-royal-300">{m.designation}</p>
                   </div>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-ink-200">{m.note}</p>
+                <p className="mt-4 text-sm leading-relaxed text-white/75">{m.note}</p>
               </div>
             ))}
           </div>

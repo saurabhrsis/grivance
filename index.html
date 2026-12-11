@@ -11,6 +11,15 @@
     <title>Ratnagiri Grievance Portal · जनसमाधान</title>
   </head>
   <body>
+    <script>
+      // apply saved theme before first paint to avoid a flash
+      try {
+        if (localStorage.getItem("rng-theme") === "dark") document.documentElement.classList.add("dark");
+        var fs = localStorage.getItem("rng-font-scale");
+        if (fs === "sm") document.documentElement.style.fontSize = "14px";
+        if (fs === "lg") document.documentElement.style.fontSize = "18px";
+      } catch (e) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

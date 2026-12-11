@@ -23,16 +23,16 @@ export default function Faq() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-linear-to-br from-ocean-700 via-ocean-600 to-ocean-800">
+      <section className="relative overflow-hidden bg-linear-to-br from-royal-700 via-royal-600 to-royal-800">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.12),transparent_60%)]" />
         <div className="container-x relative py-16 text-center">
-          <span className="section-kicker border-white/20 bg-white/10 text-ocean-100">
+          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">
             <LifeBuoy size={13} /> Help centre
           </span>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             Frequently asked questions
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-ocean-100/90">
+          <p className="mx-auto mt-4 max-w-xl text-lg text-royal-100/90">
             Quick answers about filing, tracking and resolving grievances on the portal.
           </p>
           <div className="relative mx-auto mt-8 max-w-xl">
@@ -56,7 +56,7 @@ export default function Faq() {
                 key={f.q}
                 className={clsx(
                   "card overflow-hidden transition-all",
-                  open === i && "ring-1 ring-ocean-200"
+                  open === i && "ring-1 ring-royal-200"
                 )}
               >
                 <button
@@ -67,7 +67,7 @@ export default function Faq() {
                   <ChevronDown
                     size={19}
                     className={clsx(
-                      "shrink-0 text-ocean-500 transition-transform duration-300",
+                      "shrink-0 text-royal-500 transition-transform duration-300",
                       open === i && "rotate-180"
                     )}
                   />
@@ -90,19 +90,19 @@ export default function Faq() {
         <aside className="space-y-5">
           {topics.map((t) => (
             <div key={t.title} className="card p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ocean-50 text-ocean-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-royal-50 text-royal-600">
                 <t.icon size={19} />
               </div>
               <h3 className="mt-3 font-bold text-ink-900">{t.title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-ink-500">{t.text}</p>
             </div>
           ))}
-          <div className="rounded-2xl bg-linear-to-br from-sunset-400 to-sunset-500 p-6 text-white shadow-card">
+          <div className="rounded-2xl bg-linear-to-br from-flame-400 to-flame-500 p-6 text-white shadow-card">
             <h3 className="text-lg font-bold">Still stuck?</h3>
             <p className="mt-1.5 text-sm text-white/90">
               Our helpline is open Mon–Sat, 8 AM to 8 PM. Or write to the grievance cell directly.
             </p>
-            <Link to="/contact" className="btn mt-4 w-full bg-white text-sunset-600 hover:bg-white/90">
+            <Link to="/contact" className="btn mt-4 w-full bg-card text-flame-600 hover:bg-white/90">
               Contact support
             </Link>
           </div>

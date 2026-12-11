@@ -1,23 +1,29 @@
 import React, { useState, useEffect } from "react";
 import { NavLink, Link, Outlet, useLocation } from "react-router";
+import { Sun, Moon, Minus, Plus, Type, Globe, MapPin, Phone, Mail } from "lucide-react";
 import { district, importantLinks } from "../data/district";
+import { usePreferences } from "../context/PreferencesContext";
 import { clsx } from "../lib/cn";
 
+function RatnagiriLogo({ size = "md" }) {
+  const box = size === "sm" ? "h-10 w-10" : "h-11 w-11";
+  return (
+    <span className={clsx("flex items-center justify-center overflow-hidden rounded-xl border border-ink-100 bg-card shadow-soft", box)}>
+      <img src="/images/ratnagiri-logo.jpeg" alt="Ratnagiri Nagar Parishad emblem" className="h-full w-full object-contain" />
+    </span>
+  );
+}
+
 function Logo({ light = false }) {
+  const { t } = usePreferences();
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-ocean-500 to-ocean-700 shadow-soft">
-        <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
-          <path d="M18 40c6-16 22-16 28 0" stroke="#fb7d38" strokeWidth="6" strokeLinecap="round" />
-          <circle cx="32" cy="23" r="7" fill="#fff" />
-          <path d="M20 48h24" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".85" />
-        </svg>
-      </span>
+      <RatnagiriLogo />
       <span className="leading-tight">
         <span className={clsx("block text-[15px] font-bold tracking-tight", light ? "text-white" : "text-ink-900")}>
           {district.portalName}
         </span>
-        <span className={clsx("block text-[11px] font-medium", light ? "text-ocean-100" : "text-ink-400")}>
+        <span className={clsx("block text-[11px] font-medium", light ? "text-white/70" : "text-ink-400")}>
           {district.portalNameMr} · {district.name}
         </span>
       </span>
@@ -26,18 +32,79 @@ function Logo({ light = false }) {
 }
 
 const navItems = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/departments", label: "Departments" },
-  { to: "/complaints", label: "Complaints" },
-  { to: "/faq", label: "FAQs" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", labelKey: "nav.home", label: "Home" },
+  { to: "/about", labelKey: "nav.about", label: "About" },
+  { to: "/departments", labelKey: "nav.departments", label: "Departments" },
+  { to: "/complaints", labelKey: "nav.complaints", label: "Complaints" },
+  { to: "/faq", labelKey: "nav.faqs", label: "FAQs" },
+  { to: "/contact", labelKey: "nav.contact", label: "Contact" },
 ];
+
+/* -------- preference controls (theme, font size, language) -------- */
+export function PreferenceControls({ compact = false }) {
+  const { theme, toggleTheme, fontScale, setFontScale, lang, setLang, languages, t } = usePreferences();
+  return (
+    <div className={clsx("flex items-center gap-1.5", compact && "flex-wrap")}>
+      {/* font size */}
+      <div className="flex items-center rounded-lg border border-ink-200 bg-card">
+        <button
+          onClick={() => setFontScale("sm")}
+          className={clsx("px-2 py-1.5 text-xs font-bold", fontScale === "sm" ? "bg-royal-600 text-white rounded-l-lg" : "text-ink-500 hover:text-royal-700")}
+          title={t("font.label")}
+        >
+          A-
+        </button>
+        <button
+          onClick={() => setFontScale("md")}
+          className={clsx("px-2 py-1.5 text-xs font-bold", fontScale === "md" ? "bg-royal-600 text-white" : "text-ink-500 hover:text-royal-700")}
+          title={t("font.label")}
+        >
+          A
+        </button>
+        <button
+          onClick={() => setFontScale("lg")}
+          className={clsx("px-2 py-1.5 text-xs font-bold", fontScale === "lg" ? "bg-royal-600 text-white rounded-r-lg" : "text-ink-500 hover:text-royal-700")}
+          title={t("font.label")}
+        >
+          A+
+        </button>
+      </div>
+
+      {/* language */}
+      <div className="flex items-center rounded-lg border border-ink-200 bg-card">
+        <Globe size={13} className="ml-2 text-ink-400" />
+        <select
+          value={lang}
+          onChange={(e) => setLang(e.target.value)}
+          className="cursor-pointer bg-transparent px-1.5 py-1.5 text-xs font-semibold text-ink-600 outline-none"
+          title={t("lang.label")}
+        >
+          {languages.map((l) => (
+            <option key={l.id} value={l.id}>
+              {l.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* theme */}
+      <button
+        onClick={toggleTheme}
+        className="flex items-center gap-1.5 rounded-lg border border-ink-200 bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-600 transition-colors hover:border-royal-300 hover:text-royal-700"
+        title={theme === "dark" ? t("theme.light") : t("theme.dark")}
+      >
+        {theme === "dark" ? <Sun size={14} className="text-gold-400" /> : <Moon size={14} className="text-royal-600" />}
+        {!compact && <span>{theme === "dark" ? "Light" : "Dark"}</span>}
+      </button>
+    </div>
+  );
+}
 
 export default function PublicLayout() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { t } = usePreferences();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -53,20 +120,27 @@ export default function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-sand-50">
       {/* Top utility strip */}
-      <div className="hidden bg-ink-950 text-ink-100 md:block">
+      <div className="hidden bg-ink-950 md:block">
         <div className="container-x flex items-center justify-between py-1.5 text-xs">
-          <p className="flex items-center gap-2 opacity-80">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Government of Maharashtra · {district.division} · District {district.name}
+          <p className="flex items-center gap-2.5 text-white/80">
+            <img
+              src="/images/maharashtra-mudra.jpg"
+              alt="Government of Maharashtra emblem"
+              className="h-8 rounded-md border border-white/10 object-cover"
+            />
+            <span>
+              {t("top.gov")} · {t("top.division")} · {district.name}
+            </span>
           </p>
-          <div className="flex items-center gap-4 opacity-80">
-            <a href={`tel:${district.helpline}`} className="hover:text-sunset-300">
-              Helpline {district.helpline}
+          <div className="flex items-center gap-4">
+            <a href={`tel:${district.helpline}`} className="text-white/75 transition-colors hover:text-flame-300">
+              {t("top.helpline")} {district.helpline}
             </a>
             <span className="h-3 w-px bg-white/20" />
-            <NavLink to="/login" className="font-semibold text-sunset-300 hover:text-sunset-200">
-              Office Login
+            <NavLink to="/login" className="font-semibold text-flame-300 transition-colors hover:text-flame-200">
+              {t("top.officeLogin")}
             </NavLink>
+            <PreferenceControls compact />
           </div>
         </div>
       </div>
@@ -84,17 +158,17 @@ export default function PublicLayout() {
           <nav className="hidden items-center gap-1 lg:flex">
             {navItems.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.to === "/"} className={({ isActive }) => clsx("nav-link", isActive && "active")}>
-                {n.label}
+                {t(n.labelKey)}
               </NavLink>
             ))}
           </nav>
 
           <div className="flex items-center gap-2.5">
             <Link to="/track-complaint" className="btn-ghost btn-sm hidden sm:inline-flex">
-              Track Complaint
+              {t("cta.track")}
             </Link>
             <Link to="/raise-complaint" className="btn-accent btn-sm">
-              Raise a Complaint
+              {t("cta.raise")}
             </Link>
             <button
               onClick={() => setOpen(!open)}
@@ -110,7 +184,7 @@ export default function PublicLayout() {
 
         {/* Mobile nav */}
         {open && (
-          <nav className="border-t border-ink-100 bg-white px-4 py-3 lg:hidden animate-fadeUp">
+          <nav className="border-t border-ink-100 bg-card px-4 py-3 lg:hidden animate-fadeUp">
             {navItems.map((n) => (
               <NavLink
                 key={n.to}
@@ -119,16 +193,19 @@ export default function PublicLayout() {
                 className={({ isActive }) =>
                   clsx(
                     "block rounded-xl px-4 py-2.5 text-sm font-medium",
-                    isActive ? "bg-ocean-50 text-ocean-700" : "text-ink-600 hover:bg-ink-50"
+                    isActive ? "bg-royal-50 text-royal-700" : "text-ink-600 hover:bg-ink-50"
                   )
                 }
               >
-                {n.label}
+                {t(n.labelKey)}
               </NavLink>
             ))}
             <NavLink to="/track-complaint" className="mt-2 block rounded-xl bg-ink-50 px-4 py-2.5 text-sm font-semibold text-ink-700">
-              Track Complaint
+              {t("cta.track")}
             </NavLink>
+            <div className="mt-3 border-t border-ink-100 pt-3">
+              <PreferenceControls compact />
+            </div>
           </nav>
         )}
       </header>
@@ -138,42 +215,44 @@ export default function PublicLayout() {
       </main>
 
       {/* Footer */}
-      <footer className="relative mt-16 bg-ink-950 text-ink-100">
-        <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-ocean-500 via-sunset-400 to-ocean-500" />
+      <footer className="relative mt-16 bg-ink-950 text-white">
+        <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-royal-500 via-flame-400 to-royal-500" />
         <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo light />
-            <p className="mt-4 text-sm leading-relaxed text-ink-300">
-              An initiative of the {district.name} District Administration to make grievance redressal
-              simple, transparent and time-bound for every citizen of the Konkan coast.
-            </p>
-            <p className="mt-4 text-xs text-ink-400">{district.collectorate}</p>
+            <p className="mt-4 text-sm leading-relaxed text-white/70">{t("footer.about")}</p>
+            <p className="mt-4 text-xs text-white/50">{district.collectorate}</p>
+            <img
+              src="/images/maharashtra-mudra.jpg"
+              alt="Government of Maharashtra emblem"
+              className="mt-5 h-14 rounded-xl border border-white/10 object-cover"
+            />
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">Quick Links</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">{t("footer.quick")}</h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               {navItems.map((n) => (
                 <li key={n.to}>
-                  <NavLink to={n.to} className="text-ink-300 transition-colors hover:text-sunset-300">
-                    {n.label}
+                  <NavLink to={n.to} className="text-white/70 transition-colors hover:text-flame-300">
+                    {t(n.labelKey)}
                   </NavLink>
                 </li>
               ))}
               <li>
-                <NavLink to="/login" className="text-ink-300 transition-colors hover:text-sunset-300">
-                  Office Login
+                <NavLink to="/login" className="text-white/70 transition-colors hover:text-flame-300">
+                  {t("top.officeLogin")}
                 </NavLink>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">Important Links</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">{t("footer.links")}</h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               {importantLinks.slice(0, 5).map((l) => (
                 <li key={l.label}>
-                  <a href={l.url} target="_blank" rel="noreferrer" className="text-ink-300 transition-colors hover:text-sunset-300">
+                  <a href={l.url} target="_blank" rel="noreferrer" className="text-white/70 transition-colors hover:text-flame-300">
                     {l.label} ↗
                   </a>
                 </li>
@@ -182,20 +261,24 @@ export default function PublicLayout() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">Get in Touch</h4>
-            <ul className="mt-4 space-y-3 text-sm text-ink-300">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">{t("footer.touch")}</h4>
+            <ul className="mt-4 space-y-3 text-sm text-white/70">
               <li className="flex items-start gap-2.5">
-                <span className="mt-0.5 text-ocean-400">◉</span>
+                <MapPin size={15} className="mt-0.5 shrink-0 text-royal-300" />
                 {district.collectorate}
               </li>
               <li className="flex items-center gap-2.5">
-                <span className="text-ocean-400">☎</span>
-                <a href={`tel:${district.helpline}`} className="hover:text-sunset-300">{district.helpline}</a>
-                <span className="text-ink-500">(Toll free)</span>
+                <Phone size={15} className="text-royal-300" />
+                <a href={`tel:${district.helpline}`} className="hover:text-flame-300">
+                  {district.helpline}
+                </a>
+                <span className="text-white/50">{t("footer.tollfree")}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <span className="text-ocean-400">✉</span>
-                <a href={`mailto:${district.email}`} className="hover:text-sunset-300">{district.email}</a>
+                <Mail size={15} className="text-royal-300" />
+                <a href={`mailto:${district.email}`} className="hover:text-flame-300">
+                  {district.email}
+                </a>
               </li>
             </ul>
             <div className="mt-5 flex gap-2">
@@ -203,7 +286,7 @@ export default function PublicLayout() {
                 <a
                   key={s}
                   href="#"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-xs font-semibold text-ink-300 transition-all hover:border-sunset-400 hover:text-sunset-300"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-xs font-semibold text-white/70 transition-all hover:border-flame-400 hover:text-flame-300"
                 >
                   {s[0]}
                 </a>
@@ -213,14 +296,20 @@ export default function PublicLayout() {
         </div>
 
         <div className="border-t border-white/10">
-          <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-xs text-ink-400 sm:flex-row">
+          <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-xs text-white/50 sm:flex-row">
             <p>
-              © {new Date().getFullYear()} {district.portalName} · District Administration, {district.name}
+              © {new Date().getFullYear()} {district.portalName} · {t("footer.rights")}, {district.name}
             </p>
             <div className="flex items-center gap-4">
-              <NavLink to="/terms" className="hover:text-white">Terms & Conditions</NavLink>
-              <NavLink to="/privacy" className="hover:text-white">Privacy Policy</NavLink>
-              <NavLink to="/faq" className="hover:text-white">Help</NavLink>
+              <NavLink to="/terms" className="hover:text-white">
+                {t("footer.terms")}
+              </NavLink>
+              <NavLink to="/privacy" className="hover:text-white">
+                {t("footer.privacy")}
+              </NavLink>
+              <NavLink to="/faq" className="hover:text-white">
+                {t("footer.help")}
+              </NavLink>
             </div>
           </div>
         </div>

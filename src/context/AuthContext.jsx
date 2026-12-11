@@ -111,12 +111,12 @@ export function AuthProvider({ children }) {
         setUser(acc);
         return { ok: true, user: acc };
       }
-      // backend responded but rejected the credentials — respect it
+      // backend responded but rejected the credentials: respect it
       return { ok: false, error: d.message || "Invalid user ID or password." };
     } catch (err) {
       const canFallback = config.MOCK_FALLBACK && err?.isNetworkError;
       if (!canFallback) return { ok: false, error: err?.message || "Sign in failed." };
-      console.info("[auth] backend unreachable — using demo accounts");
+      console.info("[auth] backend unreachable: using demo accounts");
     }
 
     // demo fallback (backend offline)

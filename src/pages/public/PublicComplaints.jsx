@@ -42,11 +42,11 @@ export default function PublicComplaints() {
       <section className="relative overflow-hidden bg-ink-950">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(24,158,154,0.2),transparent_55%)]" />
         <div className="container-x relative py-14">
-          <span className="section-kicker border-white/20 bg-white/10 text-ocean-100">Public register</span>
+          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">Public register</span>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             District complaint register
           </h1>
-          <p className="mt-3 max-w-2xl text-lg text-ink-200">
+          <p className="mt-3 max-w-2xl text-lg text-white/75">
             A transparent view of grievances registered across Ratnagiri district. Personal contact
             details are masked to protect citizen privacy.
           </p>
@@ -101,7 +101,7 @@ export default function PublicComplaints() {
                 {rows.map((c) => (
                   <tr key={c.id}>
                     <td>
-                      <span className="font-mono text-xs font-semibold text-ocean-700">{c.id}</span>
+                      <span className="font-mono text-xs font-semibold text-royal-700">{c.id}</span>
                     </td>
                     <td>
                       <p className="max-w-[260px] truncate font-semibold text-ink-800">{c.title}</p>
@@ -128,13 +128,13 @@ export default function PublicComplaints() {
           <Pagination page={page} pageCount={pageCount} onChange={setPage} />
         </div>
 
-        <div className="mt-8 rounded-2xl border border-dashed border-ocean-200 bg-ocean-50/50 p-6 text-center">
+        <div className="mt-8 rounded-2xl border border-dashed border-royal-200 bg-royal-50/50 p-6 text-center">
           <p className="text-sm text-ink-600">
             Facing an issue in your area?{" "}
-            <Link to="/raise-complaint" className="inline-flex items-center gap-1 font-semibold text-ocean-700 hover:underline">
+            <Link to="/raise-complaint" className="inline-flex items-center gap-1 font-semibold text-royal-700 hover:underline">
               <FilePlus2 size={14} /> Raise a complaint
             </Link>{" "}
-            — it takes less than 3 minutes.
+           : it takes less than 3 minutes.
           </p>
         </div>
       </section>
