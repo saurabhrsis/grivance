@@ -1,0 +1,139 @@
+@import "@fontsource-variable/inter";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-sand-50 text-ink-900 font-sans antialiased;
+}
+
+::selection {
+  @apply bg-ocean-200 text-ocean-900;
+}
+
+/* ---------- Reusable component classes ---------- */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold
+      transition-all duration-200 focus:outline-none focus-visible:ring-4 disabled:opacity-50
+      disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-ocean-600 to-ocean-500 text-white shadow-soft
+      hover:shadow-lift hover:-translate-y-0.5 focus-visible:ring-ocean-200 active:translate-y-0;
+  }
+  .btn-accent {
+    @apply btn bg-gradient-to-r from-sunset-500 to-sunset-400 text-white shadow-soft
+      hover:shadow-lift hover:-translate-y-0.5 focus-visible:ring-sunset-200 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply btn border border-ink-200 bg-white text-ink-700 hover:border-ocean-300
+      hover:text-ocean-700 focus-visible:ring-ocean-100;
+  }
+  .btn-soft {
+    @apply btn bg-ocean-50 text-ocean-700 hover:bg-ocean-100 focus-visible:ring-ocean-100;
+  }
+  .btn-danger {
+    @apply btn bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 focus-visible:ring-rose-100;
+  }
+  .btn-sm {
+    @apply px-3.5 py-1.5 text-xs rounded-lg;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-sm text-ink-900
+      placeholder:text-ink-400 shadow-soft transition-all
+      focus:border-ocean-400 focus:outline-none focus:ring-4 focus:ring-ocean-100;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-500;
+  }
+  .field-error {
+    @apply mt-1 text-xs font-medium text-rose-500;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-100 bg-white shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+
+  .table-x {
+    @apply w-full border-collapse text-sm;
+  }
+  .table-x thead th {
+    @apply whitespace-nowrap border-b border-ink-100 bg-ink-50/60 px-4 py-3 text-left
+      text-xs font-semibold uppercase tracking-wider text-ink-500;
+  }
+  .table-x tbody td {
+    @apply border-b border-ink-100 px-4 py-3.5 align-middle text-ink-700;
+  }
+  .table-x tbody tr {
+    @apply transition-colors hover:bg-ocean-50/40;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-100/90
+      transition-all hover:bg-white/10 hover:text-white;
+  }
+  .sidebar-link.active {
+    @apply bg-gradient-to-r from-ocean-500/90 to-ocean-600/90 text-white shadow-soft;
+  }
+
+  .nav-link {
+    @apply relative rounded-lg px-3 py-2 text-sm font-medium text-ink-600 transition-colors
+      hover:text-ocean-700;
+  }
+  .nav-link.active {
+    @apply text-ocean-700;
+  }
+  .nav-link.active::after {
+    content: "";
+    @apply absolute inset-x-3 -bottom-[3px] h-[3px] rounded-full bg-gradient-to-r from-ocean-500 to-sunset-400;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl;
+  }
+  .section-kicker {
+    @apply mb-2 inline-flex items-center gap-2 rounded-full border border-ocean-200 bg-ocean-50
+      px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-ocean-700;
+  }
+}
+
+/* ---------- Subtle scrollbar ---------- */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-ink-200;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Gradient text helper */
+.text-gradient {
+  @apply bg-gradient-to-r from-ocean-600 via-ocean-500 to-sunset-500 bg-clip-text text-transparent;
+}
+
+/* Glass header */
+.glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
