@@ -23,7 +23,7 @@ export default function About() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink-950">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(24,158,154,0.22),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(76,99,245,0.22),transparent_55%)]" />
         <div className="container-x relative py-16 lg:py-20">
           <span className="section-kicker border-white/20 bg-white/10 text-royal-100">About the portal</span>
           <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -78,7 +78,7 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="bg-linear-to-b from-white to-royal-50/60 py-16">
+      <section className="bg-linear-to-b from-card to-royal-50/60 py-16">
         <div className="container-x">
           <SectionHeading kicker="What we stand for" title="Principles guiding the redressal system" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

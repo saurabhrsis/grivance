@@ -75,23 +75,20 @@ export default function SignIn() {
       </form>
 
       {/* Demo accounts */}
-      <div className="mt-8 rounded-2xl border border-royal-100 bg-royal-50/60 p-5">
+      <div className="mt-6 rounded-2xl border border-royal-100 bg-royal-50/60 p-4">
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-royal-700">
           <Info size={14} /> Demo accounts
         </p>
-        <div className="mt-3 space-y-2">
+        <div className="mt-3 grid grid-cols-2 gap-2">
           {demoAccounts.map((a) => (
             <button
               key={a.id}
               type="button"
               onClick={() => { setUsername(a.username); setPassword(a.password); setError(""); }}
-              className="flex w-full items-center justify-between rounded-xl border border-royal-100 bg-card px-4 py-2.5 text-left transition-all hover:border-royal-300 hover:shadow-soft"
+              className="rounded-xl border border-royal-100 bg-card px-3 py-2 text-left transition-all hover:border-royal-300 hover:shadow-soft"
             >
-              <div>
-                <p className="text-sm font-semibold text-ink-800">{a.role}</p>
-                <p className="text-xs text-ink-400">{a.name} · {a.department}</p>
-              </div>
-              <code className="rounded-lg bg-ink-50 px-2.5 py-1 text-xs font-semibold text-ink-600">
+              <p className="text-xs font-semibold text-ink-800 leading-tight">{a.role}</p>
+              <code className="mt-1 inline-block rounded-md bg-ink-50 px-1.5 py-0.5 text-[11px] font-semibold text-ink-600">
                 {a.username} / {a.password}
               </code>
             </button>

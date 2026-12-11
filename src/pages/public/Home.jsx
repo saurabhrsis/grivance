@@ -8,7 +8,7 @@ import { district, adminTeam, howItWorks, categories, faqs } from "../../data/di
 import { counts } from "../../data/store";
 import { departments } from "../../data/mock";
 import { publicApi } from "../../services/publicApi";
-import { SectionHeading, ProgressRing, Avatar } from "../../components/ui";
+import { SectionHeading, ProgressRing, Avatar, Reveal } from "../../components/ui";
 import { usePreferences } from "../../context/PreferencesContext";
 import { clsx } from "../../lib/cn";
 
@@ -40,15 +40,17 @@ function Hero() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative flex min-h-[calc(100svh-104px)] items-center overflow-hidden">
       {/* background image + overlays */}
       <div className="absolute inset-0">
         <img src="/images/hero-ratnagiri.jpg" alt="Ratnagiri coastline" className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-r from-ink-950/92 via-ink-950/70 to-royal-950/40" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(24,158,154,0.25),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(76,99,245,0.25),transparent_55%)]" />
+        <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-flame-500/15 blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-royal-500/15 blur-3xl" />
       </div>
 
-      <div className="container-x relative py-20 lg:py-28">
+      <div className="container-x relative w-full py-16 lg:py-20">
         <div className="max-w-3xl animate-fadeUp">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-royal-100 backdrop-blur">
             <MapPin size={13} className="text-flame-300" />
@@ -186,7 +188,7 @@ function Counters() {
               resolved or closed with citizen feedback.
             </p>
           </div>
-          <Link to="/complaints" className="btn mt-2 border border-white/20 bg-white/10 text-white hover:bg-white/20 btn-sm">
+          <Link to="/track-complaint" className="btn mt-2 border border-white/20 bg-white/10 text-white hover:bg-white/20 btn-sm">
             {t("stats.view")} <ChevronRight size={15} />
           </Link>
         </div>
@@ -197,7 +199,7 @@ function Counters() {
 
 function HowItWorks() {
   return (
-    <section className="bg-linear-to-b from-white to-royal-50/60 py-20">
+    <section className="bg-linear-to-b from-card to-royal-50/60 py-20">
       <div className="container-x">
         <SectionHeading
           kicker="How it works"
@@ -277,7 +279,7 @@ function DepartmentsStrip() {
 function Administration() {
   return (
     <section className="relative overflow-hidden bg-ink-950 py-20 text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(24,158,154,0.18),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(76,99,245,0.18),transparent_55%)]" />
       <div className="container-x relative">
         <SectionHeading
           light
@@ -379,13 +381,27 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <QuickActions />
-      <Counters />
-      <HowItWorks />
-      <DepartmentsStrip />
-      <Administration />
-      <FaqPreview />
-      <CtaBand />
+      <Reveal>
+        <QuickActions />
+      </Reveal>
+      <Reveal>
+        <Counters />
+      </Reveal>
+      <Reveal>
+        <HowItWorks />
+      </Reveal>
+      <Reveal>
+        <DepartmentsStrip />
+      </Reveal>
+      <Reveal>
+        <Administration />
+      </Reveal>
+      <Reveal>
+        <FaqPreview />
+      </Reveal>
+      <Reveal>
+        <CtaBand />
+      </Reveal>
     </>
   );
 }

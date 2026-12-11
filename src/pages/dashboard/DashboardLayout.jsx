@@ -136,9 +136,7 @@ export default function DashboardLayout() {
         {/* brand */}
         <div className="flex items-center gap-2.5 border-b border-white/10 px-5 py-4">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-card">
-              <img src="/images/ratnagiri-logo.jpeg" alt="Ratnagiri emblem" className="h-full w-full object-contain" />
-            </span>
+            <img src="/images/ratnagiri-logo.png" alt="Ratnagiri emblem" className="h-11 w-auto object-contain" />
             <span>
               <span className="block text-sm font-bold text-white">{district.portalName}</span>
               <span className="block text-[11px] text-royal-300">Office Dashboard</span>
@@ -206,7 +204,7 @@ export default function DashboardLayout() {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
         <header className="glass sticky top-0 z-30 border-b border-ink-100">
-          <div className="flex h-[68px] items-center gap-4 px-5 lg:px-8">
+          <div className="flex min-h-[68px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 lg:px-8">
             <button className="rounded-xl border border-ink-200 p-2 text-ink-600 lg:hidden"
               onClick={() => setSidebarOpen(true)}>
               <Menu size={20} />

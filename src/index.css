@@ -109,18 +109,49 @@
   --color-ink-50: #1b2530;
   --color-ink-100: #232f3a;
   --color-ink-200: #2c3945;
-  --color-ink-300: #46545f;
-  --color-ink-400: #647584;
-  --color-ink-500: #7a8c9c;
-  --color-ink-600: #93a3b2;
-  --color-ink-700: #b3c1ce;
-  --color-ink-800: #d2dce5;
-  --color-ink-900: #e7edf3;
+  --color-ink-300: #6b7c8c;
+  --color-ink-400: #8496a5;
+  --color-ink-500: #9db0bf;
+  --color-ink-600: #b3c1ce;
+  --color-ink-700: #ccd7e0;
+  --color-ink-800: #e2e9f0;
+  --color-ink-900: #f2f6fa;
   --color-ink-950: #0c1218;
+  /* brand text shades lighten on dark surfaces; their gradient/background
+     uses always sit under white text, so this is safe everywhere */
+  --color-royal-50: #172046;
+  --color-royal-500: #6175f7;
+  --color-royal-600: #7d8ff8;
+  --color-royal-700: #93a3fa;
+  --color-flame-50: #2b1c10;
+  --color-flame-500: #ff7b33;
+  --color-flame-600: #ff8a4d;
+  --color-flame-700: #ffa06b;
+  --color-gold-50: #2a2210;
+  --color-gold-600: #e8b64a;
   --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.3);
   --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.35);
   --shadow-lift: 0 18px 50px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
+}
+
+.dark .nav-link.active {
+  color: var(--color-royal-300);
+}
+
+.dark ::selection {
+  background: var(--color-royal-500);
+  color: #fff;
+}
+
+.dark ::-webkit-scrollbar {
+  background: var(--color-sand-100);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-ink-200);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-300);
 }
 
 @layer base {
@@ -130,6 +161,29 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: rgba(76, 99, 245, 0.22);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-100);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-300);
+    background-clip: padding-box;
+    border: 2px solid transparent;
   }
 
   body {

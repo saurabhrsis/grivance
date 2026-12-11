@@ -1,6 +1,39 @@
 import React from "react";
 import { clsx } from "../lib/cn";
 
+/* ---------- Reveal: fade-up on scroll (dependency-free) ---------- */
+export function Reveal({ children, delay = 0, className }) {
+  const ref = React.useRef(null);
+  const [shown, setShown] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className={clsx("transition-all duration-700 ease-out", shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0", className)}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
+
 /* ---------- Badge / Status chip ---------- */
 const statusStyles = {
   New: "bg-sky-100 text-sky-700 ring-1 ring-sky-200",
@@ -218,8 +251,10 @@ export function Timeline({ items }) {
         <li key={i} className="relative">
           <span
             className={clsx(
-              "absolute -left-[31px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-white",
-              i === items.length - 1 ? "bg-flame-500" : "bg-royal-500"
+              "absolute -left-[31px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-card",
+              i === items.length - 1
+                ? "bg-linear-to-br from-flame-400 to-flame-500 shadow-soft"
+                : "bg-linear-to-br from-royal-400 to-royal-600"
             )}
           />
           <p className="text-sm font-semibold text-ink-800">{t.label}</p>
@@ -266,8 +301,14 @@ export function SectionHeading({ kicker, title, subtitle, center = true, light =
         </span>
       )}
       <h2 className={clsx("section-title", light && "text-white")}>{title}</h2>
+      <span
+        className={clsx(
+          "mt-4 block h-1 w-16 rounded-full bg-linear-to-r from-royal-500 to-flame-400",
+          center && "mx-auto"
+        )}
+      />
       {subtitle && (
-        <p className={clsx("mt-3 text-base leading-relaxed", light ? "text-royal-100/90" : "text-ink-500")}>
+        <p className={clsx("mt-4 text-base leading-relaxed", light ? "text-royal-100/90" : "text-ink-500")}>
           {subtitle}
         </p>
       )}

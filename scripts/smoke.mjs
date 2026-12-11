@@ -40,7 +40,7 @@ globalThis.document = {
 
 const routes = [
   "/", "/about", "/departments", "/faq", "/contact",
-  "/raise-complaint", "/track-complaint", "/complaints",
+  "/raise-complaint", "/track-complaint",
   "/terms", "/privacy", "/login", "/forgot-password", "/reset-password",
   "/dashboard", "/dashboard/complaints", "/dashboard/complaints/new",
   "/dashboard/escalated", "/dashboard/departments", "/dashboard/sub-departments",
@@ -78,7 +78,7 @@ try {
 
   console.log("\nsigned-out pass");
   storage.clear();
-  for (const route of ["/", "/login", "/forgot-password", "/reset-password", "/track-complaint", "/complaints"]) {
+  for (const route of ["/", "/login", "/forgot-password", "/reset-password", "/track-complaint"]) {
     // when signed out, /dashboard would redirect; public routes must render fully
     const html = render(route);
     if (html.length < 200) throw new Error(`Suspiciously small render (${html.length}) for ${route}`);

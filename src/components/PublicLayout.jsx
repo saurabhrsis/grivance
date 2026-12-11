@@ -6,12 +6,8 @@ import { usePreferences } from "../context/PreferencesContext";
 import { clsx } from "../lib/cn";
 
 function RatnagiriLogo({ size = "md" }) {
-  const box = size === "sm" ? "h-10 w-10" : "h-11 w-11";
-  return (
-    <span className={clsx("flex items-center justify-center overflow-hidden rounded-xl border border-ink-100 bg-card shadow-soft", box)}>
-      <img src="/images/ratnagiri-logo.jpeg" alt="Ratnagiri Nagar Parishad emblem" className="h-full w-full object-contain" />
-    </span>
-  );
+  const box = size === "sm" ? "h-10" : "h-11";
+  return <img src="/images/ratnagiri-logo.png" alt="Ratnagiri Nagar Parishad emblem" className={clsx("w-auto object-contain", box)} />;
 }
 
 function Logo({ light = false }) {
@@ -35,7 +31,6 @@ const navItems = [
   { to: "/", labelKey: "nav.home", label: "Home" },
   { to: "/about", labelKey: "nav.about", label: "About" },
   { to: "/departments", labelKey: "nav.departments", label: "Departments" },
-  { to: "/complaints", labelKey: "nav.complaints", label: "Complaints" },
   { to: "/faq", labelKey: "nav.faqs", label: "FAQs" },
   { to: "/contact", labelKey: "nav.contact", label: "Contact" },
 ];
@@ -121,7 +116,7 @@ export default function PublicLayout() {
     <div className="flex min-h-screen flex-col bg-sand-50">
       {/* Top utility strip */}
       <div className="hidden bg-ink-950 md:block">
-        <div className="container-x flex items-center justify-between py-1.5 text-xs">
+        <div className="container-x flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5 text-xs">
           <p className="flex items-center gap-2.5 text-white/80">
             <img
               src="/images/maharashtra-mudra.jpg"
@@ -132,7 +127,7 @@ export default function PublicLayout() {
               {t("top.gov")} · {t("top.division")} · {district.name}
             </span>
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <a href={`tel:${district.helpline}`} className="text-white/75 transition-colors hover:text-flame-300">
               {t("top.helpline")} {district.helpline}
             </a>

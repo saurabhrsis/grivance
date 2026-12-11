@@ -5,14 +5,14 @@ import { ShieldCheck, ArrowLeft } from "lucide-react";
 
 export default function AuthShell({ title, subtitle, children }) {
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen lg:h-screen lg:overflow-hidden">
       {/* Left: brand panel */}
       <div className="relative hidden w-[44%] overflow-hidden lg:block">
         <img src="/images/hero-ratnagiri.jpg" alt="Ratnagiri coast" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-br from-ink-950/92 via-royal-950/75 to-royal-800/50" />
-        <div className="relative flex h-full flex-col justify-between p-12">
+        <div className="relative flex h-full flex-col justify-between overflow-hidden p-10">
           <div className="flex items-center gap-3">
-            <img src="/images/maharashtra-mudra.jpg" alt="Government of Maharashtra emblem" className="h-14 rounded-xl border border-white/10 object-cover" />
+            <img src="/images/maharashtra-mudra.jpg" alt="Government of Maharashtra emblem" className="h-12 rounded-xl border border-white/10 object-cover" />
             <span>
               <span className="block text-sm font-bold text-white">{district.portalName}</span>
               <span className="block text-xs text-white/70">{district.name} District Administration</span>
@@ -20,7 +20,7 @@ export default function AuthShell({ title, subtitle, children }) {
           </div>
 
           <div>
-            <h2 className="max-w-md text-3xl font-bold leading-snug text-white">
+            <h2 className="max-w-md text-2xl font-bold leading-snug text-white xl:text-3xl">
               Grievance redressal that is <span className="text-flame-300">transparent</span>,{" "}
               <span className="text-royal-300">time-bound</span> and citizen-first.
             </h2>
@@ -42,15 +42,13 @@ export default function AuthShell({ title, subtitle, children }) {
       </div>
 
       {/* Right: form panel */}
-      <div className="flex flex-1 flex-col bg-sand-50">
+      <div className="flex flex-1 flex-col bg-sand-50 lg:overflow-y-auto">
         <div className="flex items-center justify-between px-8 pt-8">
           <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-ink-500 hover:text-royal-600">
             <ArrowLeft size={16} /> Back to portal
           </Link>
           <Link to="/" className="flex items-center gap-2 lg:hidden">
-            <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-ink-100 bg-card">
-              <img src="/images/ratnagiri-logo.jpeg" alt="Ratnagiri emblem" className="h-full w-full object-contain" />
-            </span>
+            <img src="/images/ratnagiri-logo.png" alt="Ratnagiri emblem" className="h-9 w-auto object-contain" />
             <span className="text-sm font-bold text-ink-900">{district.portalName}</span>
           </Link>
         </div>
@@ -58,9 +56,7 @@ export default function AuthShell({ title, subtitle, children }) {
         <div className="flex flex-1 items-center justify-center px-6 py-10">
           <div className="w-full max-w-md animate-fadeUp">
             <div className="mb-6 hidden items-center justify-center gap-3 lg:flex">
-              <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-ink-100 bg-card shadow-soft">
-                <img src="/images/ratnagiri-logo.jpeg" alt="Ratnagiri emblem" className="h-full w-full object-contain" />
-              </span>
+              <img src="/images/ratnagiri-logo.png" alt="Ratnagiri emblem" className="h-14 w-auto object-contain" />
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-ink-900">{title}</h1>
             {subtitle && <p className="mt-2 text-sm leading-relaxed text-ink-500">{subtitle}</p>}

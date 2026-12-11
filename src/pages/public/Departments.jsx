@@ -48,7 +48,7 @@ export default function Departments() {
   return (
     <>
       <section className="relative overflow-hidden bg-ink-950">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(251,125,56,0.18),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(255,116,32,0.18),transparent_55%)]" />
         <div className="container-x relative py-16">
           <span className="section-kicker border-white/20 bg-white/10 text-royal-100">Departments</span>
           <h1 className="mt-3 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">

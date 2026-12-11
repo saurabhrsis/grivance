@@ -115,7 +115,7 @@ export default function RaiseComplaint() {
 
   return (
     <section className="relative overflow-hidden bg-ink-950 pb-16">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(24,158,154,0.25),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(76,99,245,0.25),transparent_60%)]" />
 
       <div className="container-x relative pt-12">
         <div className="mx-auto max-w-3xl text-center">

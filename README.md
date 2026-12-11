@@ -17,7 +17,6 @@ from traditional government-software look-and-feel.
 | **Home** | Hero with live counters, quick actions, resolution-rate ring, how-it-works, departments, district administration, FAQ preview, testimonial, CTA band |
 | **Raise a Complaint** | 3-step flow: mobile OTP verification → complaint form (category, taluka, village, priority) → confirmation with complaint ID |
 | **Track Complaint** | Lookup by complaint ID + mobile, full status timeline, SLA info |
-| **Complaint Register** | Public list with search + filters (status / taluka / category), pagination, detail modal |
 | **Departments** | All 10 district departments with heads & coverage |
 | **About / Contact / FAQ / Terms / Privacy** | Full content pages, contact form, taluka office directory |
 
@@ -34,6 +33,10 @@ from traditional government-software look-and-feel.
 | **Profile** | All | Account details, notification preferences, change password |
 | **Auth** | All | Split-screen sign-in with demo accounts, forgot-password (email/mobile OTP), reset password |
 | **Topbar tools** | All | Dark/light theme toggle · A-/A/A+ font-size multiplier · EN/हिंदी/मराठी language switcher (all persisted) |
+
+> Privacy: complaint data is never listed publicly. Citizens can only view their own complaint and its full details through Track Complaint (complaint ID + registered mobile).
+>
+> Branding: the official Ratnagiri Nagar Parishad emblem is used as the favicon and across the header, dashboard sidebar and auth screens (transparent logo asset `public/images/ratnagiri-logo.png`).
 
 ## 🧭 Demo accounts
 

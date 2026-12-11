@@ -11,7 +11,6 @@ import Departments from "./pages/public/Departments";
 import Faq from "./pages/public/Faq";
 import RaiseComplaint from "./pages/public/RaiseComplaint";
 import TrackComplaint from "./pages/public/TrackComplaint";
-import PublicComplaints from "./pages/public/PublicComplaints";
 import Terms from "./pages/public/Terms";
 import Privacy from "./pages/public/Privacy";
 
@@ -57,7 +56,6 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/raise-complaint" element={<RaiseComplaint />} />
           <Route path="/track-complaint" element={<TrackComplaint />} />
-          <Route path="/complaints" element={<PublicComplaints />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
         </Route>

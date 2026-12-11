@@ -35,7 +35,7 @@ export default function Contact() {
   return (
     <>
       <section className="relative overflow-hidden bg-ink-950">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(24,158,154,0.22),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(76,99,245,0.22),transparent_55%)]" />
         <div className="container-x relative py-16 text-center">
           <span className="section-kicker border-white/20 bg-white/10 text-royal-100">Contact us</span>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
