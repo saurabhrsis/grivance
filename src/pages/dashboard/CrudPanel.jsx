@@ -203,7 +203,7 @@ export default function CrudPanel({ kind }) {
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-ocean-500 to-ocean-700 text-white shadow-soft">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-ocean-500 to-ocean-700 text-white shadow-soft">
             <Icon size={22} />
           </div>
           <div>

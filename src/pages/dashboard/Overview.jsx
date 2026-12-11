@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import {
   Inbox, Clock, CheckCircle2, AlertTriangle, TrendingUp, ArrowRight,
   FilePlus2, BarChart3, Bell, Building2,

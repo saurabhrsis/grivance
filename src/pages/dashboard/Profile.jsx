@@ -32,7 +32,7 @@ export default function Profile() {
 
       {/* Profile card */}
       <div className="card overflow-hidden">
-        <div className="h-24 bg-gradient-to-r from-ocean-600 via-ocean-500 to-sunset-400" />
+        <div className="h-24 bg-linear-to-r from-ocean-600 via-ocean-500 to-sunset-400" />
         <div className="px-8 pb-8">
           <div className="-mt-10 flex flex-wrap items-end justify-between gap-4">
             <div className="flex items-end gap-4">

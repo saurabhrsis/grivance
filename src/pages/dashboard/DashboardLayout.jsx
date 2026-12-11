@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { NavLink, Outlet, Link, useNavigate, useLocation } from "react-router-dom";
+import { NavLink, Outlet, Link, useNavigate, useLocation } from "react-router";
 import {
   LayoutDashboard, Inbox, Building2, Network, Briefcase, Users, UserCog, Bell,
   BarChart3, FilePlus2, LogOut, ChevronDown, Menu, X, SearchCheck, AlertTriangle, UserRound,
@@ -108,7 +108,7 @@ export default function DashboardLayout() {
         {/* brand */}
         <div className="flex items-center gap-2.5 border-b border-white/10 px-5 py-4">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-ocean-500 to-ocean-700">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-ocean-500 to-ocean-700">
               <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
                 <path d="M18 40c6-16 22-16 28 0" stroke="#fb7d38" strokeWidth="6" strokeLinecap="round" />
                 <circle cx="32" cy="23" r="7" fill="#fff" />

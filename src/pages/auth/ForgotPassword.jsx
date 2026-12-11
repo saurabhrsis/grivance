@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { Mail, Smartphone, ArrowRight, CheckCircle2, ShieldCheck, KeyRound } from "lucide-react";
 import AuthShell from "./AuthShell";
 import { Field, Input } from "../../components/ui";
@@ -45,7 +45,7 @@ export default function ForgotPassword() {
             className={clsx(
               "flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all",
               mode === m.id
-                ? "bg-gradient-to-r from-ocean-600 to-ocean-500 text-white shadow-soft"
+                ? "bg-linear-to-r from-ocean-600 to-ocean-500 text-white shadow-soft"
                 : "text-ink-500 hover:text-ocean-700"
             )}
           >

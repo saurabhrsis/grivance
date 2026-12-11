@@ -1,14 +1,13 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { subscribe, list } from "../data/store";
 
-/* ------------ generic reactive store hook ------------ */
+/* ------------ generic reactive store hook (concurrent-safe) ------------ */
 export function useStore(coll) {
-  const [snapshot, setSnapshot] = useState(() => list(coll));
-  useEffect(() => {
-    setSnapshot(list(coll));
-    return subscribe(() => setSnapshot([...list(coll)]));
-  }, [coll]);
-  return snapshot;
+  return useSyncExternalStore(
+    subscribe,
+    () => list(coll),
+    () => list(coll)
+  );
 }
 
 /* ------------ auth (demo, role based) ------------ */

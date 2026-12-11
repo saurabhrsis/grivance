@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Target, Eye, HeartHandshake, Landmark, MapPin, Users, FileCheck2, ShieldCheck } from "lucide-react";
 import { district, adminTeam, talukas } from "../../data/district";
 import { SectionHeading, Avatar } from "../../components/ui";
@@ -78,13 +78,13 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="bg-gradient-to-b from-white to-ocean-50/60 py-16">
+      <section className="bg-linear-to-b from-white to-ocean-50/60 py-16">
         <div className="container-x">
           <SectionHeading kicker="What we stand for" title="Principles guiding the redressal system" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <div key={v.title} className="card p-7 transition-all hover:-translate-y-1 hover:shadow-lift">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-ocean-500 to-ocean-700 text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-ocean-500 to-ocean-700 text-white">
                   <v.icon size={22} />
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-ink-900">{v.title}</h3>
@@ -99,7 +99,7 @@ export default function About() {
       <section className="container-x py-16">
         <div className="card overflow-hidden">
           <div className="grid lg:grid-cols-2">
-            <div className="bg-gradient-to-br from-ocean-700 to-ocean-900 p-10 text-white">
+            <div className="bg-linear-to-br from-ocean-700 to-ocean-900 p-10 text-white">
               <h2 className="text-2xl font-bold">Nine talukas, one connected district</h2>
               <p className="mt-3 leading-relaxed text-ocean-100/90">
                 From the beaches of Guhagar and the hills of Mandangad to the mango orchards of

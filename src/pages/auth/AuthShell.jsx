@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { district } from "../../data/district";
 import { ShieldCheck, ArrowLeft } from "lucide-react";
 
@@ -9,10 +9,10 @@ export default function AuthShell({ title, subtitle, children }) {
       {/* Left — brand panel */}
       <div className="relative hidden w-[44%] overflow-hidden lg:block">
         <img src="/images/hero-ratnagiri.jpg" alt="Ratnagiri coast" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-br from-ink-950/92 via-ocean-950/75 to-ocean-800/50" />
+        <div className="absolute inset-0 bg-linear-to-br from-ink-950/92 via-ocean-950/75 to-ocean-800/50" />
         <div className="relative flex h-full flex-col justify-between p-12">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-ocean-500 to-ocean-700 shadow-soft">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-linear-to-br from-ocean-500 to-ocean-700 shadow-soft">
               <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
                 <path d="M18 40c6-16 22-16 28 0" stroke="#fb7d38" strokeWidth="6" strokeLinecap="round" />
                 <circle cx="32" cy="23" r="7" fill="#fff" />
@@ -53,7 +53,7 @@ export default function AuthShell({ title, subtitle, children }) {
             <ArrowLeft size={16} /> Back to portal
           </Link>
           <Link to="/" className="flex items-center gap-2 lg:hidden">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-ocean-500 to-ocean-700">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-ocean-500 to-ocean-700">
               <svg width="18" height="18" viewBox="0 0 64 64" fill="none">
                 <path d="M18 40c6-16 22-16 28 0" stroke="#fb7d38" strokeWidth="6" strokeLinecap="round" />
                 <circle cx="32" cy="23" r="7" fill="#fff" />

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import {
   Smartphone, ShieldCheck, FileText, CheckCircle2, MapPin, User, Phone,
   ArrowRight, ArrowLeft, Copy, SearchCheck,
@@ -120,7 +120,7 @@ export default function RaiseComplaint() {
                   className={clsx(
                     "flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold transition-all",
                     i < step && "bg-emerald-500 text-white",
-                    i === step && "bg-gradient-to-br from-sunset-400 to-sunset-500 text-white shadow-lift scale-110",
+                    i === step && "bg-linear-to-br from-sunset-400 to-sunset-500 text-white shadow-lift scale-110",
                     i > step && "bg-white/10 text-ocean-200"
                   )}
                 >

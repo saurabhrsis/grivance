@@ -56,7 +56,7 @@ export default function Escalated() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-rose-100 bg-gradient-to-r from-rose-50 to-sunset-50 p-5">
+      <div className="rounded-2xl border border-rose-100 bg-linear-to-r from-rose-50 to-sunset-50 p-5">
         <p className="flex items-center gap-2 text-sm font-semibold text-rose-700">
           <Timer size={17} /> {rows.length} complaints are past SLA
           <span className="font-normal text-rose-600/80">

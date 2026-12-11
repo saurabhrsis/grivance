@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Search, ListFilter, Inbox, Eye, FilePlus2 } from "lucide-react";
 import { list } from "../../data/store";
 import { talukas, categories } from "../../data/district";

@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import {
   FilePlus2, SearchCheck, Building2, PhoneCall, ArrowRight, ShieldCheck,
   Clock, TrendingUp, Users, MapPin, Star, ChevronRight,
@@ -23,7 +23,7 @@ function Hero() {
       {/* background image + overlays */}
       <div className="absolute inset-0">
         <img src="/images/hero-ratnagiri.jpg" alt="Ratnagiri coastline" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink-950/92 via-ink-950/70 to-ocean-950/40" />
+        <div className="absolute inset-0 bg-linear-to-r from-ink-950/92 via-ink-950/70 to-ocean-950/40" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(24,158,154,0.25),transparent_55%)]" />
       </div>
 
@@ -37,7 +37,7 @@ function Hero() {
           <h1 className="mt-6 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.45rem]">
             Your voice, heard.
             <br />
-            <span className="bg-gradient-to-r from-ocean-300 via-ocean-200 to-sunset-300 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-ocean-300 via-ocean-200 to-sunset-300 bg-clip-text text-transparent">
               Grievances resolved
             </span>{" "}
             — transparently, on time.
@@ -105,7 +105,7 @@ function QuickActions() {
             <div
               className={clsx(
                 "flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-soft transition-transform group-hover:scale-110",
-                a.primary ? "bg-gradient-to-br from-sunset-400 to-sunset-500" : "bg-gradient-to-br from-ocean-500 to-ocean-700"
+                a.primary ? "bg-linear-to-br from-sunset-400 to-sunset-500" : "bg-linear-to-br from-ocean-500 to-ocean-700"
               )}
             >
               <a.icon size={22} />
@@ -155,7 +155,7 @@ function Counters() {
           })}
         </div>
 
-        <div className="card flex flex-col items-center gap-4 bg-gradient-to-br from-ocean-700 to-ocean-900 p-8 text-center">
+        <div className="card flex flex-col items-center gap-4 bg-linear-to-br from-ocean-700 to-ocean-900 p-8 text-center">
           <ProgressRing value={c.resolutionRate} size={130} stroke={11} color="#fb7d38" track="rgba(255,255,255,0.15)">
             <div>
               <p className="text-2xl font-bold text-white">{c.resolutionRate}%</p>
@@ -180,7 +180,7 @@ function Counters() {
 
 function HowItWorks() {
   return (
-    <section className="bg-gradient-to-b from-white to-ocean-50/60 py-20">
+    <section className="bg-linear-to-b from-white to-ocean-50/60 py-20">
       <div className="container-x">
         <SectionHeading
           kicker="How it works"
@@ -190,7 +190,7 @@ function HowItWorks() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {howItWorks.map((s, i) => (
             <div key={s.step} className="relative card p-7 transition-all hover:-translate-y-1 hover:shadow-lift">
-              <div className="absolute -top-4 left-7 flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-ocean-500 to-ocean-700 text-sm font-bold text-white shadow-soft">
+              <div className="absolute -top-4 left-7 flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-ocean-500 to-ocean-700 text-sm font-bold text-white shadow-soft">
                 {s.step}
               </div>
               <h3 className="mt-4 text-lg font-bold text-ink-900">{s.title}</h3>
@@ -316,7 +316,7 @@ function FaqPreview() {
 
         <div className="relative overflow-hidden rounded-3xl">
           <img src="/images/coast-cta.jpg" alt="Konkan coast" className="h-full min-h-[420px] w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/20 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink-950/85 via-ink-950/20 to-transparent" />
           <div className="absolute bottom-0 p-8">
             <div className="flex items-center gap-1 text-sunset-300">
               {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={16} fill="currentColor" />)}
@@ -336,7 +336,7 @@ function FaqPreview() {
 function CtaBand() {
   return (
     <section className="container-x pb-20">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-ocean-600 via-ocean-500 to-ocean-700 px-8 py-14 text-center shadow-lift">
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-ocean-600 via-ocean-500 to-ocean-700 px-8 py-14 text-center shadow-lift">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.14),transparent_60%)]" />
         <h2 className="relative text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Have an issue in your neighbourhood?

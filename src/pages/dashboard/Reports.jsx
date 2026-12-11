@@ -204,7 +204,7 @@ export default function Reports() {
                       <div className="flex items-center gap-2">
                         <div className="h-2 w-28 overflow-hidden rounded-full bg-ink-100">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-ocean-500 to-emerald-400"
+                            className="h-full rounded-full bg-linear-to-r from-ocean-500 to-emerald-400"
                             style={{ width: `${rate}%` }}
                           />
                         </div>

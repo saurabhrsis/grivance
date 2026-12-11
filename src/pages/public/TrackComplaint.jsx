@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { SearchCheck, Smartphone, FileSearch, ArrowRight, AlertCircle, Inbox } from "lucide-react";
 import { list } from "../../data/store";
 import { StatusBadge, PriorityBadge, Timeline, Field, Input } from "../../components/ui";
@@ -87,7 +87,7 @@ export default function TrackComplaint() {
         {/* Result */}
         {result && (
           <div className="mx-auto mt-8 max-w-4xl rounded-3xl bg-white shadow-lift overflow-hidden animate-fadeUp">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink-100 bg-gradient-to-r from-ocean-50 to-sand-50 px-8 py-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink-100 bg-linear-to-r from-ocean-50 to-sand-50 px-8 py-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-ocean-600">{result.id}</p>
                 <h2 className="mt-1 text-xl font-bold text-ink-900">{result.title}</h2>

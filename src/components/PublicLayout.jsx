@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { NavLink, Link, Outlet, useLocation } from "react-router-dom";
+import { NavLink, Link, Outlet, useLocation } from "react-router";
 import { district, importantLinks } from "../data/district";
 import { clsx } from "../lib/cn";
 
 function Logo({ light = false }) {
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-ocean-500 to-ocean-700 shadow-soft">
+      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-ocean-500 to-ocean-700 shadow-soft">
         <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
           <path d="M18 40c6-16 22-16 28 0" stroke="#fb7d38" strokeWidth="6" strokeLinecap="round" />
           <circle cx="32" cy="23" r="7" fill="#fff" />
@@ -137,7 +137,7 @@ export default function PublicLayout() {
 
       {/* Footer */}
       <footer className="relative mt-16 bg-ink-950 text-ink-100">
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-ocean-500 via-sunset-400 to-ocean-500" />
+        <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-ocean-500 via-sunset-400 to-ocean-500" />
         <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo light />

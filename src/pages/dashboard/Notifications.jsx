@@ -73,7 +73,7 @@ export default function Notifications() {
             className={clsx(
               "rounded-full px-4 py-2 text-sm font-semibold transition-all",
               filter === f.id
-                ? "bg-gradient-to-r from-ocean-600 to-ocean-500 text-white shadow-soft"
+                ? "bg-linear-to-r from-ocean-600 to-ocean-500 text-white shadow-soft"
                 : "border border-ink-200 bg-white text-ink-500 hover:border-ocean-300 hover:text-ocean-700"
             )}
           >

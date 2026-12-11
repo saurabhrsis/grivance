@@ -2,7 +2,7 @@
 import { createServer } from "vite";
 import React from "react";
 import { renderToString } from "react-dom/server";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router";
 
 // ---- minimal browser stubs ----
 const storage = new Map();

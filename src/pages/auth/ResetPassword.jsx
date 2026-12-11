@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { Lock, KeyRound, CheckCircle2, AlertCircle, Eye, EyeOff } from "lucide-react";
 import AuthShell from "./AuthShell";
 import { Field, Input } from "../../components/ui";

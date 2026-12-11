@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import {
   Smartphone, ShieldCheck, FileText, CheckCircle2, MapPin, User, ArrowRight,
   ArrowLeft, Copy, SearchCheck, Headphones,
@@ -87,7 +87,7 @@ export default function RaiseComplaintCC() {
     <div className="mx-auto max-w-3xl space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3.5">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sunset-400 to-sunset-500 text-white shadow-soft">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-sunset-400 to-sunset-500 text-white shadow-soft">
           <Headphones size={22} />
         </div>
         <div>
@@ -108,7 +108,7 @@ export default function RaiseComplaintCC() {
                   className={clsx(
                     "flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold",
                     i < step && "bg-emerald-500 text-white",
-                    i === step && "bg-gradient-to-br from-ocean-500 to-ocean-700 text-white shadow-soft",
+                    i === step && "bg-linear-to-br from-ocean-500 to-ocean-700 text-white shadow-soft",
                     i > step && "bg-ink-100 text-ink-400"
                   )}
                 >

@@ -45,12 +45,12 @@ from traditional government-software look-and-feel.
 - 10 departments, complaint categories, gram panchayats, taluka offices
 - All complaint/officer data is **sample data** for demonstration — no real citizen information.
 
-## 🛠 Tech stack
-- **React 18 + Vite 5** — fast dev & build
-- **Tailwind CSS 3** — custom ocean/sunset/ink design tokens
-- **React Router 6** — public + private role-based routing
-- **Recharts** — analytics charts
-- **lucide-react** icons, **Inter Variable** font (bundled)
+## 🛠 Tech stack (all latest stable, Dec 2026)
+- **React 19.3** + **Vite 8** (Rolldown) — latest compiler & dev server
+- **Tailwind CSS 4** — CSS-first `@theme` design tokens (ocean/sunset/ink/sand palette), `bg-linear-*` gradients
+- **React Router 8** — declarative `BrowserRouter` SPA routing (public + private role-based)
+- **Recharts 3** analytics charts · **lucide-react** icons · **Inter Variable** font (bundled)
+- Modern React idioms: `createRoot`, `useSyncExternalStore` for the reactive store, Suspense-free route tree, no legacy APIs
 - Client-side mock store with `localStorage` persistence (create/update/delete work across panels)
 
 ## 🚀 Run locally

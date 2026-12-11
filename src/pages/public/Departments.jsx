@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Building2, Search, Users, ArrowRight, Phone } from "lucide-react";
 import { departments, subDepartments } from "../../data/mock";
 import { categories, district } from "../../data/district";
@@ -55,7 +55,7 @@ export default function Departments() {
           {filtered.map((d, i) => (
             <div key={d.id} className="card group flex flex-col p-7 transition-all hover:-translate-y-1.5 hover:shadow-lift">
               <div className="flex items-start justify-between">
-                <div className={clsx("flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-soft", "bg-gradient-to-br", tones[i % tones.length])}>
+                <div className={clsx("flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-soft", "bg-linear-to-br", tones[i % tones.length])}>
                   <Building2 size={22} />
                 </div>
                 <span className="chip bg-ink-50 text-ink-500 ring-1 ring-ink-100">{d.code}</span>

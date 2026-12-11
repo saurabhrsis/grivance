@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Search, ChevronDown, LifeBuoy, MessageCircleQuestion, FilePlus2, SearchCheck } from "lucide-react";
 import { faqs } from "../../data/district";
 import { SectionHeading } from "../../components/ui";
@@ -23,7 +23,7 @@ export default function Faq() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-ocean-700 via-ocean-600 to-ocean-800">
+      <section className="relative overflow-hidden bg-linear-to-br from-ocean-700 via-ocean-600 to-ocean-800">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.12),transparent_60%)]" />
         <div className="container-x relative py-16 text-center">
           <span className="section-kicker border-white/20 bg-white/10 text-ocean-100">
@@ -97,7 +97,7 @@ export default function Faq() {
               <p className="mt-1 text-sm leading-relaxed text-ink-500">{t.text}</p>
             </div>
           ))}
-          <div className="rounded-2xl bg-gradient-to-br from-sunset-400 to-sunset-500 p-6 text-white shadow-card">
+          <div className="rounded-2xl bg-linear-to-br from-sunset-400 to-sunset-500 p-6 text-white shadow-card">
             <h3 className="text-lg font-bold">Still stuck?</h3>
             <p className="mt-1.5 text-sm text-white/90">
               Our helpline is open Mon–Sat, 8 AM to 8 PM. Or write to the grievance cell directly.

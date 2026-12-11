@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { useParams, NavLink, useNavigate } from "react-router-dom";
+import { useParams, NavLink, useNavigate } from "react-router";
 import {
   Search, Inbox, Eye, ListFilter, Download, RefreshCcw, CheckCircle2, XCircle,
   Clock, ArrowRightCircle, MessageSquarePlus, FileCheck2, AlertTriangle,
@@ -133,7 +133,7 @@ export default function ComplaintsPanel() {
                 clsx(
                   "flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all",
                   isActive
-                    ? "bg-gradient-to-r from-ocean-600 to-ocean-500 text-white shadow-soft"
+                    ? "bg-linear-to-r from-ocean-600 to-ocean-500 text-white shadow-soft"
                     : "text-ink-500 hover:bg-ink-50 hover:text-ink-800"
                 )
               }

@@ -123,7 +123,7 @@ export default function Contact() {
 
         <div className="space-y-6">
           <div className="card overflow-hidden">
-            <div className="bg-gradient-to-r from-ocean-600 to-ocean-700 px-6 py-5 text-white">
+            <div className="bg-linear-to-r from-ocean-600 to-ocean-700 px-6 py-5 text-white">
               <h3 className="flex items-center gap-2 font-bold">
                 <Building2 size={19} /> Taluka Offices
               </h3>

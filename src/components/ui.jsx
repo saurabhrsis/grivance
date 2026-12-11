@@ -64,7 +64,7 @@ export function StatCard({ icon: Icon, label, value, sub, tone = "ocean" }) {
         </div>
         <div
           className={clsx(
-            "flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-soft transition-transform group-hover:scale-110",
+            "flex h-11 w-11 items-center justify-center rounded-2xl bg-linear-to-br text-white shadow-soft transition-transform group-hover:scale-110",
             tones[tone] || tones.ocean
           )}
         >
@@ -288,7 +288,7 @@ export function Avatar({ name = "", size = "md" }) {
   return (
     <div
       className={clsx(
-        "flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-ocean-500 to-ocean-700 font-bold text-white shadow-soft",
+        "flex shrink-0 items-center justify-center rounded-full bg-linear-to-br from-ocean-500 to-ocean-700 font-bold text-white shadow-soft",
         sizes[size]
       )}
     >

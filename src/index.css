@@ -1,60 +1,160 @@
 @import "@fontsource-variable/inter";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  color-scheme: light;
+/* ---------------------------------------------------------------
+   Tailwind v4 CSS-first theme (replaces tailwind.config.js)
+   Palette: deep Konkan-coast teal + warm sunset coral + ink neutrals
+---------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+
+  /* brand primary — Konkan coast teal */
+  --color-ocean-50: #eefbf9;
+  --color-ocean-100: #d2f5f1;
+  --color-ocean-200: #a8eae4;
+  --color-ocean-300: #71d8d1;
+  --color-ocean-400: #3bbcb6;
+  --color-ocean-500: #189e9a;
+  --color-ocean-600: #0d7f7e;
+  --color-ocean-700: #0d6666;
+  --color-ocean-800: #0e5152;
+  --color-ocean-900: #0d4445;
+  --color-ocean-950: #05282a;
+
+  /* accent — warm sunset coral */
+  --color-sunset-50: #fff5ed;
+  --color-sunset-100: #ffe8d4;
+  --color-sunset-200: #fecda8;
+  --color-sunset-300: #fdab71;
+  --color-sunset-400: #fb7d38;
+  --color-sunset-500: #f95d16;
+  --color-sunset-600: #ea430c;
+  --color-sunset-700: #c2310c;
+  --color-sunset-800: #9a2812;
+  --color-sunset-900: #7c2412;
+
+  /* neutrals — slate-teal ink */
+  --color-ink-50: #f4f7f9;
+  --color-ink-100: #e8eef2;
+  --color-ink-200: #cbdae2;
+  --color-ink-300: #9dbcbb;
+  --color-ink-400: #6b93a2;
+  --color-ink-500: #4c7887;
+  --color-ink-600: #3a606e;
+  --color-ink-700: #304e5a;
+  --color-ink-800: #2b424c;
+  --color-ink-900: #1d2f38;
+  --color-ink-950: #12212a;
+
+  /* warm off-whites */
+  --color-sand-50: #faf8f5;
+  --color-sand-100: #f3efe9;
+  --color-sand-200: #e7dfd2;
+
+  /* soft modern shadows */
+  --shadow-soft: 0 2px 12px rgba(18, 33, 42, 0.06);
+  --shadow-card: 0 8px 30px rgba(18, 33, 42, 0.08);
+  --shadow-lift: 0 18px 50px rgba(18, 33, 42, 0.16);
+  --shadow-glow: 0 0 0 4px rgba(24, 158, 154, 0.12);
+
+  --radius-2xl: 1.15rem;
+  --radius-3xl: 1.6rem;
+
+  --animate-fadeUp: fadeUp 0.55s ease both;
+  --animate-pop: pop 0.3s ease both;
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pop {
+    0% {
+      transform: scale(0.96);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-sand-50 font-sans text-ink-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-ocean-200 text-ocean-900;
+  }
 }
 
-body {
-  @apply bg-sand-50 text-ink-900 font-sans antialiased;
-}
-
-::selection {
-  @apply bg-ocean-200 text-ocean-900;
-}
-
-/* ---------- Reusable component classes ---------- */
+/* ---------------------- reusable component classes ---------------------- */
 @layer components {
   .container-x {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold
-      transition-all duration-200 focus:outline-none focus-visible:ring-4 disabled:opacity-50
-      disabled:cursor-not-allowed select-none;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
+      text-sm font-semibold transition-all duration-200
+      focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-gradient-to-r from-ocean-600 to-ocean-500 text-white shadow-soft
-      hover:shadow-lift hover:-translate-y-0.5 focus-visible:ring-ocean-200 active:translate-y-0;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
+      text-sm font-semibold transition-all duration-200
+      focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50
+      bg-linear-to-r from-ocean-600 to-ocean-500 text-white shadow-soft
+      hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-ocean-200 active:translate-y-0;
   }
   .btn-accent {
-    @apply btn bg-gradient-to-r from-sunset-500 to-sunset-400 text-white shadow-soft
-      hover:shadow-lift hover:-translate-y-0.5 focus-visible:ring-sunset-200 active:translate-y-0;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
+      text-sm font-semibold transition-all duration-200
+      focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50
+      bg-linear-to-r from-sunset-500 to-sunset-400 text-white shadow-soft
+      hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-sunset-200 active:translate-y-0;
   }
   .btn-ghost {
-    @apply btn border border-ink-200 bg-white text-ink-700 hover:border-ocean-300
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
+      text-sm font-semibold transition-all duration-200
+      focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50
+      border border-ink-200 bg-white text-ink-700 hover:border-ocean-300
       hover:text-ocean-700 focus-visible:ring-ocean-100;
   }
   .btn-soft {
-    @apply btn bg-ocean-50 text-ocean-700 hover:bg-ocean-100 focus-visible:ring-ocean-100;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
+      text-sm font-semibold transition-all duration-200
+      focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50
+      bg-ocean-50 text-ocean-700 hover:bg-ocean-100 focus-visible:ring-ocean-100;
   }
   .btn-danger {
-    @apply btn bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 focus-visible:ring-rose-100;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5
+      text-sm font-semibold transition-all duration-200
+      focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50
+      border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 focus-visible:ring-rose-100;
   }
   .btn-sm {
-    @apply px-3.5 py-1.5 text-xs rounded-lg;
+    @apply rounded-lg px-3.5 py-1.5 text-xs;
   }
 
   .input {
     @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-sm text-ink-900
-      placeholder:text-ink-400 shadow-soft transition-all
+      shadow-soft transition-all placeholder:text-ink-400
       focus:border-ocean-400 focus:outline-none focus:ring-4 focus:ring-ocean-100;
   }
   .label {
@@ -90,7 +190,7 @@ body {
       transition-all hover:bg-white/10 hover:text-white;
   }
   .sidebar-link.active {
-    @apply bg-gradient-to-r from-ocean-500/90 to-ocean-600/90 text-white shadow-soft;
+    @apply bg-linear-to-r from-ocean-500/90 to-ocean-600/90 text-white shadow-soft;
   }
 
   .nav-link {
@@ -102,7 +202,7 @@ body {
   }
   .nav-link.active::after {
     content: "";
-    @apply absolute inset-x-3 -bottom-[3px] h-[3px] rounded-full bg-gradient-to-r from-ocean-500 to-sunset-400;
+    @apply absolute inset-x-3 -bottom-[3px] h-[3px] rounded-full bg-linear-to-r from-ocean-500 to-sunset-400;
   }
 
   .section-title {
@@ -112,9 +212,21 @@ body {
     @apply mb-2 inline-flex items-center gap-2 rounded-full border border-ocean-200 bg-ocean-50
       px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-ocean-700;
   }
+
+  /* gradient text helper */
+  .text-gradient {
+    @apply bg-linear-to-r from-ocean-600 via-ocean-500 to-sunset-500 bg-clip-text text-transparent;
+  }
+
+  /* glass header */
+  .glass {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
 }
 
-/* ---------- Subtle scrollbar ---------- */
+/* ---------------------- subtle scrollbar ---------------------- */
 *::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -124,16 +236,4 @@ body {
 }
 *::-webkit-scrollbar-track {
   background: transparent;
-}
-
-/* Gradient text helper */
-.text-gradient {
-  @apply bg-gradient-to-r from-ocean-600 via-ocean-500 to-sunset-500 bg-clip-text text-transparent;
-}
-
-/* Glass header */
-.glass {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
