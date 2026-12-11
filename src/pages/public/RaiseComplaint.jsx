@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import {
   Smartphone, ShieldCheck, FileText, CheckCircle2, MapPin, User, Phone,
-  ArrowRight, ArrowLeft, Copy, SearchCheck,
+  ArrowRight, ArrowLeft, Copy, SearchCheck, Clock as ClockIcon,
 } from "lucide-react";
 import { district, talukas, cities, categories } from "../../data/district";
 import { Field, Input, Select, Textarea } from "../../components/ui";
@@ -36,7 +36,7 @@ function Stepper({ step }) {
       </div>
 
       {/* step chips */}
-      <div className="mt-5 flex items-start justify-between">
+      <div className="mt-5 flex items-start justify-between rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-3 sm:px-5">
         {stepsMeta.map((s, i) => (
           <React.Fragment key={s.labelKey}>
             <div className="flex flex-col items-center gap-1.5 sm:gap-2">
@@ -98,6 +98,9 @@ export default function RaiseComplaint() {
   const [complaintId, setComplaintId] = useState("");
   const [copied, setCopied] = useState(false);
 
+  // terms & privacy consent (footer checkbox)
+  const [agreed, setAgreed] = useState(false);
+
   const sendOtp = async () => {
     const digits = mobile.replace(/\D/g, "");
     if (digits.length !== 10) {
@@ -136,6 +139,7 @@ export default function RaiseComplaint() {
     if (!form.village.trim()) err.village = "Village / city is required";
     if (!form.title.trim()) err.title = "Give your complaint a short title";
     if (form.description.trim().length < 20) err.description = "Please describe the issue (min 20 characters)";
+    if (!agreed) err.consent = t("raise.consentErr");
     setErrors(err);
     if (Object.keys(err).length) return;
 
@@ -185,6 +189,11 @@ export default function RaiseComplaint() {
             {t("raise.h1")}
           </h1>
           <p className="mt-3 text-base text-white/80 sm:text-lg">{t("raise.sub")}</p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-royal-100/85">
+            <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-emerald-300" /> {t("hero.free")}</span>
+            <span className="flex items-center gap-1.5"><ClockIcon size={14} className="text-emerald-300" /> {t("hero.sla")}</span>
+            <span className="flex items-center gap-1.5"><Phone size={14} className="text-emerald-300" /> {t("raise.sms")}</span>
+          </div>
         </div>
 
         <Stepper step={step} />
@@ -205,7 +214,7 @@ export default function RaiseComplaint() {
               </div>
 
               <div className="mt-8">
-                <Field label={t("raise.mobile")} error={mobileErr} hint={t("raise.mobileHint")}>
+                <Field label={<>{t("raise.mobile")} <span className="text-rose-500">*</span></>} error={mobileErr} hint={t("raise.mobileHint")}>
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <div className="flex items-center gap-2">
                       <div className="flex h-[46px] shrink-0 items-center rounded-xl border border-ink-200 bg-ink-50 px-3.5 text-sm font-semibold text-ink-600">
@@ -235,7 +244,7 @@ export default function RaiseComplaint() {
                     <ShieldCheck size={16} /> {t("raise.otpSent")} +91 {mobile}
                   </p>
                   <div className="mt-4">
-                    <Field label={t("raise.otp")} error={otpErr} hint={t("raise.otpHint")}>
+                    <Field label={<>{t("raise.otp")} <span className="text-rose-500">*</span></>} error={otpErr} hint={t("raise.otpHint")}>
                       <div className="flex flex-col gap-3 sm:flex-row">
                         <Input
                           placeholder="• • • • • •"
@@ -251,14 +260,21 @@ export default function RaiseComplaint() {
                       </div>
                     </Field>
                   </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+                    <button type="button" onClick={sendOtp} className="font-semibold text-royal-600 hover:underline">
+                      {t("raise.resend")}
+                    </button>
+                    <span className="text-ink-300">·</span>
+                    <button
+                      type="button"
+                      onClick={() => { setOtpSent(false); setOtp(""); setOtpErr(""); }}
+                      className="font-semibold text-royal-600 hover:underline"
+                    >
+                      {t("raise.changeNum")}
+                    </button>
+                  </div>
                 </div>
               )}
-
-              <div className="mt-8 flex items-start gap-2.5 rounded-xl bg-sand-50 p-4 text-xs leading-relaxed text-ink-500">
-                <ShieldCheck size={20} className="mt-0.5 shrink-0 text-emerald-500" />
-                {t("raise.privacy")}{" "}
-                <Link to="/terms" className="font-semibold text-royal-600 hover:underline">{t("raise.privacyLink")}</Link>{t("raise.privacyEnd")}
-              </div>
             </div>
           )}
 
@@ -283,7 +299,7 @@ export default function RaiseComplaint() {
                   <User size={14} /> {t("raise.aboutYou")}
                 </p>
                 <div className="mt-4 grid gap-5 sm:grid-cols-2">
-                  <Field label={t("raise.fullName")} error={errors.name}>
+                  <Field label={<>{t("raise.fullName")} <span className="text-rose-500">*</span></>} error={errors.name}>
                     <div className="relative">
                       <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
                       <Input className="pl-10" placeholder="Applicant name" value={form.name} error={errors.name}
@@ -303,7 +319,7 @@ export default function RaiseComplaint() {
                   <FileText size={14} /> {t("raise.complaintSec")}
                 </p>
                 <div className="mt-4 grid gap-5 sm:grid-cols-2">
-                  <Field label={t("raise.category")} error={errors.category}>
+                  <Field label={<>{t("raise.category")} <span className="text-rose-500">*</span></>} error={errors.category}>
                     <Select value={form.category} error={errors.category}
                       onChange={(e) => setForm({ ...form, category: e.target.value })}>
                       <option value="">Select category…</option>
@@ -336,7 +352,7 @@ export default function RaiseComplaint() {
                     </div>
                   </div>
 
-                  <Field label={t("raise.taluka")} error={errors.taluka}>
+                  <Field label={<>{t("raise.taluka")} <span className="text-rose-500">*</span></>} error={errors.taluka}>
                     <div className="relative">
                       <MapPin size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
                       <Select className="pl-10" value={form.taluka} error={errors.taluka}
@@ -346,7 +362,7 @@ export default function RaiseComplaint() {
                       </Select>
                     </div>
                   </Field>
-                  <Field label={t("raise.village")} error={errors.village}>
+                  <Field label={<>{t("raise.village")} <span className="text-rose-500">*</span></>} error={errors.village}>
                     <Input list="city-list" placeholder="e.g. Malgund" value={form.village} error={errors.village}
                       onChange={(e) => setForm({ ...form, village: e.target.value })} />
                     <datalist id="city-list">
@@ -362,14 +378,14 @@ export default function RaiseComplaint() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <Field label={t("raise.title")} error={errors.title}>
+                    <Field label={<>{t("raise.title")} <span className="text-rose-500">*</span></>} error={errors.title}>
                       <Input placeholder="Short summary: e.g. Pipeline leakage near bus stop" value={form.title} error={errors.title}
                         onChange={(e) => setForm({ ...form, title: e.target.value })} />
                     </Field>
                   </div>
 
                   <div className="sm:col-span-2">
-                    <Field label={t("raise.description")} error={errors.description}
+                    <Field label={<>{t("raise.description")} <span className="text-rose-500">*</span></>} error={errors.description}
                       hint={t("raise.descHint")}>
                       <Textarea placeholder="Write at least 20 characters…" value={form.description} error={errors.description}
                         onChange={(e) => setForm({ ...form, description: e.target.value })} />
@@ -447,6 +463,49 @@ export default function RaiseComplaint() {
                 </button>
                 <button className="btn-ghost" onClick={() => navigate("/")}>{t("raise.home")}</button>
               </div>
+            </div>
+          )}
+
+          {/* card footer: terms, privacy and data-use permissions */}
+          {step < 2 && (
+            <div className="mt-8 border-t border-ink-100 pt-5">
+              <div className="flex items-start gap-2.5 text-xs leading-relaxed text-ink-500">
+                <ShieldCheck size={18} className="mt-0.5 shrink-0 text-emerald-500" />
+                <p>
+                  {t("raise.dataNote")}{" "}
+                  <Link to="/terms" className="font-semibold text-royal-600 hover:underline">
+                    {t("raise.privacyLink")}
+                  </Link>
+                  {" · "}
+                  <Link to="/privacy" className="font-semibold text-royal-600 hover:underline">
+                    {t("footer.privacy")}
+                  </Link>
+                </p>
+              </div>
+
+              {step === 1 && (
+                <>
+                  <label className="mt-4 flex cursor-pointer items-start gap-2.5">
+                    <input
+                      type="checkbox"
+                      checked={agreed}
+                      onChange={(e) => setAgreed(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 rounded border-ink-300 text-royal-600 focus:ring-royal-400"
+                    />
+                    <span className="text-sm text-ink-600">
+                      {t("raise.consent")}{" "}
+                      <Link to="/terms" className="font-semibold text-royal-600 hover:underline">
+                        {t("raise.privacyLink")}
+                      </Link>
+                      {" · "}
+                      <Link to="/privacy" className="font-semibold text-royal-600 hover:underline">
+                        {t("footer.privacy")}
+                      </Link>
+                    </span>
+                  </label>
+                  {errors.consent && <p className="field-error ml-6">{errors.consent}</p>}
+                </>
+              )}
             </div>
           )}
         </div>
