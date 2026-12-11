@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, Building2, ChevronDown } from "lucide-react";
 import { district, talukas } from "../../data/district";
 import { SectionHeading, Field, Input, Select, Textarea } from "../../components/ui";
+import { usePreferences } from "../../context/PreferencesContext";
 
 const talukaOffices = talukas.map((t) => ({
   taluka: t,
@@ -16,6 +17,7 @@ const faqContact = [
 ];
 
 export default function Contact() {
+  const { t } = usePreferences();
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", mobile: "", subject: "", message: "" });
   const [errors, setErrors] = useState({});
@@ -34,16 +36,15 @@ export default function Contact() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-ink-950">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(76,99,245,0.22),transparent_55%)]" />
+      <section className="relative overflow-hidden bg-linear-to-br from-royal-800 via-royal-900 to-ink-950">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,116,32,0.16),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(76,99,245,0.28),transparent_60%)]" />
         <div className="container-x relative py-16 text-center">
-          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">Contact us</span>
+          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">{t("contact.kicker")}</span>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            We are here to help
+            {t("contact.h1")}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/75">
-            Reach the district helpline, drop us a message, or walk into your taluka office: whatever is easiest for you.
-          </p>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">{t("contact.sub")}</p>
         </div>
       </section>
 
@@ -51,10 +52,10 @@ export default function Contact() {
       <section className="container-x -mt-8 relative z-10">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: Phone, title: "Toll-free Helpline", lines: [district.helpline, "Mon–Sat · 8 AM to 8 PM"], href: `tel:${district.helpline}` },
-            { icon: Mail, title: "Email Support", lines: [district.email, "Reply within 1 working day"], href: `mailto:${district.email}` },
-            { icon: MapPin, title: "District Collectorate", lines: ["Collectorate, Ratnagiri – 415612", district.name + ", Maharashtra"] },
-            { icon: Clock, title: "Office Hours", lines: ["Monday – Saturday", "10:30 AM to 6:00 PM"] },
+            { icon: Phone, title: t("contact.helpline"), lines: [district.helpline, "Mon–Sat · 8 AM to 8 PM"], href: `tel:${district.helpline}` },
+            { icon: Mail, title: t("contact.email"), lines: [district.email, "Reply within 1 working day"], href: `mailto:${district.email}` },
+            { icon: MapPin, title: t("contact.office"), lines: ["Collectorate, Ratnagiri – 415612", district.name + ", Maharashtra"] },
+            { icon: Clock, title: t("contact.hours"), lines: [t("contact.hoursVal")] },
           ].map((c) => (
             <div key={c.title} className="card p-6">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-royal-50 text-royal-600">
@@ -76,7 +77,7 @@ export default function Contact() {
       {/* Form + offices */}
       <section className="container-x grid gap-10 py-16 lg:grid-cols-[1.2fr_1fr]">
         <div className="card p-8">
-          <SectionHeading center={false} kicker="Send a message" title="Write to the grievance cell" />
+          <SectionHeading center={false} kicker={t("contact.form")} title={t("contact.message")} />
           {sent ? (
             <div className="mt-8 flex flex-col items-center py-10 text-center">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
@@ -93,24 +94,24 @@ export default function Contact() {
           ) : (
             <form className="mt-8 space-y-5" onSubmit={submit} noValidate>
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Full name" error={errors.name}>
+                <Field label={t("contact.name")} error={errors.name}>
                   <Input placeholder="e.g. Suresh Kadam" value={form.name} error={errors.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })} />
                 </Field>
-                <Field label="Mobile number" error={errors.mobile}>
+                <Field label={t("contact.mobile")} error={errors.mobile}>
                   <Input placeholder="10-digit mobile" value={form.mobile} error={errors.mobile}
                     onChange={(e) => setForm({ ...form, mobile: e.target.value })} />
                 </Field>
               </div>
-              <Field label="Email address" error={errors.email}>
+              <Field label={t("contact.email")} error={errors.email}>
                 <Input type="email" placeholder="you@example.com" value={form.email} error={errors.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })} />
               </Field>
-              <Field label="Subject" error={errors.subject}>
+              <Field label={t("contact.subject")} error={errors.subject}>
                 <Input placeholder="What is this regarding?" value={form.subject} error={errors.subject}
                   onChange={(e) => setForm({ ...form, subject: e.target.value })} />
               </Field>
-              <Field label="Message" error={errors.message}>
+              <Field label={t("contact.message")} error={errors.message}>
                 <Textarea placeholder="Describe your query or feedback…" value={form.message} error={errors.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })} />
               </Field>
@@ -125,7 +126,7 @@ export default function Contact() {
           <div className="card overflow-hidden">
             <div className="bg-linear-to-r from-royal-600 to-royal-700 px-6 py-5 text-white">
               <h3 className="flex items-center gap-2 font-bold">
-                <Building2 size={19} /> Taluka Offices
+                <Building2 size={19} /> {t("contact.directory")}
               </h3>
               <p className="mt-1 text-sm text-royal-100/85">Walk-in help counters across the district</p>
             </div>

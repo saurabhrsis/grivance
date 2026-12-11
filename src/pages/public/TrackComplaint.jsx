@@ -3,8 +3,10 @@ import { Link } from "react-router";
 import { SearchCheck, Smartphone, FileSearch, ArrowRight, AlertCircle, Inbox } from "lucide-react";
 import { publicApi } from "../../services/publicApi";
 import { StatusBadge, PriorityBadge, Timeline, Field, Input } from "../../components/ui";
+import { usePreferences } from "../../context/PreferencesContext";
 
 export default function TrackComplaint() {
+  const { t } = usePreferences();
   const [id, setId] = useState("");
   const [mobile, setMobile] = useState("");
   const [error, setError] = useState("");
@@ -38,34 +40,33 @@ export default function TrackComplaint() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-ink-950 pb-16">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(76,99,245,0.22),transparent_60%)]" />
+    <section className="relative overflow-hidden bg-linear-to-br from-royal-900 via-ink-950 to-ink-950 pb-16">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,116,32,0.14),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(76,99,245,0.22),transparent_60%)]" />
 
       <div className="container-x relative pt-12">
         <div className="mx-auto max-w-2xl text-center">
           <span className="section-kicker border-white/20 bg-white/10 text-royal-100">
-            <FileSearch size={13} /> Track complaint
+            <FileSearch size={13} /> {t("track.kicker")}
           </span>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Where is my complaint right now?
+            {t("track.h1")}
           </h1>
-          <p className="mt-3 text-lg text-white/75">
-            Enter your complaint ID to see the full status timeline: live from the department desk.
-          </p>
+          <p className="mt-3 text-lg text-white/80">{t("track.sub")}</p>
         </div>
 
         {/* Search card */}
         <div className="mx-auto mt-9 max-w-2xl rounded-3xl bg-card p-5 shadow-lift sm:p-8">
           <form onSubmit={search} noValidate>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Complaint ID">
+              <Field label={t("track.id")}>
                 <div className="relative">
                   <FileSearch size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
                   <Input className="pl-10" placeholder="e.g. RNG-2026-0142" value={id}
                     onChange={(e) => setId(e.target.value)} />
                 </div>
               </Field>
-              <Field label="Registered mobile (optional)" hint="Last 4 digits are enough">
+              <Field label={t("track.mobileOpt")} hint={t("track.mobileHint")}>
                 <div className="relative">
                   <Smartphone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
                   <Input className="pl-10" placeholder="e.g. 4412" value={mobile}
@@ -81,7 +82,7 @@ export default function TrackComplaint() {
             )}
 
             <button type="submit" className="btn-primary mt-6 w-full py-3">
-              <SearchCheck size={17} /> Track status
+              <SearchCheck size={17} /> {t("track.btn")}
             </button>
             <p className="mt-3 text-center text-xs text-ink-400">
               Try the demo ID <button type="button" className="font-semibold text-royal-600 hover:underline"
@@ -109,7 +110,7 @@ export default function TrackComplaint() {
 
             <div className="grid gap-8 px-5 py-6 sm:px-8 sm:py-8 lg:grid-cols-2">
               <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-ink-400">Status timeline</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-ink-400">{t("track.timeline")}</h3>
                 <div className="mt-5">
                   <Timeline items={result.timeline} />
                 </div>

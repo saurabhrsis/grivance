@@ -8,6 +8,7 @@ import Home from "./pages/public/Home";
 import About from "./pages/public/About";
 import Contact from "./pages/public/Contact";
 import Departments from "./pages/public/Departments";
+import Gallery from "./pages/public/Gallery";
 import Faq from "./pages/public/Faq";
 import RaiseComplaint from "./pages/public/RaiseComplaint";
 import TrackComplaint from "./pages/public/TrackComplaint";
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/departments" element={<Departments />} />
+          <Route path="/gallery" element={<Gallery />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/raise-complaint" element={<RaiseComplaint />} />

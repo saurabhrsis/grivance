@@ -43,6 +43,7 @@ const navItems = [
   { to: "/", labelKey: "nav.home", label: "Home" },
   { to: "/about", labelKey: "nav.about", label: "About" },
   { to: "/departments", labelKey: "nav.departments", label: "Departments" },
+  { to: "/gallery", labelKey: "nav.gallery", label: "Gallery" },
   { to: "/faq", labelKey: "nav.faqs", label: "FAQs" },
   { to: "/contact", labelKey: "nav.contact", label: "Contact" },
 ];

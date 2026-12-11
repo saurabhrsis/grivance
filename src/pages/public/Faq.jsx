@@ -4,6 +4,8 @@ import { Search, ChevronDown, LifeBuoy, MessageCircleQuestion, FilePlus2, Search
 import { faqs } from "../../data/district";
 import { SectionHeading } from "../../components/ui";
 import { clsx } from "../../lib/cn";
+import { usePreferences } from "../../context/PreferencesContext";
+import { faqs as i18nFaqs } from "../../data/i18n";
 
 const topics = [
   { icon: FilePlus2, title: "Filing a Complaint", text: "OTP verification, categories, attachments and counter filing." },
@@ -12,10 +14,12 @@ const topics = [
 ];
 
 export default function Faq() {
+  const { t, lang } = usePreferences();
+  const faqList = i18nFaqs[lang] || i18nFaqs.en;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(0);
 
-  const filtered = faqs.filter(
+  const filtered = faqList.filter(
     (f) =>
       f.q.toLowerCase().includes(query.toLowerCase()) ||
       f.a.toLowerCase().includes(query.toLowerCase())
@@ -27,19 +31,17 @@ export default function Faq() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.12),transparent_60%)]" />
         <div className="container-x relative py-16 text-center">
           <span className="section-kicker border-white/20 bg-white/10 text-royal-100">
-            <LifeBuoy size={13} /> Help centre
+            <LifeBuoy size={13} /> {t("faq.kicker")}
           </span>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Frequently asked questions
+            {t("faq.h1")}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-royal-100/90">
-            Quick answers about filing, tracking and resolving grievances on the portal.
-          </p>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-royal-100/90">{t("faq.sub")}</p>
           <div className="relative mx-auto mt-8 max-w-xl">
             <Search size={18} className="absolute left-5 top-1/2 -translate-y-1/2 text-ink-400" />
             <input
               className="input rounded-full py-3.5 pl-12 pr-5 shadow-lift"
-              placeholder="Search a question…"
+              placeholder={t("faq.h1")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -49,7 +51,7 @@ export default function Faq() {
 
       <section className="container-x grid gap-10 py-16 lg:grid-cols-[1fr_320px]">
         <div>
-          <SectionHeading center={false} title="Popular questions" subtitle={`Showing ${filtered.length} of ${faqs.length} questions`} />
+          <SectionHeading center={false} title={t("faq.h1")} subtitle={`${filtered.length} / ${faqList.length}`} />
           <div className="mt-8 space-y-3">
             {filtered.map((f, i) => (
               <div

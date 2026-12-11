@@ -8,23 +8,25 @@ import { district, talukas, cities, categories } from "../../data/district";
 import { Field, Input, Select, Textarea } from "../../components/ui";
 import { publicApi } from "../../services/publicApi";
 import { clsx } from "../../lib/cn";
+import { usePreferences } from "../../context/PreferencesContext";
 
 const stepsMeta = [
-  { icon: Smartphone, label: "Verify Mobile", short: "Verify" },
-  { icon: FileText, label: "Complaint Details", short: "Details" },
-  { icon: CheckCircle2, label: "Confirmation", short: "Done" },
+  { icon: Smartphone, labelKey: "raise.stepVerify", shortKey: "raise.stepVerifyS" },
+  { icon: FileText, labelKey: "raise.stepDetails", shortKey: "raise.stepDetailsS" },
+  { icon: CheckCircle2, labelKey: "raise.stepDone", shortKey: "raise.stepDoneS" },
 ];
 
 function Stepper({ step }) {
+  const { t } = usePreferences();
   const pct = (step / (stepsMeta.length - 1)) * 100;
   return (
     <div className="mx-auto mt-8 w-full max-w-2xl">
       {/* progress bar */}
       <div className="flex items-center justify-between text-xs font-semibold text-white/80">
         <span>
-          Step {step + 1} of {stepsMeta.length}
+          {t("raise.stepOf")} {step + 1}/{stepsMeta.length}
         </span>
-        <span className="text-royal-200">{stepsMeta[step].label}</span>
+        <span className="text-royal-200">{t(stepsMeta[step].labelKey)}</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/15">
         <div
@@ -36,7 +38,7 @@ function Stepper({ step }) {
       {/* step chips */}
       <div className="mt-5 flex items-start justify-between">
         {stepsMeta.map((s, i) => (
-          <React.Fragment key={s.label}>
+          <React.Fragment key={s.labelKey}>
             <div className="flex flex-col items-center gap-1.5 sm:gap-2">
               <div
                 className={clsx(
@@ -54,8 +56,8 @@ function Stepper({ step }) {
                   i <= step ? "text-white" : "text-royal-200/70"
                 )}
               >
-                <span className="hidden sm:inline">{s.label}</span>
-                <span className="sm:hidden">{s.short}</span>
+                <span className="hidden sm:inline">{t(s.labelKey)}</span>
+                <span className="sm:hidden">{t(s.shortKey)}</span>
               </span>
             </div>
             {i < stepsMeta.length - 1 && (
@@ -74,6 +76,7 @@ function Stepper({ step }) {
 }
 
 export default function RaiseComplaint() {
+  const { t } = usePreferences();
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
 
@@ -172,18 +175,16 @@ export default function RaiseComplaint() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-ink-950 pb-16">
+    <section className="relative overflow-hidden bg-linear-to-br from-royal-900 via-ink-950 to-ink-950 pb-16">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(76,99,245,0.25),transparent_60%)]" />
 
       <div className="container-x relative pt-10 sm:pt-12">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">Raise a complaint</span>
+          <span className="section-kicker border-white/20 bg-white/10 text-royal-100">{t("raise.kicker")}</span>
           <h1 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
-            Let’s get your issue to the right desk
+            {t("raise.h1")}
           </h1>
-          <p className="mt-3 text-base text-white/75 sm:text-lg">
-            Free · No paperwork · Tracked end-to-end with your complaint ID.
-          </p>
+          <p className="mt-3 text-base text-white/80 sm:text-lg">{t("raise.sub")}</p>
         </div>
 
         <Stepper step={step} />
@@ -198,13 +199,13 @@ export default function RaiseComplaint() {
                   <Smartphone size={21} />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-ink-900 sm:text-xl">Verify your mobile number</h2>
-                  <p className="text-sm text-ink-500">We send OTP alerts and status updates on this number.</p>
+                  <h2 className="text-lg font-bold text-ink-900 sm:text-xl">{t("raise.verifyT")}</h2>
+                  <p className="text-sm text-ink-500">{t("raise.verifyD")}</p>
                 </div>
               </div>
 
               <div className="mt-8">
-                <Field label="Mobile number" error={mobileErr} hint="Demo: any 10-digit number works">
+                <Field label={t("raise.mobile")} error={mobileErr} hint={t("raise.mobileHint")}>
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <div className="flex items-center gap-2">
                       <div className="flex h-[46px] shrink-0 items-center rounded-xl border border-ink-200 bg-ink-50 px-3.5 text-sm font-semibold text-ink-600">
@@ -221,7 +222,7 @@ export default function RaiseComplaint() {
                     </div>
                     {!otpSent && (
                       <button type="button" onClick={sendOtp} className="btn-primary shrink-0 whitespace-nowrap sm:px-6">
-                        Send OTP
+                        {t("raise.sendOtp")}
                       </button>
                     )}
                   </div>
@@ -231,10 +232,10 @@ export default function RaiseComplaint() {
               {otpSent && (
                 <div className="mt-6 rounded-2xl border border-royal-100 bg-royal-50/60 p-4 animate-fadeUp sm:p-5">
                   <p className="flex items-center gap-2 text-sm font-semibold text-royal-800">
-                    <ShieldCheck size={16} /> OTP sent to +91 {mobile}
+                    <ShieldCheck size={16} /> {t("raise.otpSent")} +91 {mobile}
                   </p>
                   <div className="mt-4">
-                    <Field label="Enter OTP" error={otpErr} hint="Demo: enter any 6 digits (e.g. 123456)">
+                    <Field label={t("raise.otp")} error={otpErr} hint={t("raise.otpHint")}>
                       <div className="flex flex-col gap-3 sm:flex-row">
                         <Input
                           placeholder="• • • • • •"
@@ -245,7 +246,7 @@ export default function RaiseComplaint() {
                           onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                         />
                         <button type="button" onClick={verifyOtp} className="btn-primary shrink-0 whitespace-nowrap sm:px-6">
-                          Verify & Continue
+                          {t("raise.verifyBtn")}
                         </button>
                       </div>
                     </Field>
@@ -255,9 +256,8 @@ export default function RaiseComplaint() {
 
               <div className="mt-8 flex items-start gap-2.5 rounded-xl bg-sand-50 p-4 text-xs leading-relaxed text-ink-500">
                 <ShieldCheck size={20} className="mt-0.5 shrink-0 text-emerald-500" />
-                Your mobile number is used only for complaint updates and is never displayed publicly.
-                By continuing you agree to the{" "}
-                <Link to="/terms" className="font-semibold text-royal-600 hover:underline">Terms & Conditions</Link>.
+                {t("raise.privacy")}{" "}
+                <Link to="/terms" className="font-semibold text-royal-600 hover:underline">{t("raise.privacyLink")}</Link>{t("raise.privacyEnd")}
               </div>
             </div>
           )}
@@ -270,9 +270,9 @@ export default function RaiseComplaint() {
                   <FileText size={21} />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-ink-900 sm:text-xl">Complaint details</h2>
+                  <h2 className="text-lg font-bold text-ink-900 sm:text-xl">{t("raise.stepDetails")}</h2>
                   <p className="text-sm text-ink-500">
-                    Verified mobile: <b className="text-royal-700">+91 {mobile}</b>
+                    {t("raise.mobile")}: <b className="text-royal-700">✓ +91 {mobile}</b>
                   </p>
                 </div>
               </div>
@@ -280,17 +280,17 @@ export default function RaiseComplaint() {
               {/* group: about you */}
               <div className="mt-8">
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-400">
-                  <User size={14} /> About you
+                  <User size={14} /> {t("raise.aboutYou")}
                 </p>
                 <div className="mt-4 grid gap-5 sm:grid-cols-2">
-                  <Field label="Full name" error={errors.name}>
+                  <Field label={t("raise.fullName")} error={errors.name}>
                     <div className="relative">
                       <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
                       <Input className="pl-10" placeholder="Applicant name" value={form.name} error={errors.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })} />
                     </div>
                   </Field>
-                  <Field label="Email (optional)">
+                  <Field label={t("raise.emailOpt")}>
                     <Input type="email" placeholder="you@example.com" value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })} />
                   </Field>
@@ -300,10 +300,10 @@ export default function RaiseComplaint() {
               {/* group: complaint */}
               <div className="mt-8 border-t border-ink-100 pt-7">
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-400">
-                  <FileText size={14} /> Complaint
+                  <FileText size={14} /> {t("raise.complaintSec")}
                 </p>
                 <div className="mt-4 grid gap-5 sm:grid-cols-2">
-                  <Field label="Category" error={errors.category}>
+                  <Field label={t("raise.category")} error={errors.category}>
                     <Select value={form.category} error={errors.category}
                       onChange={(e) => setForm({ ...form, category: e.target.value })}>
                       <option value="">Select category…</option>
@@ -312,7 +312,7 @@ export default function RaiseComplaint() {
                   </Field>
 
                   <div>
-                    <p className="mb-1.5 text-sm font-semibold text-ink-700">Priority</p>
+                    <p className="mb-1.5 text-sm font-semibold text-ink-700">{t("raise.priority")}</p>
                     <div className="flex gap-2">
                       {["Low", "Medium", "High"].map((p) => (
                         <button
@@ -336,7 +336,7 @@ export default function RaiseComplaint() {
                     </div>
                   </div>
 
-                  <Field label="Taluka" error={errors.taluka}>
+                  <Field label={t("raise.taluka")} error={errors.taluka}>
                     <div className="relative">
                       <MapPin size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
                       <Select className="pl-10" value={form.taluka} error={errors.taluka}
@@ -346,7 +346,7 @@ export default function RaiseComplaint() {
                       </Select>
                     </div>
                   </Field>
-                  <Field label="Village / City" error={errors.village}>
+                  <Field label={t("raise.village")} error={errors.village}>
                     <Input list="city-list" placeholder="e.g. Malgund" value={form.village} error={errors.village}
                       onChange={(e) => setForm({ ...form, village: e.target.value })} />
                     <datalist id="city-list">
@@ -355,22 +355,22 @@ export default function RaiseComplaint() {
                   </Field>
 
                   <div className="sm:col-span-2">
-                    <Field label="Landmark / exact location (optional)">
+                    <Field label={t("raise.landmark")}>
                       <Input placeholder="Near bus stop, ward no., survey no…" value={form.landmark}
                         onChange={(e) => setForm({ ...form, landmark: e.target.value })} />
                     </Field>
                   </div>
 
                   <div className="sm:col-span-2">
-                    <Field label="Complaint title" error={errors.title}>
+                    <Field label={t("raise.title")} error={errors.title}>
                       <Input placeholder="Short summary: e.g. Pipeline leakage near bus stop" value={form.title} error={errors.title}
                         onChange={(e) => setForm({ ...form, title: e.target.value })} />
                     </Field>
                   </div>
 
                   <div className="sm:col-span-2">
-                    <Field label="Describe the issue" error={errors.description}
-                      hint="Include when the problem started, who it affects and what resolution you expect.">
+                    <Field label={t("raise.description")} error={errors.description}
+                      hint={t("raise.descHint")}>
                       <Textarea placeholder="Write at least 20 characters…" value={form.description} error={errors.description}
                         onChange={(e) => setForm({ ...form, description: e.target.value })} />
                     </Field>
@@ -380,10 +380,10 @@ export default function RaiseComplaint() {
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
                 <button type="button" className="btn-ghost" onClick={() => setStep(0)}>
-                  <ArrowLeft size={16} /> Back
+                  <ArrowLeft size={16} /> {t("raise.back")}
                 </button>
                 <button type="submit" className="btn-accent px-7 py-3">
-                  Submit complaint <ArrowRight size={16} />
+                  {t("raise.submit")} <ArrowRight size={16} />
                 </button>
               </div>
             </form>
@@ -395,13 +395,13 @@ export default function RaiseComplaint() {
               <div className="mx-auto flex h-18 w-18 items-center justify-center rounded-full bg-emerald-100 p-4">
                 <CheckCircle2 size={44} className="text-emerald-600" />
               </div>
-              <h2 className="mt-6 text-2xl font-bold text-ink-900">Complaint registered successfully!</h2>
+              <h2 className="mt-6 text-2xl font-bold text-ink-900">{t("raise.successT")}</h2>
               <p className="mx-auto mt-2 max-w-md text-ink-500">
-                A confirmation has been sent to <b>+91 {mobile}</b>. Save your complaint ID to track status updates.
+                {t("raise.successD")}
               </p>
 
               <div className="mx-auto mt-7 max-w-sm rounded-2xl border-2 border-dashed border-royal-300 bg-royal-50/70 px-5 py-5 sm:px-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-royal-600">Your complaint ID</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-royal-600">{t("raise.yourId")}</p>
                 <p className="mt-1.5 break-all text-2xl font-bold tracking-wide text-royal-800">{complaintId}</p>
                 <button
                   className="btn-soft btn-sm mt-3"
@@ -411,28 +411,28 @@ export default function RaiseComplaint() {
                     setTimeout(() => setCopied(false), 1800);
                   }}
                 >
-                  <Copy size={13} /> {copied ? "Copied!" : "Copy ID"}
+                  <Copy size={13} /> {copied ? t("raise.copied") : t("raise.copyId")}
                 </button>
               </div>
 
               <div className="mx-auto mt-8 grid max-w-lg gap-3 text-left sm:grid-cols-2">
                 <div className="rounded-xl border border-ink-100 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">What happens next</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">{t("raise.nextT")}</p>
                   <p className="mt-1.5 text-sm text-ink-600">
-                    Your complaint is auto-routed to <b>{mapCategoryToDept(form.category)}</b> and the concerned taluka officer.
+                    {t("raise.nextD")} <b>{mapCategoryToDept(form.category)}</b>.
                   </p>
                 </div>
                 <div className="rounded-xl border border-ink-100 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">Expected timeline</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">{t("raise.timelineT")}</p>
                   <p className="mt-1.5 text-sm text-ink-600">
-                    Resolution within <b>{form.priority === "High" ? 7 : 14} days</b>. You’ll receive SMS updates at every stage.
+                    <b>{form.priority === "High" ? 7 : 14} {t("raise.days")}</b> {t("raise.timelineD")}
                   </p>
                 </div>
               </div>
 
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <button className="btn-primary" onClick={() => navigate("/track-complaint")}>
-                  <SearchCheck size={16} /> Track this complaint
+                  <SearchCheck size={16} /> {t("raise.trackBtn")}
                 </button>
                 <button
                   className="btn-ghost"
@@ -443,9 +443,9 @@ export default function RaiseComplaint() {
                     setForm({ name: "", email: "", category: "", taluka: "", village: "", landmark: "", title: "", description: "", priority: "Medium" });
                   }}
                 >
-                  Raise another complaint
+                  {t("raise.another")}
                 </button>
-                <button className="btn-ghost" onClick={() => navigate("/")}>Back to home</button>
+                <button className="btn-ghost" onClick={() => navigate("/")}>{t("raise.home")}</button>
               </div>
             </div>
           )}
@@ -453,9 +453,9 @@ export default function RaiseComplaint() {
 
         {/* helpline strip */}
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-royal-100/80">
-          Prefer to file offline? Call the toll-free helpline{" "}
+          {t("raise.offline")}{" "}
           <a href={`tel:${district.helpline}`} className="font-semibold text-flame-300 hover:underline">{district.helpline}</a>{" "}
-          or visit your nearest taluka help counter.
+          {t("raise.offlineEnd")}
         </p>
       </div>
     </section>

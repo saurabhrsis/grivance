@@ -40,7 +40,7 @@ globalThis.document = {
 
 const routes = [
   "/", "/about", "/departments", "/faq", "/contact",
-  "/raise-complaint", "/track-complaint",
+  "/raise-complaint", "/track-complaint", "/gallery",
   "/terms", "/privacy", "/login", "/forgot-password", "/reset-password",
   "/dashboard", "/dashboard/complaints", "/dashboard/complaints/new",
   "/dashboard/escalated", "/dashboard/departments", "/dashboard/sub-departments",

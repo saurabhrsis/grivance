@@ -18,7 +18,8 @@ from traditional government-software look-and-feel.
 | **Raise a Complaint** | 3-step flow: mobile OTP verification → complaint form (category, taluka, village, priority) → confirmation with complaint ID |
 | **Track Complaint** | Lookup by complaint ID + mobile, full status timeline, SLA info |
 | **Departments** | All 10 district departments with heads & coverage |
-| **About / Contact / FAQ / Terms / Privacy** | Full content pages incl. Know Ratnagiri (facts, famous things, places to visit), contact form, taluka office directory |
+| **About / Contact / FAQ / Terms / Privacy** | Full content pages incl. Know Ratnagiri (facts, famous things and places to visit with real photographs), contact form, taluka office directory |
+| **Gallery** | Photo grid + video cards with fullscreen lightbox (keyboard arrows, continuous browsing); videos embed from YouTube |
 
 ### Office dashboard (role-based)
 | Panel | Role | Features |
