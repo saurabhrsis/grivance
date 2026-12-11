@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { Building2, Search, Users, ArrowRight, Phone } from "lucide-react";
 import { departments, subDepartments } from "../../data/mock";
 import { categories, district } from "../../data/district";
+import { publicApi } from "../../services/publicApi";
 import { SectionHeading, Field, Input, Select } from "../../components/ui";
 import { clsx } from "../../lib/cn";
 
@@ -11,8 +12,34 @@ const tones = ["from-ocean-500 to-ocean-700", "from-sunset-400 to-sunset-500", "
 export default function Departments() {
   const [query, setQuery] = useState("");
   const [talukaFilter, setTalukaFilter] = useState("All");
+  const [depts, setDepts] = useState(departments);
 
-  const filtered = departments.filter(
+  // legacy endpoint: GET /public-portal/get-all-department (demo fallback in service)
+  useEffect(() => {
+    let alive = true;
+    publicApi
+      .getAllDepartment()
+      .then((res) => {
+        const rows = res?.data?.departmentList;
+        if (alive && Array.isArray(rows) && rows.length) {
+          setDepts(
+            rows.map((r, i) => ({
+              id: r.id || r._id || `D${i}`,
+              name: r.name || r.departmentName || "Department",
+              code: r.code || String(r.departmentName || "DEPT").slice(0, 5).toUpperCase(),
+              head: r.head || "Department head",
+              talukas: r.talukas || 9,
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const filtered = depts.filter(
     (d) =>
       d.name.toLowerCase().includes(query.toLowerCase()) ||
       d.code.toLowerCase().includes(query.toLowerCase())

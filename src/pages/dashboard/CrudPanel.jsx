@@ -144,7 +144,9 @@ export default function CrudPanel({ kind }) {
   const [confirm, setConfirm] = useState(null);
   const [toast, setToast] = useState(null);
 
-  useEffect(() => setPage(1), [query]);
+  useEffect(() => {
+    setPage(1);
+  }, [query]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(null), 2400);

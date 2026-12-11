@@ -6,7 +6,9 @@ import {
 } from "lucide-react";
 import { talukas, cities, categories } from "../../data/district";
 import { Field, Input, Select, Textarea } from "../../components/ui";
-import { create, nextComplaintId } from "../../data/store";
+import { officeApi } from "../../services/officeApi";
+import { withFallback, mockResponse } from "../../services/httpClient";
+import { createDemoComplaint } from "../../data/store";
 import { clsx } from "../../lib/cn";
 
 function mapCategoryToDept(category) {
@@ -43,7 +45,7 @@ export default function RaiseComplaintCC() {
   const [complaintId, setComplaintId] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     const err = {};
     if (!form.name.trim()) err.name = "Name is required";
@@ -55,32 +57,55 @@ export default function RaiseComplaintCC() {
     setErrors(err);
     if (Object.keys(err).length) return;
 
-    const id = nextComplaintId();
-    const today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-    create("complaints", {
-      id,
-      title: form.title,
-      category: form.category,
-      department: mapCategoryToDept(form.category),
-      subDepartment: "—",
-      taluka: form.taluka,
-      village: form.village,
-      applicant: form.name,
-      mobile: mobile.slice(0, 2) + "••••" + mobile.slice(-4),
-      status: "New",
-      priority: form.priority,
-      createdAt: new Date().toISOString().slice(0, 10),
-      slaDays: form.priority === "High" ? 7 : 14,
-      daysElapsed: 0,
-      description: form.description,
-      timeline: [
-        { label: "Complaint registered at help counter", date: today, note: "Registered by customer care executive" },
-        { label: "Auto-routing in progress", date: today, note: `Queued for ${mapCategoryToDept(form.category)}` },
-      ],
-    });
-    setComplaintId(id);
-    setStep(2);
-    window.scrollTo(0, 0);
+    // legacy backend payload shape: { personalDetail, mobileNumber, complaintData }
+    const payload = {
+      personalDetail: {
+        applicantName: form.name,
+        taluka: form.taluka,
+        village: form.village,
+        landmark: form.landmark,
+      },
+      mobileNumber: mobile,
+      complaintData: {
+        complaintTitle: form.title,
+        complaintType: form.category,
+        departmentName: mapCategoryToDept(form.category),
+        subDepartmentName: "",
+        areaType: "rural",
+        city: form.village,
+        panchayatSamiti: form.taluka,
+        gramPanchayat: form.village,
+        complaintDescription: form.description,
+        priority: form.priority,
+      },
+    };
+
+    try {
+      // POST /complaint-management/raise-complaint (customer care desk)
+      const res = await withFallback(
+        () => officeApi.complaint.raise(payload),
+        () => {
+          const id = createDemoComplaint({
+            title: form.title,
+            category: form.category,
+            department: mapCategoryToDept(form.category),
+            taluka: form.taluka,
+            village: form.village,
+            applicant: form.name,
+            mobile,
+            priority: form.priority,
+            description: form.description,
+            registeredBy: "Registered by customer care executive",
+          });
+          return mockResponse({ complaintId: id, message: "Complaint registered (demo)" });
+        }
+      );
+      setComplaintId(res?.data?.complaintId || "RNG-2026-XXXX");
+      setStep(2);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } catch (err) {
+      setErrors({ description: err?.message || "Could not register the complaint. Please try again." });
+    }
   };
 
   return (

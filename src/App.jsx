@@ -27,11 +27,14 @@ import CrudPanel from "./pages/dashboard/CrudPanel";
 import Notifications from "./pages/dashboard/Notifications";
 import Reports from "./pages/dashboard/Reports";
 import RaiseComplaintCC from "./pages/dashboard/RaiseComplaintCC";
+import AssignedDepartments from "./pages/dashboard/AssignedDepartments";
 import Profile from "./pages/dashboard/Profile";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
   return null;
 }
 
@@ -85,6 +88,7 @@ export default function App() {
           <Route path="notifications" element={<Notifications />} />
           <Route path="reports" element={<Reports />} />
           <Route path="raise-complaint" element={<RaiseComplaintCC />} />
+          <Route path="assigned-departments" element={<AssignedDepartments />} />
           <Route path="profile" element={<Profile />} />
         </Route>
 

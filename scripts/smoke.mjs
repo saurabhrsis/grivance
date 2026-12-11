@@ -46,7 +46,7 @@ const routes = [
   "/dashboard/escalated", "/dashboard/departments", "/dashboard/sub-departments",
   "/dashboard/posts", "/dashboard/users", "/dashboard/super-users",
   "/dashboard/notifications", "/dashboard/reports", "/dashboard/raise-complaint",
-  "/dashboard/profile",
+  "/dashboard/assigned-departments", "/dashboard/profile",
 ];
 
 const server = await createServer({

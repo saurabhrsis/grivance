@@ -3,6 +3,7 @@ import {
   Bell, BellOff, CheckCheck, AlertTriangle, UserPlus, CheckCircle2, RefreshCcw, Info, Mail,
 } from "lucide-react";
 import { list, update } from "../../data/store";
+import { officeApi } from "../../services/officeApi";
 import { clsx } from "../../lib/cn";
 import { EmptyState, Toast } from "../../components/ui";
 
@@ -30,6 +31,8 @@ export default function Notifications() {
 
   const markAll = () => {
     items.forEach((n) => n.read === false && update("notifications", n.id, { read: true }));
+    // best-effort sync: POST /complaint-management/mark-notification-as-seen
+    officeApi.notification.markAsSeen({ all: true }).catch(() => {});
     setToast({ title: "All notifications marked as read" });
   };
 

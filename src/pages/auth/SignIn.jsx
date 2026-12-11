@@ -17,16 +17,14 @@ export default function SignIn() {
 
   if (user) return <Navigate to="/dashboard" replace />;
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setBusy(true);
     setError("");
-    setTimeout(() => {
-      const res = login(username, password);
-      setBusy(false);
-      if (res.ok) navigate("/dashboard");
-      else setError(res.error);
-    }, 350);
+    const res = await login(username, password);
+    setBusy(false);
+    if (res.ok) navigate("/dashboard");
+    else setError(res.error);
   };
 
   return (
@@ -41,7 +39,7 @@ export default function SignIn() {
           </p>
         )}
 
-        <Field label="Username">
+        <Field label="User ID">
           <div className="relative">
             <User size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
             <Input className="pl-11" placeholder="e.g. admin" value={username}
@@ -100,7 +98,9 @@ export default function SignIn() {
           ))}
         </div>
         <p className="mt-2.5 text-[11px] leading-relaxed text-ink-400">
-          Click any card to autofill credentials. This demo build uses client-side mock authentication.
+          Click any card to autofill credentials. When the backend from <code>.env</code> is online,
+          sign-in goes through <code>POST /user/login</code>; offline, these demo accounts keep the
+          portal usable (VITE_USE_MOCK_FALLBACK).
         </p>
       </div>
     </AuthShell>

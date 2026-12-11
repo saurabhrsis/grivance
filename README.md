@@ -39,6 +39,7 @@ from traditional government-software look-and-feel.
 | Admin (District Collector) | `admin` | `admin123` |
 | Department User (PWD) | `officer` | `officer123` |
 | Customer Care | `care` | `care123` |
+| Super User (Additional Collector) | `super` | `super123` |
 
 ## 🏛 District data
 - **9 talukas**: Ratnagiri, Chiplun, Dapoli, Guhagar, Khed, Lanja, Mandangad, Rajapur, Sangameshwar
@@ -50,8 +51,25 @@ from traditional government-software look-and-feel.
 - **Tailwind CSS 4** — CSS-first `@theme` design tokens (ocean/sunset/ink/sand palette), `bg-linear-*` gradients
 - **React Router 8** — declarative `BrowserRouter` SPA routing (public + private role-based)
 - **Recharts 3** analytics charts · **lucide-react** icons · **Inter Variable** font (bundled)
-- Modern React idioms: `createRoot`, `useSyncExternalStore` for the reactive store, Suspense-free route tree, no legacy APIs
+- Modern React idioms: `createRoot`, `useSyncExternalStore` for the reactive store, no legacy APIs
 - Client-side mock store with `localStorage` persistence (create/update/delete work across panels)
+
+## 🔌 API layer (same endpoints as the legacy backend)
+All network calls go through `src/services/` and hit the **exact same endpoints** as the old
+Vande-Matram backend — but with one clean pipeline instead of copy-pasted axios blocks:
+
+- `httpClient.js` — base URL + timeout + auth cookie from **`.env`** (`VITE_API_BASE_URL`, …),
+  Bearer JWT (legacy `vandeMataramToken` cookie contract kept), AbortController timeouts,
+  uniform `ApiError`, session-expiry handling (`JWT_INVALID` → auto sign-out), and a graceful
+  **demo fallback** (`VITE_USE_MOCK_FALLBACK`) so the portal works fully even with the backend offline
+- `publicApi.js` — all `/public-portal/*` routes (OTP flows, raise-complaint, track-complaint,
+  counts, departments, files)
+- `officeApi.js` — all authenticated routes grouped by domain: `/user/*`, `/department/*`,
+  `/sub-department/*`, `/post-department/*`, `/user-department/*`, `/complaint-management/*`,
+  `/data-to-export/*` (CRUD, lookups, escalated, graphs, notifications, exports)
+
+Legacy request payloads (`{ personalDetail, mobileNumber, complaintData }`) and response shape
+(`{ status: "SUCCESS", … }`) are preserved, so the existing backend works unchanged.
 
 ## 🚀 Run locally
 

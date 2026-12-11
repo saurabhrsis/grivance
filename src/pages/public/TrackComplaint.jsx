@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router";
 import { SearchCheck, Smartphone, FileSearch, ArrowRight, AlertCircle, Inbox } from "lucide-react";
-import { list } from "../../data/store";
+import { publicApi } from "../../services/publicApi";
 import { StatusBadge, PriorityBadge, Timeline, Field, Input } from "../../components/ui";
 
 export default function TrackComplaint() {
@@ -11,24 +11,30 @@ export default function TrackComplaint() {
   const [result, setResult] = useState(null);
   const [searched, setSearched] = useState(false);
 
-  const search = (e) => {
+  const search = async (e) => {
     e.preventDefault();
     setSearched(true);
-    const found = list("complaints").find(
-      (c) => c.id.toLowerCase() === id.trim().toLowerCase()
-    );
-    if (!found) {
-      setError("No complaint found with this ID. Check the ID and try again.");
-      setResult(null);
-      return;
-    }
-    if (mobile.trim() && found.mobile.replace(/\D/g, "").slice(-4) !== mobile.replace(/\D/g, "").slice(-4)) {
-      setError("The mobile number does not match our records for this complaint. Leave it blank to skip verification.");
-      setResult(null);
-      return;
-    }
     setError("");
-    setResult(found);
+    try {
+      // POST /public-portal/get-complaint-by-id
+      const res = await publicApi.getComplaintById(id.trim());
+      const d = res?.data || {};
+      const found = d.complaintDetails || null;
+      if (!found || d.status === "NOT_FOUND") {
+        setError("No complaint found with this ID. Check the ID and try again.");
+        setResult(null);
+        return;
+      }
+      if (mobile.trim() && found.mobile.replace(/\D/g, "").slice(-4) !== mobile.replace(/\D/g, "").slice(-4)) {
+        setError("The mobile number does not match our records for this complaint. Leave it blank to skip verification.");
+        setResult(null);
+        return;
+      }
+      setResult(found);
+    } catch (err) {
+      setError(err?.message || "Could not reach the tracking service. Please try again.");
+      setResult(null);
+    }
   };
 
   return (

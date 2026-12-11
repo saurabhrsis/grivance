@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { AlertTriangle, Eye, Timer, ArrowUpRight } from "lucide-react";
 import { list, update, find } from "../../data/store";
+import { officeApi } from "../../services/officeApi";
 import {
   StatusBadge, PriorityBadge, Modal, Timeline, EmptyState, Field, Textarea, Select, Toast,
 } from "../../components/ui";
@@ -35,6 +36,21 @@ export default function Escalated() {
         },
       ],
     });
+
+    // best-effort sync to the legacy backend endpoints (same contract)
+    const syncByStatus = {
+      "In Progress": officeApi.complaint.assign,
+      Resolved: officeApi.complaint.resolve,
+      Rejected: officeApi.complaint.reject,
+      Closed: officeApi.complaint.close,
+    };
+    const sync = syncByStatus[newStatus];
+    if (sync) {
+      sync({ complaintId: detail.id, status: newStatus, remark: remark.trim(), escalatedReview: true }).catch(() => {
+        /* demo mode — local store remains the source of truth */
+      });
+    }
+
     setRemark("");
     setActionStatus("");
     setToast({ title: `Escalation updated`, message: `${detail.id} marked as ${newStatus}` });

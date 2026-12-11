@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import {
   FilePlus2, SearchCheck, Building2, PhoneCall, ArrowRight, ShieldCheck,
@@ -7,6 +7,7 @@ import {
 import { district, adminTeam, howItWorks, categories, faqs } from "../../data/district";
 import { counts } from "../../data/store";
 import { departments } from "../../data/mock";
+import { publicApi } from "../../services/publicApi";
 import { SectionHeading, ProgressRing, Avatar } from "../../components/ui";
 import { clsx } from "../../lib/cn";
 
@@ -18,6 +19,24 @@ const counterTone = {
 };
 
 function Hero() {
+  const [visitors, setVisitors] = useState(district.websiteVisitors);
+
+  useEffect(() => {
+    let alive = true;
+    // legacy endpoints: POST /public-portal/website-visitor, GET /public-portal/get-count
+    publicApi.webSiteVisitors().catch(() => {});
+    publicApi
+      .fetchCounts()
+      .then((res) => {
+        const v = res?.data?.websiteVisitor;
+        if (alive && typeof v === "number") setVisitors(v);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   return (
     <section className="relative overflow-hidden">
       {/* background image + overlays */}
@@ -69,7 +88,7 @@ function Hero() {
               <Clock size={16} className="text-emerald-300" /> 7–21 day resolution SLA
             </span>
             <span className="flex items-center gap-2">
-              <Users size={16} className="text-emerald-300" /> {district.websiteVisitors.toLocaleString("en-IN")}+ citizens served
+              <Users size={16} className="text-emerald-300" /> {visitors.toLocaleString("en-IN")}+ citizens served
             </span>
           </div>
         </div>

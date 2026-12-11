@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { district, talukas, cities, categories } from "../../data/district";
 import { Field, Input, Select, Textarea } from "../../components/ui";
-import { create, nextComplaintId, update } from "../../data/store";
+import { publicApi } from "../../services/publicApi";
 import { clsx } from "../../lib/cn";
 
 const stepsMeta = [
@@ -37,26 +37,36 @@ export default function RaiseComplaint() {
   const [complaintId, setComplaintId] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const sendOtp = () => {
+  const sendOtp = async () => {
     const digits = mobile.replace(/\D/g, "");
     if (digits.length !== 10) {
       setMobileErr("Enter a valid 10-digit mobile number");
       return;
     }
     setMobileErr("");
-    setOtpSent(true);
+    try {
+      await publicApi.sendOTP(digits); // POST /public-portal/mobile-verification
+      setOtpSent(true);
+    } catch (err) {
+      setMobileErr(err?.message || "Could not send OTP. Please try again.");
+    }
   };
 
-  const verifyOtp = () => {
+  const verifyOtp = async () => {
     if (otp.replace(/\D/g, "").length !== 6) {
       setOtpErr("Enter the 6-digit OTP");
       return;
     }
     setOtpErr("");
-    setStep(1);
+    try {
+      await publicApi.verifyOTP(mobile, otp); // POST /public-portal/otp-verify
+      setStep(1);
+    } catch (err) {
+      setOtpErr(err?.message || "OTP verification failed. Please try again.");
+    }
   };
 
-  const submitComplaint = (e) => {
+  const submitComplaint = async (e) => {
     e.preventDefault();
     const err = {};
     if (!form.name.trim()) err.name = "Name is required";
@@ -68,32 +78,39 @@ export default function RaiseComplaint() {
     setErrors(err);
     if (Object.keys(err).length) return;
 
-    const id = nextComplaintId();
-    const today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-    create("complaints", {
-      id,
-      title: form.title,
-      category: form.category,
-      department: mapCategoryToDept(form.category),
-      subDepartment: "—",
-      taluka: form.taluka,
-      village: form.village,
-      applicant: form.name,
-      mobile: mobile.slice(0, 2) + "••••" + mobile.slice(-4),
-      status: "New",
-      priority: form.priority,
-      createdAt: new Date().toISOString().slice(0, 10),
-      slaDays: form.priority === "High" ? 7 : 14,
-      daysElapsed: 0,
-      description: form.description,
-      timeline: [
-        { label: "Complaint registered", date: today, note: "Registered online by citizen" },
-        { label: "Auto-routing in progress", date: today, note: `Queued for ${mapCategoryToDept(form.category)}` },
-      ],
-    });
-    setComplaintId(id);
-    setStep(2);
-    window.scrollTo(0, 0);
+    // legacy backend payload shape: { personalDetail, mobileNumber, complaintData }
+    const payload = {
+      personalDetail: {
+        applicantName: form.name,
+        email: form.email,
+        taluka: form.taluka,
+        village: form.village,
+        landmark: form.landmark,
+      },
+      mobileNumber: mobile,
+      complaintData: {
+        complaintTitle: form.title,
+        complaintType: form.category,
+        departmentName: mapCategoryToDept(form.category),
+        subDepartmentName: "",
+        areaType: "rural",
+        city: form.village,
+        panchayatSamiti: form.taluka,
+        gramPanchayat: form.village,
+        complaintDescription: form.description,
+        priority: form.priority,
+      },
+    };
+
+    try {
+      // POST /public-portal/raise-complaint?isFileAttached=false
+      const res = await publicApi.raiseComplaint(false, payload);
+      setComplaintId(res?.data?.complaintId || "RNG-2026-XXXX");
+      setStep(2);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } catch (err) {
+      setErrors({ description: err?.message || "Could not register the complaint. Please try again." });
+    }
   };
 
   return (

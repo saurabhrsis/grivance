@@ -84,6 +84,33 @@ const menus = {
       items: [{ to: "/dashboard/profile", icon: UserRound, label: "My Profile" }],
     },
   ],
+  "Super User": [
+    {
+      section: "Overview",
+      items: [
+        { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard", end: true },
+        { to: "/dashboard/notifications", icon: Bell, label: "Notifications", badge: true },
+      ],
+    },
+    {
+      section: "Complaints",
+      items: [
+        { to: "/dashboard/complaints", icon: Inbox, label: "Department Complaints" },
+        { to: "/dashboard/escalated", icon: AlertTriangle, label: "Escalated Review" },
+      ],
+    },
+    {
+      section: "Oversight",
+      items: [
+        { to: "/dashboard/assigned-departments", icon: Building2, label: "Assigned Departments" },
+        { to: "/dashboard/reports", icon: BarChart3, label: "Department Report" },
+      ],
+    },
+    {
+      section: "Account",
+      items: [{ to: "/dashboard/profile", icon: UserRound, label: "My Profile" }],
+    },
+  ],
 };
 
 export default function DashboardLayout() {

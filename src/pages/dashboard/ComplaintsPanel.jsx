@@ -5,6 +5,7 @@ import {
   Clock, ArrowRightCircle, MessageSquarePlus, FileCheck2, AlertTriangle,
 } from "lucide-react";
 import { list, update, find } from "../../data/store";
+import { officeApi } from "../../services/officeApi";
 import { talukas, categories } from "../../data/district";
 import {
   StatusBadge, PriorityBadge, Pagination, Modal, Timeline, Select, Input,
@@ -50,7 +51,9 @@ export default function ComplaintsPanel() {
   const [remark, setRemark] = useState("");
   const [actionStatus, setActionStatus] = useState("");
 
-  useEffect(() => setPage(1), [statusSlug, query, taluka, category]);
+  useEffect(() => {
+    setPage(1);
+  }, [statusSlug, query, taluka, category]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(null), 2600);
@@ -99,6 +102,22 @@ export default function ComplaintsPanel() {
         },
       ],
     });
+
+    // best-effort sync to the legacy backend endpoints (same contract)
+    const syncByStatus = {
+      "In Progress": officeApi.complaint.assign,
+      Resolved: officeApi.complaint.resolve,
+      Rejected: officeApi.complaint.reject,
+      "Re-opened": officeApi.complaint.reOpen,
+      Closed: officeApi.complaint.close,
+    };
+    const sync = syncByStatus[newStatus];
+    if (sync) {
+      sync({ complaintId: detail.id, status: newStatus, remark: remark.trim() }).catch(() => {
+        /* demo mode — local store remains the source of truth */
+      });
+    }
+
     setRemark("");
     setActionStatus("");
     setToast({ title: `Status updated to “${newStatus}”`, message: `${detail.id} · timeline updated` });

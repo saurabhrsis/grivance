@@ -117,6 +117,35 @@ export function nextComplaintId() {
   return `RNG-2026-${String(next).padStart(4, "0")}`;
 }
 
+/** Create a complaint in the local demo store (used by API mock fallbacks). */
+export function createDemoComplaint(f = {}) {
+  const id = f.id || nextComplaintId();
+  const today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  const mobile = String(f.mobile || "");
+  create("complaints", {
+    id,
+    title: f.title || "New complaint",
+    category: f.category || "Other",
+    department: f.department || "Revenue & Disaster Management",
+    subDepartment: f.subDepartment || "—",
+    taluka: f.taluka || "Ratnagiri",
+    village: f.village || "—",
+    applicant: f.applicant || "Citizen",
+    mobile: mobile ? mobile.slice(0, 2) + "••••" + mobile.slice(-4) : "—",
+    status: "New",
+    priority: f.priority || "Medium",
+    createdAt: new Date().toISOString().slice(0, 10),
+    slaDays: f.priority === "High" ? 7 : 14,
+    daysElapsed: 0,
+    description: f.description || "",
+    timeline: [
+      { label: "Complaint registered", date: today, note: f.registeredBy || "Registered online by citizen" },
+      { label: "Auto-routing in progress", date: today, note: `Queued for ${f.department || "relevant department"}` },
+    ],
+  });
+  return id;
+}
+
 export function counts() {
   const c = state.complaints;
   const by = (s) => c.filter((x) => x.status === s).length;
