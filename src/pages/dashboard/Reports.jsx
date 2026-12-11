@@ -1,0 +1,228 @@
+import React, { useState, useRef } from "react";
+import {
+  BarChart3, Download, Printer, TrendingUp, PieChart as PieIcon, Map, CalendarRange,
+} from "lucide-react";
+import {
+  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
+  PieChart, Pie, Cell, LineChart, Line, AreaChart, Area,
+} from "recharts";
+import { monthlyTrend, departmentWise, talukaWise, statusSummary } from "../../data/mock";
+import { counts } from "../../data/store";
+import { useAuth } from "../../context/AuthContext";
+import { StatCard, Select, Field } from "../../components/ui";
+
+const COLORS = ["#38bdf8", "#f59e0b", "#10b981", "#8b5cf6", "#64748b", "#f43f5e"];
+
+function ChartCard({ title, icon: Icon, children }) {
+  return (
+    <div className="card p-6">
+      <h3 className="flex items-center gap-2 font-bold text-ink-900">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ocean-50 text-ocean-600">
+          <Icon size={16} />
+        </span>
+        {title}
+      </h3>
+      <div className="mt-5">{children}</div>
+    </div>
+  );
+}
+
+export default function Reports() {
+  const { user } = useAuth();
+  const c = counts();
+  const [period, setPeriod] = useState("Last 6 months");
+  const [dept, setDept] = useState("All departments");
+
+  const exportReport = () => {
+    const rows = [
+      ["Month", "Registered", "Resolved"],
+      ...monthlyTrend.map((m) => [m.month, m.registered, m.resolved]),
+    ];
+    const blob = new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "grievance-report.csv";
+    a.click();
+  };
+
+  return (
+    <div className="space-y-7">
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-ink-900">
+            {user?.role === "Department User" ? "Department Report" : "District Reports"}
+          </h1>
+          <p className="mt-1 text-sm text-ink-500">
+            Analytical view of grievance inflow, resolution performance and department-wise load.
+          </p>
+        </div>
+        <div className="flex gap-2.5">
+          <button className="btn-ghost btn-sm" onClick={() => window.print()}>
+            <Printer size={15} /> Print
+          </button>
+          <button className="btn-primary btn-sm" onClick={exportReport}>
+            <Download size={15} /> Export report
+          </button>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="card grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
+        <Field label="Reporting period">
+          <Select value={period} onChange={(e) => setPeriod(e.target.value)}>
+            <option>Last 6 months</option>
+            <option>Current quarter</option>
+            <option>Financial year 2026-27</option>
+            <option>Custom range…</option>
+          </Select>
+        </Field>
+        <Field label="Department">
+          <Select value={dept} onChange={(e) => setDept(e.target.value)}>
+            <option>All departments</option>
+            {departmentWise.map((d) => <option key={d.name}>{d.name}</option>)}
+          </Select>
+        </Field>
+        <Field label="Taluka">
+          <Select>
+            <option>All talukas</option>
+            {talukaWise.map((t) => <option key={t.name}>{t.name}</option>)}
+          </Select>
+        </Field>
+        <Field label="Status">
+          <Select>
+            <option>All statuses</option>
+            {statusSummary.map((s) => <option key={s.label}>{s.label}</option>)}
+          </Select>
+        </Field>
+      </div>
+
+      {/* KPI strip */}
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard icon={TrendingUp} label="Avg. resolution days" value="11.4" sub="↓ 2.1 days vs last period" tone="emerald" />
+        <StatCard icon={BarChart3} label="Complaints this period" value="858" sub="↑ 12% vs last period" tone="ocean" />
+        <StatCard icon={PieIcon} label="First-call resolution" value="64%" sub="Resolved without reopening" tone="violet" />
+        <StatCard icon={Map} label="Talukas active" value="9 / 9" sub="All field offices reporting" tone="sunset" />
+      </div>
+
+      {/* Charts */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <ChartCard title="Monthly inflow vs resolution" icon={BarChart3}>
+          <div className="h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={monthlyTrend} margin={{ top: 5, right: 5, left: -18, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e8eef2" />
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12 }} />
+                <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
+                <Bar dataKey="registered" fill="#189e9a" radius={[6, 6, 0, 0]} barSize={22} name="Registered" />
+                <Bar dataKey="resolved" fill="#fb7d38" radius={[6, 6, 0, 0]} barSize={22} name="Resolved" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </ChartCard>
+
+        <ChartCard title="Status distribution" icon={PieIcon}>
+          <div className="h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie data={statusSummary} dataKey="value" nameKey="label" outerRadius={105} paddingAngle={3} cornerRadius={6}>
+                  {statusSummary.map((entry, i) => <Cell key={entry.label} fill={entry.color} />)}
+                </Pie>
+                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12 }} />
+                <Legend iconType="circle" iconSize={8} formatter={(v) => <span style={{ fontSize: 11, color: "#4c7887" }}>{v}</span>} />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+        </ChartCard>
+
+        <ChartCard title="Department-wise complaints" icon={BarChart3}>
+          <div className="h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={departmentWise} layout="vertical" margin={{ left: 10, right: 16 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e8eef2" horizontal={false} />
+                <XAxis type="number" tick={{ fontSize: 11, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#4c7887" }} axisLine={false} tickLine={false} width={92} />
+                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12 }} />
+                <Bar dataKey="value" fill="#0d7f7e" radius={[0, 8, 8, 0]} barSize={17} name="Complaints" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </ChartCard>
+
+        <ChartCard title="Taluka-wise distribution" icon={Map}>
+          <div className="h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={talukaWise} margin={{ top: 5, right: 5, left: -18, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="gTal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e8eef2" />
+                <XAxis dataKey="name" tick={{ fontSize: 10, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e8eef2", fontSize: 12 }} />
+                <Area type="monotone" dataKey="value" stroke="#7c3aed" strokeWidth={2.5} fill="url(#gTal)" name="Complaints" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </ChartCard>
+      </div>
+
+      {/* Summary table */}
+      <div className="card overflow-hidden">
+        <div className="border-b border-ink-100 px-6 py-4">
+          <h3 className="flex items-center gap-2 font-bold text-ink-900">
+            <CalendarRange size={17} className="text-ocean-600" /> Month-wise summary · {period}
+          </h3>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="table-x">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Registered</th>
+                <th>Resolved</th>
+                <th>Pending</th>
+                <th>Resolution rate</th>
+                <th>Trend</th>
+              </tr>
+            </thead>
+            <tbody>
+              {monthlyTrend.map((m) => {
+                const rate = Math.round((m.resolved / m.registered) * 100);
+                return (
+                  <tr key={m.month}>
+                    <td className="font-semibold text-ink-800">{m.month} 2026</td>
+                    <td>{m.registered}</td>
+                    <td className="text-emerald-600 font-semibold">{m.resolved}</td>
+                    <td className="text-amber-600 font-semibold">{m.registered - m.resolved}</td>
+                    <td>
+                      <div className="flex items-center gap-2">
+                        <div className="h-2 w-28 overflow-hidden rounded-full bg-ink-100">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-ocean-500 to-emerald-400"
+                            style={{ width: `${rate}%` }}
+                          />
+                        </div>
+                        <span className="text-xs font-semibold text-ink-600">{rate}%</span>
+                      </div>
+                    </td>
+                    <td>
+                      <span className={rate >= 90 ? "text-emerald-600" : "text-amber-600"}>
+                        {rate >= 90 ? "▲ Healthy" : "△ Needs attention"}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}

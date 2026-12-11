@@ -1,1 +1,78 @@
-# grivance
+# Ratnagiri Grievance Portal · जनसमाधान
+
+A complete, modern rebuild of the district **Public Grievance Redressal System** — this time for
+**Ratnagiri district** (Konkan Division, Maharashtra), with a fresh design language that moves away
+from traditional government-software look-and-feel.
+
+> 🎨 Design system: deep Konkan-coast **teal** + warm **sunset coral** accents, soft cards, glass
+> headers, Inter typography — a clean, contemporary SaaS-style experience.
+
+## ✨ What's inside
+
+### Public portal
+| Page | Highlights |
+|---|---|
+| **Home** | Hero with live counters, quick actions, resolution-rate ring, how-it-works, departments, district administration, FAQ preview, testimonial, CTA band |
+| **Raise a Complaint** | 3-step flow — mobile OTP verification → complaint form (category, taluka, village, priority) → confirmation with complaint ID |
+| **Track Complaint** | Lookup by complaint ID + mobile, full status timeline, SLA info |
+| **Complaint Register** | Public list with search + filters (status / taluka / category), pagination, detail modal |
+| **Departments** | All 10 district departments with heads & coverage |
+| **About / Contact / FAQ / Terms / Privacy** | Full content pages, contact form, taluka office directory |
+
+### Office dashboard (role-based)
+| Panel | Role | Features |
+|---|---|---|
+| **Dashboard overview** | All | KPI cards, complaint trend chart, status donut, dept-wise bars, recent complaints, notifications |
+| **Complaint Lookups** | All | Tabs: All / New / In Progress / Resolved / Re-opened / Closed / Rejected · filters · CSV export · manage modal with status actions + remark timeline |
+| **Escalated Complaints** | Admin / Dept | SLA-breached complaints, overdue badges, district-review actions |
+| **Department / Sub-Department / Post / User / Super-User Management** | Admin | Full CRUD — search, create/edit modals, delete confirm, pagination |
+| **Notifications** | All | Type filters (escalation / assignment / resolution / info), mark-read |
+| **Reports** | All | Period & dept filters, 4 charts, month-wise summary table, CSV export, print |
+| **Raise Complaint (Citizen Desk)** | Customer Care | Counter-assisted filing with mobile OTP |
+| **Profile** | All | Account details, notification preferences, change password |
+| **Auth** | — | Split-screen sign-in with demo accounts, forgot-password (email/mobile OTP), reset password |
+
+## 🧭 Demo accounts
+
+| Role | Username | Password |
+|---|---|---|
+| Admin (District Collector) | `admin` | `admin123` |
+| Department User (PWD) | `officer` | `officer123` |
+| Customer Care | `care` | `care123` |
+
+## 🏛 District data
+- **9 talukas**: Ratnagiri, Chiplun, Dapoli, Guhagar, Khed, Lanja, Mandangad, Rajapur, Sangameshwar
+- 10 departments, complaint categories, gram panchayats, taluka offices
+- All complaint/officer data is **sample data** for demonstration — no real citizen information.
+
+## 🛠 Tech stack
+- **React 18 + Vite 5** — fast dev & build
+- **Tailwind CSS 3** — custom ocean/sunset/ink design tokens
+- **React Router 6** — public + private role-based routing
+- **Recharts** — analytics charts
+- **lucide-react** icons, **Inter Variable** font (bundled)
+- Client-side mock store with `localStorage` persistence (create/update/delete work across panels)
+
+## 🚀 Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
+node scripts/smoke.mjs   # SSR smoke test of every route
+```
+
+## 📁 Structure
+```
+src/
+├── data/            # Ratnagiri district data, mock dataset, client store
+├── context/         # Auth (demo, role-based)
+├── components/      # Shared UI kit (badges, tables, modals, timeline…) + public layout
+├── lib/             # cn(), date helpers
+├── pages/
+│   ├── public/      # Home, About, Contact, Departments, FAQ, Raise/Track, Register, Legal
+│   ├── auth/        # SignIn, ForgotPassword, ResetPassword
+│   └── dashboard/   # Overview, ComplaintsPanel, Escalated, CrudPanel, Notifications,
+│                    # Reports, RaiseComplaintCC, Profile
+└── scripts/smoke.mjs
+```
