@@ -19,7 +19,15 @@ export const validate = (schema, source = "body") => (req, res, next) => {
 const uploadRoot = path.resolve(process.cwd(), env.UPLOAD_DIR);
 fs.mkdirSync(uploadRoot, { recursive: true });
 
-const ALLOWED = new Set(["application/pdf", "image/png", "image/jpeg", "image/jpg", "image/webp"]);
+const ALLOWED = new Set([
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "image/webp",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+]);
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, uploadRoot),
@@ -31,10 +39,10 @@ const storage = multer.diskStorage({
 
 export const upload = multer({
   storage,
-  limits: { fileSize: env.MAX_FILE_MB * 1024 * 1024, files: 1 },
+  limits: { fileSize: env.MAX_FILE_MB * 1024 * 1024, files: 2 },
   fileFilter: (_req, file, cb) => {
     if (!ALLOWED.has(file.mimetype)) {
-      const err = new Error("Only image and pdf are allowed");
+      const err = new Error("Only image, pdf and doc files are allowed");
       err.code = "ONLY_PDF_ARE_ALLOWED";
       return cb(err);
     }
@@ -50,7 +58,8 @@ export function notFound(req, res) {
 // eslint-disable-next-line no-unused-vars
 export function errorHandler(err, req, res, next) {
   if (err?.code === "LIMIT_FILE_SIZE") return fail(res, "File to large");
-  if (err?.code === "ONLY_PDF_ARE_ALLOWED") return fail(res, "Only image and pdf are allowed");
+  if (err?.code === "LIMIT_FILE_COUNT") return fail(res, "Maximum 2 files are allowed");
+  if (err?.code === "ONLY_PDF_ARE_ALLOWED") return fail(res, "Only image, pdf and doc files are allowed");
   if (/initial connection|bufferCommands/.test(err?.message || "")) {
     return fail(res, "Service temporarily unavailable: database offline", 503);
   }

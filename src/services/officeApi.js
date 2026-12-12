@@ -8,9 +8,13 @@
  * session expiry is handled centrally, errors are uniform.
  */
 import { http } from "./httpClient";
+import { toFormData } from "./adapters";
 
 const post = (path, body) => http.post(path, body ?? {});
 const get = (path, options) => http.get(path, options);
+/** multipart when the action carries files (max 2), plain JSON otherwise */
+const postOrForm = (path, body, files) =>
+  files?.length ? http.postForm(path, toFormData(body, files)) : post(path, body);
 
 export const officeApi = {
   /* ============================= auth ============================= */
@@ -76,13 +80,13 @@ export const officeApi = {
 
   /* ========================== complaints ========================== */
   complaint: {
-    raise: (data) => post("/complaint-management/raise-complaint", data),
+    raise: (data, files) => postOrForm("/complaint-management/raise-complaint", data, files),
     getById: (complaintId) => post("/complaint-management/get-complaint-by-id", { complaintId }),
-    assign: (data) => post("/complaint-management/assign-complaint", data),
-    resolve: (data) => post("/complaint-management/resolve-complaint", data),
-    reject: (data) => post("/complaint-management/reject-complaint", data),
-    reOpen: (data) => post("/complaint-management/re-open-complaint", data),
-    close: (data) => post("/complaint-management/close-complaint", data),
+    assign: (data, files) => postOrForm("/complaint-management/assign-complaint", data, files),
+    resolve: (data, files) => postOrForm("/complaint-management/resolve-complaint", data, files),
+    reject: (data, files) => postOrForm("/complaint-management/reject-complaint", data, files),
+    reOpen: (data, files) => postOrForm("/complaint-management/re-open-complaint", data, files),
+    close: (data, files) => postOrForm("/complaint-management/close-complaint", data, files),
   },
 
   /* ==================== complaint lookups ========================= */

@@ -6,6 +6,7 @@
 import { http, withFallback, mockResponse } from "./httpClient";
 import { counts as mockCounts, list as mockList, find as mockFind, createDemoComplaint } from "../data/store";
 import { departments as mockDepartments } from "../data/mock";
+import { toViewComplaint } from "./adapters";
 
 export const publicApi = {
   /* ------------ site stats ------------ */
@@ -111,13 +112,32 @@ export const publicApi = {
 
   fetchAllComplaints: (mobileNumber) =>
     withFallback(
-      () => http.post("/public-portal/track-complaint", { mobileNumber }, { auth: false }),
+      () =>
+        http
+          .post("/public-portal/track-complaint", { mobileNumber }, { auth: false })
+          .then((res) => ({
+            ...res,
+            data: {
+              ...res.data,
+              complaintList: [toViewComplaint(res.data?.complaint)].filter(Boolean),
+            },
+          })),
       () => mockResponse({ complaintList: mockList("complaints") })
     ),
 
   getComplaintById: (complaintId) =>
     withFallback(
-      () => http.post("/public-portal/get-complaint-by-id", { complaintId }, { auth: false }),
+      () =>
+        http
+          .post("/public-portal/get-complaint-by-id", { complaintId }, { auth: false })
+          .then((res) => ({
+            ...res,
+            data: {
+              ...res.data,
+              // normalise backend {complaint} -> UI view model {complaintDetails}
+              complaintDetails: toViewComplaint(res.data?.complaint),
+            },
+          })),
       () => {
         const found = mockFind("complaints", complaintId);
         return found
@@ -126,6 +146,6 @@ export const publicApi = {
       }
     ),
 
-  previewComplaintAttachment: (fileUrl) =>
-    http.get("/public-portal/get-file", { query: { fileUrl }, raw: true, auth: false }),
+  previewComplaintAttachment: (fileName) =>
+    http.get("/public-portal/get-file", { query: { fileName }, raw: true, auth: false }),
 };

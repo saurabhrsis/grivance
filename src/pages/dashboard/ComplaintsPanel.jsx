@@ -11,6 +11,7 @@ import {
   StatusBadge, PriorityBadge, Pagination, Modal, Timeline, Select, Input,
   EmptyState, Field, Textarea, Toast,
 } from "../../components/ui";
+import { AttachmentPicker, AttachmentChips, PaperclipIcon } from "../../components/attachments";
 import { clsx, formatDate, todayISO } from "../../lib/cn";
 
 const statusTabs = [
@@ -50,6 +51,7 @@ export default function ComplaintsPanel() {
   const [toast, setToast] = useState(null);
   const [remark, setRemark] = useState("");
   const [actionStatus, setActionStatus] = useState("");
+  const [actionFiles, setActionFiles] = useState([]);
 
   useEffect(() => {
     setPage(1);
@@ -91,6 +93,7 @@ export default function ComplaintsPanel() {
       Closed: "Complaint Closed",
       Rejected: "Complaint Rejected",
     };
+    const fileItems = actionFiles.map((f) => ({ name: f.name, url: f.previewUrl || null }));
     update("complaints", detail.id, {
       status: newStatus,
       timeline: [
@@ -99,11 +102,12 @@ export default function ComplaintsPanel() {
           label: labels[newStatus] || `Status changed to ${newStatus}`,
           date: today,
           note: remark.trim() || "Updated by office dashboard user",
+          attachments: fileItems,
         },
       ],
     });
 
-    // best-effort sync to the legacy backend endpoints (same contract)
+    // best-effort sync to the backend endpoints (same contract, optional files)
     const syncByStatus = {
       "In Progress": officeApi.complaint.assign,
       Resolved: officeApi.complaint.resolve,
@@ -113,13 +117,17 @@ export default function ComplaintsPanel() {
     };
     const sync = syncByStatus[newStatus];
     if (sync) {
-      sync({ complaintId: detail.id, status: newStatus, remark: remark.trim() }).catch(() => {
+      sync(
+        { complaintId: detail.id, status: newStatus, remark: remark.trim(), note: remark.trim() },
+        actionFiles.map((f) => f.file)
+      ).catch(() => {
         /* demo mode: local store remains the source of truth */
       });
     }
 
     setRemark("");
     setActionStatus("");
+    setActionFiles([]);
     setToast({ title: `Status updated to “${newStatus}”`, message: `${detail.id} · timeline updated` });
   };
 
@@ -238,7 +246,7 @@ export default function ComplaintsPanel() {
                   <td><PriorityBadge priority={c.priority} /></td>
                   <td><StatusBadge status={c.status} /></td>
                   <td className="text-right">
-                    <button className="btn-soft btn-sm" onClick={() => { setDetailId(c.id); setRemark(""); setActionStatus(""); }}>
+                    <button className="btn-soft btn-sm" onClick={() => { setDetailId(c.id); setRemark(""); setActionStatus(""); setActionFiles([]); }}>
                       <Eye size={13} /> Manage
                     </button>
                   </td>
@@ -294,6 +302,15 @@ export default function ComplaintsPanel() {
                 {detail.description}
               </p>
 
+              {detail.attachments?.length > 0 && (
+                <div className="mt-4 rounded-2xl border border-ink-100 p-4">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-400">
+                    <PaperclipIcon size={13} /> Complaint attachments
+                  </p>
+                  <AttachmentChips items={detail.attachments} />
+                </div>
+              )}
+
               {/* actions */}
               <div className="mt-5 rounded-2xl border border-royal-100 bg-royal-50/50 p-5">
                 <p className="flex items-center gap-2 text-sm font-bold text-royal-800">
@@ -316,6 +333,15 @@ export default function ComplaintsPanel() {
                     <Textarea className="min-h-[70px]" placeholder="e.g. Site inspection completed, repair work scheduled…" value={remark}
                       onChange={(e) => setRemark(e.target.value)} />
                   </Field>
+                </div>
+                <div className="mt-3">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-ink-500">
+                    <PaperclipIcon size={13} /> Attach proof / work order
+                    <span className="font-medium text-ink-400">(optional · visible to the citizen)</span>
+                  </p>
+                  <div className="mt-1.5">
+                    <AttachmentPicker files={actionFiles} onChange={setActionFiles} />
+                  </div>
                 </div>
                 <button
                   className="btn-primary mt-4 w-full"

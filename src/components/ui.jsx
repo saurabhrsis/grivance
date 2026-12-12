@@ -1,5 +1,6 @@
 import React from "react";
 import { clsx } from "../lib/cn";
+import { AttachmentChips } from "./attachments";
 
 /* ---------- Reveal: fade-up on scroll (dependency-free) ---------- */
 export function Reveal({ children, delay = 0, className }) {
@@ -258,8 +259,12 @@ export function Timeline({ items }) {
             )}
           />
           <p className="text-sm font-semibold text-ink-800">{t.label}</p>
-          <p className="text-xs font-medium text-royal-600">{t.date}</p>
+          <p className="text-xs font-medium text-royal-600">
+            {t.date}
+            {t.by ? <span className="text-ink-400"> · {t.by}</span> : null}
+          </p>
           {t.note && <p className="mt-1 text-sm text-ink-500">{t.note}</p>}
+          {t.attachments?.length > 0 && <AttachmentChips items={t.attachments} />}
         </li>
       ))}
     </ol>

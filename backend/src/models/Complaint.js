@@ -38,6 +38,7 @@ const logSchema = new Schema(
     note: { type: String, trim: true },
     by: { type: String, trim: true },
     action: { type: String, trim: true },
+    attachments: { type: [String], default: undefined },
   },
   { _id: false }
 );
@@ -62,6 +63,7 @@ const complaintSchema = new Schema(
     feedback: { type: String, trim: true },
     rating: { type: Number, min: 1, max: 5 },
     attachment: { type: String, trim: true },
+    attachments: { type: [String], default: undefined },
     logs: { type: [logSchema], default: [] },
     closedAt: { type: Date },
   },

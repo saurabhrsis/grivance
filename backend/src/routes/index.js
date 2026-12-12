@@ -88,11 +88,11 @@ complaintRouter.post("/search-complaint-by-aging", complaint.searchComplaintByAg
 complaintRouter.post("/get-escalated-complaint", complaint.getEscalatedComplaint);
 complaintRouter.post("/get-escalated-complaint-by-search", complaint.searchEscalatedComplaint);
 complaintRouter.get("/get-escalated-complaint-graph", complaint.getEscalatedComplaintGraph);
-complaintRouter.post("/assign-complaint", complaint.assignComplaint);
-complaintRouter.post("/resolve-complaint", complaint.resolveComplaint);
-complaintRouter.post("/re-open-complaint", complaint.reOpenComplaint);
-complaintRouter.post("/reject-complaint", complaint.rejectComplaint);
-complaintRouter.post("/close-complaint", complaint.closeComplaint);
+complaintRouter.post("/assign-complaint", file, complaint.assignComplaint);
+complaintRouter.post("/resolve-complaint", file, complaint.resolveComplaint);
+complaintRouter.post("/re-open-complaint", file, complaint.reOpenComplaint);
+complaintRouter.post("/reject-complaint", file, complaint.rejectComplaint);
+complaintRouter.post("/close-complaint", file, complaint.closeComplaint);
 complaintRouter.post("/get-department-pie-chart-details", complaint.getDepartmentPieChartDetails);
 complaintRouter.post("/get-status-wise-graph", complaint.getStatusWiseGraph);
 complaintRouter.post("/get-department-wise-graph-data", complaint.getDepartmentWiseGraphData);

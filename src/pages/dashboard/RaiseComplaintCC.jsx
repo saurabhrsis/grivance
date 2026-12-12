@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { talukas, cities, categories } from "../../data/district";
 import { Field, Input, Select, Textarea } from "../../components/ui";
+import { AttachmentPicker, PaperclipIcon } from "../../components/attachments";
 import { officeApi } from "../../services/officeApi";
 import { withFallback, mockResponse } from "../../services/httpClient";
 import { createDemoComplaint } from "../../data/store";
@@ -41,6 +42,8 @@ export default function RaiseComplaintCC() {
     name: "", category: "", taluka: "", village: "", landmark: "",
     title: "", description: "", priority: "Medium",
   });
+  // optional evidence files: pdf / image / doc, max 2 of 5MB
+  const [files, setFiles] = useState([]);
   const [errors, setErrors] = useState({});
   const [complaintId, setComplaintId] = useState("");
   const [copied, setCopied] = useState(false);
@@ -81,9 +84,9 @@ export default function RaiseComplaintCC() {
     };
 
     try {
-      // POST /complaint-management/raise-complaint (customer care desk)
+      // POST /complaint-management/raise-complaint (customer care desk, multipart when files attached)
       const res = await withFallback(
-        () => officeApi.complaint.raise(payload),
+        () => officeApi.complaint.raise(payload, files.map((f) => f.file)),
         () => {
           const id = createDemoComplaint({
             title: form.title,
@@ -255,6 +258,13 @@ export default function RaiseComplaintCC() {
                   <Textarea placeholder="Describe the issue as reported by the citizen…" value={form.description} error={errors.description}
                     onChange={(e) => setForm({ ...form, description: e.target.value })} />
                 </Field>
+              </div>
+              <div className="sm:col-span-2">
+                <p className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-ink-700">
+                  <PaperclipIcon size={14} className="text-royal-500" /> Attach files
+                  <span className="text-xs font-medium text-ink-400">(optional · photo, PDF or DOC)</span>
+                </p>
+                <AttachmentPicker files={files} onChange={setFiles} />
               </div>
             </div>
 

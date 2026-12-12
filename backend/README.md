@@ -70,8 +70,10 @@ Legacy collection names are preserved so existing data keeps working.
 - No raw driver access anywhere; all queries go through Mongoose models.
 - `$`-operator and dotted keys stripped from all user input (NoSQL injection).
 - Rate limits: global 300/15min, OTP 10/hour, login 25/15min (configurable).
-- Uploads: `MAX_FILE_MB` (5) size cap, pdf/png/jpg/webp only, randomised
-  filenames, path-traversal safe file serving.
+- Uploads: up to **2 files per request** (5 MB each), pdf/png/jpg/webp/doc/docx
+  only, randomised filenames, path-traversal safe file serving; complaint
+  actions (assign/resolve/re-open/reject/close) and raise-complaint all accept
+  attachment uploads that are visible on both the office and citizen sides.
 - `SECRET_KEY` and production mode enforced via Zod-validated env config.
 - Graceful shutdown on SIGTERM/SIGINT.
 

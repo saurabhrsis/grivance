@@ -400,6 +400,8 @@ export const openApiSpec = {
       "",
       "**Auth**: `POST /user/login` returns `jwtToken`; send it as `Authorization: Bearer <token>` or the `vandeMataramToken` cookie.",
       "",
+      "**File uploads**: `raise-complaint` and the five complaint actions (`assign/resolve/re-open/reject/close-complaint`) accept multipart/form-data with up to **2 files** (PDF, images, DOC/DOCX, max 5 MB each) in any file field. JSON bodies remain supported when no file is attached. Uploaded files are served via `GET /public-portal/get-file?fileName=...`.",
+      "",
       "**SLA**: every complaint is resolved within **30 days**; stalled complaints auto-escalate after 7 days.",
     ].join("\n"),
   },

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { SearchCheck, Smartphone, FileSearch, ArrowRight, AlertCircle, Inbox } from "lucide-react";
 import { publicApi } from "../../services/publicApi";
 import { StatusBadge, PriorityBadge, Timeline, Field, Input } from "../../components/ui";
+import { AttachmentChips, PaperclipIcon } from "../../components/attachments";
 import { usePreferences } from "../../context/PreferencesContext";
 
 export default function TrackComplaint() {
@@ -117,6 +118,14 @@ export default function TrackComplaint() {
               </div>
 
               <div className="space-y-5">
+                {result.attachments?.length > 0 && (
+                  <div>
+                    <h3 className="flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-ink-400">
+                      <PaperclipIcon size={13} /> {t("track.attachments")}
+                    </h3>
+                    <AttachmentChips items={result.attachments} />
+                  </div>
+                )}
                 <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-ink-400">Details</h3>
                   <dl className="mt-4 divide-y divide-ink-100 rounded-2xl border border-ink-100">

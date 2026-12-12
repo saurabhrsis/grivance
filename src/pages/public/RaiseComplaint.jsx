@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { district, talukas, cities, categories } from "../../data/district";
 import { Field, Input, Select, Textarea } from "../../components/ui";
+import { AttachmentPicker, PaperclipIcon } from "../../components/attachments";
 import { publicApi } from "../../services/publicApi";
 import { clsx } from "../../lib/cn";
 import { usePreferences } from "../../context/PreferencesContext";
@@ -93,6 +94,8 @@ export default function RaiseComplaint() {
     landmark: "", title: "", description: "", priority: "Medium",
   });
   const [errors, setErrors] = useState({});
+  // optional evidence files: pdf / image / doc, max 2 of 5MB
+  const [files, setFiles] = useState([]);
 
   // step 2: confirmation
   const [complaintId, setComplaintId] = useState("");
@@ -168,8 +171,18 @@ export default function RaiseComplaint() {
     };
 
     try {
-      // POST /public-portal/raise-complaint?isFileAttached=false
-      const res = await publicApi.raiseComplaint(false, payload);
+      // POST /public-portal/raise-complaint (multipart when files are attached)
+      let res;
+      if (files.length) {
+        const fd = new FormData();
+        fd.append("personalDetail", JSON.stringify(payload.personalDetail));
+        fd.append("complaintData", JSON.stringify(payload.complaintData));
+        fd.append("mobileNumber", payload.mobileNumber);
+        files.forEach((f) => fd.append("files", f.file));
+        res = await publicApi.raiseComplaint(true, fd);
+      } else {
+        res = await publicApi.raiseComplaint(false, payload);
+      }
       setComplaintId(res?.data?.complaintId || "RNG-2026-XXXX");
       setStep(2);
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -391,6 +404,24 @@ export default function RaiseComplaint() {
                         onChange={(e) => setForm({ ...form, description: e.target.value })} />
                     </Field>
                   </div>
+
+                  <div className="sm:col-span-2">
+                    <p className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-ink-700">
+                      <PaperclipIcon size={14} className="text-royal-500" /> {t("file.attach")}
+                      <span className="text-xs font-medium text-ink-400">{t("file.optional")}</span>
+                    </p>
+                    <AttachmentPicker
+                      files={files}
+                      onChange={setFiles}
+                      labels={{
+                        attach: t("file.attach"),
+                        hint: t("file.hint"),
+                        errType: t("file.errType"),
+                        errCount: t("file.errCount"),
+                        errSize: t("file.errSize"),
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -457,6 +488,7 @@ export default function RaiseComplaint() {
                     setOtpSent(false);
                     setOtp("");
                     setForm({ name: "", email: "", category: "", taluka: "", village: "", landmark: "", title: "", description: "", priority: "Medium" });
+                    setFiles([]);
                   }}
                 >
                   {t("raise.another")}

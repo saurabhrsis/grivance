@@ -152,9 +152,24 @@ const raiseSchema = z.object({
   }),
 });
 
+/** multipart bodies carry nested objects as JSON strings: normalise before zod */
+function parseJsonFields(body = {}) {
+  for (const k of ["personalDetail", "complaintData"]) {
+    if (typeof body[k] === "string") {
+      try {
+        body[k] = JSON.parse(body[k]);
+      } catch {
+        /* leave as-is; zod will reject with a clear message */
+      }
+    }
+  }
+  return body;
+}
+
 export const raiseComplaint = asyncHandler(async (req, res) => {
-  const parsed = raiseSchema.safeParse(req.body);
+  const parsed = raiseSchema.safeParse(parseJsonFields(req.body));
   if (!parsed.success) return fail(res, parsed.error.issues[0].message, 400);
+  const files = (req.files || []).map((f) => f.filename);
   const complaintId = await generateComplaintId();
   const complaint = await Complaint.create({
     complaintId,
@@ -162,8 +177,9 @@ export const raiseComplaint = asyncHandler(async (req, res) => {
     personalDetail: parsed.data.personalDetail || {},
     complaintData: parsed.data.complaintData,
     complaintStatus: "New",
-    logs: [{ label: LOG_LABELS.NEW, date: todayLabel(), note: "Complaint registered through public portal" }],
-    attachment: req.file ? req.file.filename : undefined,
+    logs: [{ label: LOG_LABELS.NEW, date: todayLabel(), note: "Complaint registered through public portal", attachments: files.length ? files : undefined }],
+    attachment: files[0],
+    attachments: files.length ? files : undefined,
   });
   ok(res, `Complaint is raised successfully. complaintId is ${complaintId}`, {
     complaintId,
@@ -192,9 +208,11 @@ export const getComplaintById = asyncHandler(async (req, res) => {
 
 /* -------------------------------- get file ------------------------------- */
 export const getFile = asyncHandler(async (req, res) => {
-  const { fileName } = req.query;
-  if (!fileName) return fail(res, "fileName is required", 400);
-  const safe = String(fileName).replace(/[^a-zA-Z0-9._-]/g, "");
+  // legacy callers used ?fileUrl=, the current UI uses ?fileName=
+  const { fileName, fileUrl } = req.query;
+  const requested = fileName || fileUrl;
+  if (!requested) return fail(res, "fileName is required", 400);
+  const safe = String(requested).replace(/[^a-zA-Z0-9._-]/g, "");
   const path = await import("node:path");
   const fs = await import("node:fs");
   const { env } = await import("../config/env.js");

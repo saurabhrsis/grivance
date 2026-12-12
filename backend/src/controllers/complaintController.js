@@ -138,20 +138,31 @@ export const getComplaintById = asyncHandler(async (req, res) => {
   ok(res, "Complaint details fetch successfully.", { complaint: { ...complaint, logs: (complaint.logs || []).slice().reverse() } });
 });
 
+/** files attached to an action (max 2) → stored names, appended to the log entry */
+function actionFiles(req) {
+  return (req.files || []).map((f) => f.filename);
+}
+
+function pushLog(complaint, entry, files) {
+  complaint.logs.push({ ...entry, attachments: files.length ? files : undefined });
+  if (files.length) complaint.attachments = [...(complaint.attachments || []), ...files];
+}
+
 export const assignComplaint = asyncHandler(async (req, res) => {
   const { complaintId, assignedTo, assignedToName, note } = req.body;
   const complaint = await Complaint.findOne({ complaintId: String(complaintId) });
   if (!complaint) return fail(res, "Complaint not available, Please check complaintId !");
+  const files = actionFiles(req);
   complaint.assignedTo = assignedTo;
   complaint.assignedToName = assignedToName;
   complaint.complaintStatus = "In Progress";
-  complaint.logs.push({
+  pushLog(complaint, {
     label: LOG_LABELS.ASSIGNED,
     date: todayLabel(),
-    note: note || `Assigned to ${assignedToName || assignedTo}`,
+    note: note || (assignedToName || assignedTo ? `Assigned to ${assignedToName || assignedTo}` : "Complaint moved to In Progress"),
     by: req.user?.name || "Office",
     action: "assign",
-  });
+  }, files);
   await complaint.save();
   await notify({ title: "Complaint assigned", body: `${complaint.complaintId} assigned to ${assignedToName || assignedTo}`, type: "assignment", complaintId: complaint.complaintId });
   ok(res, "Complaint assigned successfully", { complaint });
@@ -161,15 +172,16 @@ export const resolveComplaint = asyncHandler(async (req, res) => {
   const { complaintId, note, resolutionNote } = req.body;
   const complaint = await Complaint.findOne({ complaintId: String(complaintId) });
   if (!complaint) return fail(res, "Complaint not available, Please check complaintId !");
+  const files = actionFiles(req);
   complaint.complaintStatus = "Resolved";
   complaint.resolutionNote = resolutionNote || note || "";
-  complaint.logs.push({
+  pushLog(complaint, {
     label: LOG_LABELS.RESOLVED,
     date: todayLabel(),
     note: note || resolutionNote || "Complaint resolved",
     by: req.user?.name || "Office",
     action: "resolve",
-  });
+  }, files);
   await complaint.save();
   await notify({ title: "Complaint resolved", body: `${complaint.complaintId} has been resolved`, type: "resolution", complaintId: complaint.complaintId });
   ok(res, "Complaint resolved successfully", { complaint });
@@ -179,15 +191,16 @@ export const reOpenComplaint = asyncHandler(async (req, res) => {
   const { complaintId, note } = req.body;
   const complaint = await Complaint.findOne({ complaintId: String(complaintId) });
   if (!complaint) return fail(res, "Complaint not available, Please check complaintId !");
+  const files = actionFiles(req);
   complaint.complaintStatus = "Re-opened";
   complaint.escalated = false;
-  complaint.logs.push({
+  pushLog(complaint, {
     label: LOG_LABELS.REOPEN,
     date: todayLabel(),
     note: note || "Complaint reopened by citizen feedback",
     by: req.user?.name || "Citizen",
     action: "reopen",
-  });
+  }, files);
   await complaint.save();
   await notify({ title: "Complaint reopened", body: `${complaint.complaintId} was reopened`, type: "reopen", complaintId: complaint.complaintId });
   ok(res, "Complaint re-open successfully", { complaint });
@@ -197,14 +210,15 @@ export const rejectComplaint = asyncHandler(async (req, res) => {
   const { complaintId, note } = req.body;
   const complaint = await Complaint.findOne({ complaintId: String(complaintId) });
   if (!complaint) return fail(res, "Complaint not available, Please check complaintId !");
+  const files = actionFiles(req);
   complaint.complaintStatus = "Rejected";
-  complaint.logs.push({
+  pushLog(complaint, {
     label: LOG_LABELS.REJECTED,
     date: todayLabel(),
     note: note || "Complaint rejected",
     by: req.user?.name || "Office",
     action: "reject",
-  });
+  }, files);
   await complaint.save();
   ok(res, "Complaint rejected successfully", { complaint });
 });
@@ -213,17 +227,18 @@ export const closeComplaint = asyncHandler(async (req, res) => {
   const { complaintId, note, rating, feedback } = req.body;
   const complaint = await Complaint.findOne({ complaintId: String(complaintId) });
   if (!complaint) return fail(res, "Complaint not available, Please check complaintId !");
+  const files = actionFiles(req);
   complaint.complaintStatus = "Closed";
   complaint.closedAt = new Date();
   if (rating) complaint.rating = Number(rating);
   if (feedback) complaint.feedback = feedback;
-  complaint.logs.push({
+  pushLog(complaint, {
     label: LOG_LABELS.CLOSED,
     date: todayLabel(),
     note: note || "Complaint closed",
     by: req.user?.name || "Office",
     action: "close",
-  });
+  }, files);
   await complaint.save();
   ok(res, "Complaint closed successfully", { complaint });
 });
