@@ -2,23 +2,22 @@ import mongoose from "mongoose";
 import { env } from "./env.js";
 
 mongoose.set("strictQuery", true);
-// legacy docs were written by the raw driver: allow reading them as-is
-mongoose.set("sanitizeFilter", true);
-mongoose.set("autoIndex", !false);
+// NOTE: mongoose's own sanitizeFilter is intentionally NOT enabled: it rewrites
+// legitimate operator queries ({$gte: date} etc.) and breaks them. Injection
+// defence happens in the sanitizeNoSql middleware on actual user input.
+mongoose.set("autoIndex", true);
 
-export async function connectDB() {
-  const uri = env.MONGO_URI.endsWith("/")
-    ? `${env.MONGO_URI}${env.MONGO_DB}`
-    : `${env.MONGO_URI}/${env.MONGO_DB}`;
-  await mongoose.connect(uri, {
+export async function connectDB(uri = env.MONGO_URI) {
+  const full = uri.endsWith("/") ? `${uri}${env.MONGO_DB}` : `${uri}/${env.MONGO_DB}`;
+  await mongoose.connect(full, {
     serverSelectionTimeoutMS: 8000,
     autoIndex: true,
   });
-  console.log(`✅ MongoDB connected: ${mongoose.connection.name}`);
+  console.info(`✅ MongoDB connected: ${mongoose.connection.name}`);
   return mongoose.connection;
 }
 
 export async function disconnectDB() {
   await mongoose.disconnect();
-  console.log("MongoDB disconnected");
+  console.info("MongoDB disconnected");
 }

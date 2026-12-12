@@ -441,7 +441,7 @@ export default function RaiseComplaint() {
                 <div className="rounded-xl border border-ink-100 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">{t("raise.timelineT")}</p>
                   <p className="mt-1.5 text-sm text-ink-600">
-                    <b>{form.priority === "High" ? 7 : 14} {t("raise.days")}</b> {t("raise.timelineD")}
+                    <b>{form.priority === "High" ? 7 : 30} {t("raise.days")}</b> {t("raise.timelineD")}
                   </p>
                 </div>
               </div>

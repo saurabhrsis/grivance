@@ -4,8 +4,10 @@ import cors from "cors";
 import hpp from "hpp";
 import compression from "compression";
 import cookieParser from "cookie-parser";
+import swaggerUi from "swagger-ui-express";
 import { env } from "./config/env.js";
 import router from "./routes/index.js";
+import { openApiSpec } from "./docs/openapi.js";
 import { sanitizeNoSql, globalLimiter } from "./middleware/security.js";
 import { notFound, errorHandler } from "./middleware/validate.js";
 
@@ -39,6 +41,18 @@ app.use(sanitizeNoSql);
 
 /* ------------------------------ app routes ------------------------------ */
 app.get("/", (_req, res) => res.json("Vande Mataram Live"));
+
+// Swagger/OpenAPI documentation
+app.get("/api-docs.json", (_req, res) => res.json(openApiSpec));
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(openApiSpec, {
+    customSiteTitle: "Vande Mataram Grievance API",
+    swaggerOptions: { persistAuthorization: true, docExpansion: "list", tagsSorter: "alpha" },
+  })
+);
+
 app.use("/", router);
 
 /* ------------------------------ error paths ----------------------------- */

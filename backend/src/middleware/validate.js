@@ -51,9 +51,15 @@ export function notFound(req, res) {
 export function errorHandler(err, req, res, next) {
   if (err?.code === "LIMIT_FILE_SIZE") return fail(res, "File to large");
   if (err?.code === "ONLY_PDF_ARE_ALLOWED") return fail(res, "Only image and pdf are allowed");
+  if (/initial connection|bufferCommands/.test(err?.message || "")) {
+    return fail(res, "Service temporarily unavailable: database offline", 503);
+  }
   if (err?.name === "ValidationError") return fail(res, err.message);
   if (err?.code === 11000) return fail(res, "Duplicate value: " + Object.keys(err.keyPattern || {}).join(", "));
-  if (err?.name === "CastError") return fail(res, "Invalid identifier format");
+  if (err?.name === "CastError") {
+    console.error("[cast]", err.message);
+    return fail(res, "Invalid identifier format");
+  }
   console.error("[error]", err);
   return fail(res, isProd ? "Internal server error" : err.message, err.status || 500);
 }

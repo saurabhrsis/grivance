@@ -11,7 +11,7 @@
  *    (VITE_USE_MOCK_FALLBACK=true): the portal never breaks in demo mode
  */
 
-const BASE_URL = (import.meta.env?.VITE_API_BASE_URL || "http://localhost:3013").replace(/\/+$/, "");
+const BASE_URL = (import.meta.env?.VITE_API_BASE_URL || "").replace(/\/+$/, "");
 const TIMEOUT = Number(import.meta.env?.VITE_API_TIMEOUT || 15000);
 const AUTH_COOKIE = import.meta.env?.VITE_AUTH_COOKIE || "vandeMataramToken";
 const MOCK_FALLBACK = String(import.meta.env?.VITE_USE_MOCK_FALLBACK ?? "true") !== "false";

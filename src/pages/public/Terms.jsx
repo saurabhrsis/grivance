@@ -27,7 +27,7 @@ export default function Terms() {
       </Clause>
       <Clause n="4" title="Service timelines">
         <p>
-          Every complaint is assigned a service-level timeline of 7 to 21 days depending on the category.
+          Every complaint is assigned a service-level timeline and is resolved within 30 days. Complaints where action stalls are automatically escalated.
           Timelines exclude days when site inspection depends on weather or third-party records. Time-barred
           complaints are escalated to the District Grievance Redressal Committee.
         </p>

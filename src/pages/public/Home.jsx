@@ -3,8 +3,10 @@ import { Link } from "react-router";
 import {
   FilePlus2, SearchCheck, Building2, PhoneCall, ArrowRight, ShieldCheck,
   Clock, TrendingUp, Users, MapPin, Star, ChevronRight, ChevronLeft,
+  ClipboardCheck, Route, ShieldAlert, BadgeCheck,
 } from "lucide-react";
-import { district, adminTeam, howItWorks, categories, faqs } from "../../data/district";
+import { district, adminTeam, categories } from "../../data/district";
+import { faqs as i18nFaqs } from "../../data/i18n";
 import { counts } from "../../data/store";
 import { departments } from "../../data/mock";
 import { publicApi } from "../../services/publicApi";
@@ -30,19 +32,19 @@ const heroSlides = (t) => [
   },
   {
     img: "/images/hero-konkan-coast.jpg",
-    kicker: "Ganpatipule · Jaigad · Marleshwar",
-    h1a: "Forts, beaches and",
-    h1b: "living heritage",
-    h1c: "of the Konkan.",
-    sub: "From the Swayambhu Ganpati temple at Ganpatipule and the ramparts of Ratnadurg to the cave shrine of Marleshwar, Ratnagiri's coastline is a journey through nature and history.",
+    kicker: t("hero.s2.kicker"),
+    h1a: t("hero.s2.h1a"),
+    h1b: t("hero.s2.h1b"),
+    h1c: t("hero.s2.h1c"),
+    sub: t("hero.s2.sub"),
   },
   {
     img: "/images/hero-mango-orchard.jpg",
-    kicker: "Hapus mango · Cashew · Kokum",
-    h1a: "The land of Alphonso.",
-    h1b: "Agriculture & trade",
-    h1c: "famous across India.",
-    sub: "Ratnagiri's Alphonso mangoes, cashews and kokum are celebrated far and wide. The district administration keeps rural services, irrigation and farmer support responsive and transparent.",
+    kicker: t("hero.s3.kicker"),
+    h1a: t("hero.s3.h1a"),
+    h1b: t("hero.s3.h1b"),
+    h1c: t("hero.s3.h1c"),
+    sub: t("hero.s3.sub"),
   },
 ];
 
@@ -115,7 +117,13 @@ function Hero() {
               {s.h1c}
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-royal-100/90">{s.sub}</p>
+            <p className="mt-4 text-xl font-bold tracking-tight sm:text-2xl">
+              <span className="bg-linear-to-r from-flame-300 to-royal-200 bg-clip-text text-transparent">
+                {t("tagline")}
+              </span>
+            </p>
+
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-royal-100/90">{s.sub}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link to="/raise-complaint" className="btn-accent px-7 py-3.5 text-base">
@@ -281,16 +289,18 @@ function Counters() {
 }
 
 function HowItWorks() {
+  const { t } = usePreferences();
+  const steps = [1, 2, 3, 4].map((n) => ({ step: n, title: t(`how.s${n}.t`), text: t(`how.s${n}.d`) }));
   return (
     <section className="bg-linear-to-b from-card to-royal-50/60 py-20">
       <div className="container-x">
         <SectionHeading
-          kicker="How it works"
-          title="Four simple steps to resolution"
-          subtitle="Every complaint follows a transparent, time-bound workflow: from registration to citizen-verified closure."
+          kicker={t("how.kicker")}
+          title={t("how.title")}
+          subtitle={t("how.sub")}
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {howItWorks.map((s, i) => (
+          {steps.map((s, i) => (
             <div key={s.step} className="relative card p-7 transition-all hover:-translate-y-1 hover:shadow-lift">
               <div className="absolute -top-4 left-7 flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-royal-500 to-royal-700 text-sm font-bold text-white shadow-soft">
                 {s.step}
@@ -303,6 +313,54 @@ function HowItWorks() {
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function SlaProcess() {
+  const { t } = usePreferences();
+  const steps = [1, 2, 3, 4].map((n) => ({
+    day: t(`sla30.s${n}.day`),
+    title: t(`sla30.s${n}.t`),
+    text: t(`sla30.s${n}.d`),
+  }));
+  const icons = [ClipboardCheck, Route, ShieldAlert, BadgeCheck];
+  return (
+    <section className="relative overflow-hidden bg-linear-to-br from-royal-600 via-royal-500 to-royal-700 py-20 text-white">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.16),transparent_55%)]" />
+      <div className="container-x relative">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-royal-100">
+            <Clock size={13} className="text-flame-300" /> {t("sla30.kicker")}
+          </span>
+          <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">{t("sla30.title")}</h2>
+          <p className="mt-4 text-lg leading-relaxed text-royal-100/90">{t("sla30.sub")}</p>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => {
+            const Icon = icons[i];
+            return (
+              <div key={s.day} className="rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur transition-all hover:-translate-y-1 hover:bg-white/15">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white">
+                    <Icon size={20} />
+                  </span>
+                  <span className="rounded-full bg-flame-400 px-3 py-1 text-xs font-bold text-white">{s.day}</span>
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-white">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-royal-100/85">{s.text}</p>
+              </div>
+            );
+          })}
+        </div>
+
+        <p className="mt-12 text-center text-xl font-bold tracking-tight sm:text-2xl">
+          <span className="bg-linear-to-r from-flame-300 via-white to-flame-300 bg-clip-text text-transparent">
+            {t("tagline")}
+          </span>
+        </p>
       </div>
     </section>
   );
@@ -390,18 +448,20 @@ function Administration() {
 }
 
 function FaqPreview() {
+  const { t, lang } = usePreferences();
+  const list = (i18nFaqs[lang] || i18nFaqs.en).slice(0, 4);
   return (
     <section className="container-x py-20">
       <div className="grid gap-12 lg:grid-cols-2">
         <div>
           <SectionHeading
             center={false}
-            kicker="Support"
-            title="Questions? We have answers."
-            subtitle="Everything you need to know about filing, tracking and resolving a grievance on the portal."
+            kicker={t("faq.kicker")}
+            title={t("faq.h1")}
+            subtitle={t("faq.sub")}
           />
           <div className="mt-8 space-y-3">
-            {faqs.slice(0, 4).map((f) => (
+            {list.map((f) => (
               <details key={f.q} className="card group p-5 transition-shadow hover:shadow-card">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink-800">
                   {f.q}
@@ -412,7 +472,7 @@ function FaqPreview() {
             ))}
           </div>
           <Link to="/faq" className="btn-primary mt-6">
-            Browse all FAQs <ArrowRight size={16} />
+            {t("faq.browseAll")} <ArrowRight size={16} />
           </Link>
         </div>
 
@@ -424,10 +484,9 @@ function FaqPreview() {
               {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={16} fill="currentColor" />)}
             </div>
             <p className="mt-3 text-lg font-semibold leading-relaxed text-white">
-              “Filed a water supply complaint at 10 AM: the junior engineer inspected the site the next morning.
-              This is the Ratnagiri we want.”
+              “{t("home.quote")}”
             </p>
-            <p className="mt-2 text-sm text-royal-200">Citizen feedback, Chiplun taluka</p>
+            <p className="mt-2 text-sm text-royal-200">{t("home.quoteBy")}</p>
           </div>
         </div>
       </div>
@@ -473,6 +532,7 @@ export default function Home() {
       <Reveal>
         <HowItWorks />
       </Reveal>
+      <SlaProcess />
       <Reveal>
         <DepartmentsStrip />
       </Reveal>

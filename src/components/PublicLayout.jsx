@@ -229,6 +229,11 @@ export default function PublicLayout() {
         <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo light />
+            <p className="mt-3 text-base font-bold">
+              <span className="bg-linear-to-r from-royal-300 to-flame-300 bg-clip-text text-transparent">
+                {t("tagline")}
+              </span>
+            </p>
             <p className="mt-4 text-sm leading-relaxed text-white/70">{t("footer.about")}</p>
             <p className="mt-4 text-xs text-white/50">{district.collectorate}</p>
             <img

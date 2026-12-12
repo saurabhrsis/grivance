@@ -263,7 +263,7 @@ export const complaints = [
     status: T.IN_PROGRESS,
     priority: "Medium",
     createdAt: "2026-11-12",
-    slaDays: 21,
+    slaDays: 30,
     daysElapsed: 29,
     description: "Application for 7-12 extract of Gat No. 142 was submitted at Lanja taluka office three months back. Multiple follow-ups have not helped.",
     timeline: [
@@ -285,7 +285,7 @@ export const complaints = [
     status: T.RESOLVED,
     priority: "Low",
     createdAt: "2026-11-05",
-    slaDays: 21,
+    slaDays: 30,
     daysElapsed: 16,
     description: "Two scheduled trips on the Chiplun–Dapoli route were cancelled regularly for the last month, affecting students and daily wage workers.",
     timeline: [
@@ -307,7 +307,7 @@ export const complaints = [
     status: T.IN_PROGRESS,
     priority: "Medium",
     createdAt: "2026-11-02",
-    slaDays: 21,
+    slaDays: 30,
     daysElapsed: 39,
     description: "The Anganwadi centre building at Kondye has a leaking roof and unsafe walls. 32 children attend the centre daily during monsoon.",
     timeline: [
@@ -351,7 +351,7 @@ export const complaints = [
     status: T.CLOSED,
     priority: "Low",
     createdAt: "2026-10-20",
-    slaDays: 21,
+    slaDays: 30,
     daysElapsed: 18,
     description: "Post-matric scholarship amount for the academic year 2025-26 has not been credited even though the application shows approved on the MahaDBT portal.",
     timeline: [
@@ -374,7 +374,7 @@ export const complaints = [
     status: T.REJECTED,
     priority: "Low",
     createdAt: "2026-10-14",
-    slaDays: 21,
+    slaDays: 30,
     daysElapsed: 4,
     description: "Query about PMFBY mango crop insurance claim status. The same query is already registered under complaint RNG-2026-0091.",
     timeline: [
@@ -418,7 +418,7 @@ export const complaints = [
     status: T.CLOSED,
     priority: "Medium",
     createdAt: "2026-09-30",
-    slaDays: 21,
+    slaDays: 30,
     daysElapsed: 20,
     description: "Sanctioned old-age pension has not been credited for July and August months. Bank account and Aadhaar are already seeded.",
     timeline: [

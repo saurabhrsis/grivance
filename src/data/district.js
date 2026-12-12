@@ -108,7 +108,7 @@ export const faqs = [
   },
   {
     q: "How long does it take to resolve a complaint?",
-    a: "Every complaint is assigned to the concerned department with a service-level timeline of 7 to 21 days depending on the category. Time-barred complaints are automatically escalated to the District Collector.",
+    a: "Every complaint is assigned to the concerned department and resolved within 30 days, the district's committed resolution timeline. Complaints where action stalls are automatically escalated to the District Collector.",
   },
   {
     q: "Can I file a complaint on behalf of someone else?",

@@ -10,8 +10,9 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "seed": "node src/seed/seed.js",
-    "check": "node --check src/server.js && node --check src/app.js"
+    "seed": "node seed/seed.js",
+    "check": "node --check src/server.js && node --check src/app.js",
+    "check:routes": "node scripts/route-check.mjs"
   },
   "license": "ISC",
   "dependencies": {
@@ -29,6 +30,7 @@
     "mongoose": "^8.16.0",
     "multer": "^2.0.1",
     "node-cron": "^4.2.0",
+    "swagger-ui-express": "^5.0.1",
     "zod": "^3.25.0"
   }
 }

@@ -6,7 +6,11 @@ from traditional government-software look-and-feel.
 
 > 🖥️ **Backend included** (`backend/`): the legacy Vande Mataram Node/MongoDB backend, converted to a
 > modern **Mongoose schema + indexing** architecture (Express 5, Zod, helmet, rate limiting) with the
-> **exact same API endpoints and response contract**. See [backend/README.md](backend/README.md).
+> **exact same API endpoints and response contract**. Interactive **Swagger API docs** are served at
+> `/api-docs`. See [backend/README.md](backend/README.md).
+
+> ⏱️ **Our promise:** every complaint is resolved within **30 days**. Portal tagline:
+> *"तुमची तक्रार, ३० दिवसांत निराकरण."* (Your grievance, resolved in 30 days.)
 
 > 🎨 Design system: vivid **royal blue** (#4c63f5) + **flame orange** (#f96007) + gold accents, soft
 > cards, glass headers, Inter typography. A clean, contemporary SaaS-style experience with no dull

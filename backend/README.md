@@ -31,6 +31,14 @@ npm start                   # http://localhost:3013
 
 Root `GET /` answers `"Vande Mataram Live"` exactly like the legacy service.
 
+## API documentation (Swagger / OpenAPI)
+
+Interactive Swagger UI is served at **`/api-docs`** (raw spec at `/api-docs.json`),
+documenting all 101 mounted endpoints across the 8 groups with request/response
+schemas, the legacy response envelope and JWT/cookie auth. In development the
+Vite dev server proxies `/api-docs` too, so the docs are reachable from the
+frontend origin on :5173 as well.
+
 ## Endpoints (identical to legacy)
 
 Mounts: `/user`, `/department`, `/sub-department`, `/post-department`,
