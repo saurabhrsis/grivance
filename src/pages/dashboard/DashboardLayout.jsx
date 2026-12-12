@@ -9,6 +9,7 @@ import { list } from "../../data/store";
 import { district } from "../../data/district";
 import { PreferenceControls } from "../../components/PublicLayout";
 import { Avatar } from "../../components/ui";
+import InstallAppButton from "../../components/InstallAppButton";
 import { clsx as cx } from "../../lib/cn";
 
 const menus = {
@@ -222,6 +223,7 @@ export default function DashboardLayout() {
             </div>
 
             <div className="ml-auto flex items-center gap-2.5">
+              <InstallAppButton variant="header" />
               <PreferenceControls compact />
               <Link to="/dashboard/notifications" className="relative rounded-xl border border-ink-200 bg-card p-2.5 text-ink-600 transition-colors hover:border-royal-300 hover:text-royal-600">
                 <Bell size={18} />

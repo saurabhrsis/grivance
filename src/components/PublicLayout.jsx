@@ -4,6 +4,7 @@ import { Sun, Moon, Minus, Plus, Type, Globe, MapPin, Phone, Mail } from "lucide
 import { district, importantLinks } from "../data/district";
 import { usePreferences } from "../context/PreferencesContext";
 import { clsx } from "../lib/cn";
+import InstallAppButton from "./InstallAppButton";
 
 function RatnagiriLogo({ size = "md" }) {
   const box = size === "sm" ? "h-10" : "h-11";
@@ -324,6 +325,7 @@ export default function PublicLayout() {
               <NavLink to="/faq" className="hover:text-white">
                 {t("footer.help")}
               </NavLink>
+              <InstallAppButton variant="footer" label={t("pwa.install")} />
             </div>
           </div>
         </div>
