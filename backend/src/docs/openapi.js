@@ -393,7 +393,7 @@ export const openApiSpec = {
     title: "Vande Mataram Grievance API",
     version: "2.0.0",
     description: [
-      "Ratnagiri district Public Grievance Redressal API (Mongoose edition).",
+      "Jalgaon district Public Grievance Redressal API (Mongoose edition).",
       "",
       "**Response envelope** (legacy compatible): every JSON response is `{ status: \"SUCCESS\" | \"FAILED\", message, ... }`.",
       "Business failures are answered with **HTTP 200 + status: FAILED** (legacy quirk preserved for frontend compatibility).",

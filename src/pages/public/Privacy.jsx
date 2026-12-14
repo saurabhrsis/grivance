@@ -41,7 +41,7 @@ export default function Privacy() {
         <p>
           You may request correction of your contact details, or withdrawal of a complaint, by writing to the
           grievance cell with your complaint ID. For questions about this policy contact{" "}
-          <b>grievance.ratnagiri@maharashtra.gov.in</b>.
+          <b>collector.jalgaon@maharashtra.gov.in</b>.
         </p>
       </Clause>
     </LegalLayout>

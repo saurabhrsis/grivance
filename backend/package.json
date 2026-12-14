@@ -1,7 +1,7 @@
 {
   "name": "jan-samadhan-backend",
   "version": "2.0.0",
-  "description": "Ratnagiri District Public Grievance Redressal System API (modern rewrite of Vande-Matram backend: Express 5 + Mongoose 8, indexed schemas, security hardening). Endpoint contract is 100% compatible with the legacy API.",
+  "description": "Jalgaon District Public Grievance Redressal System API (modern rewrite of Vande-Matram backend: Express 5 + Mongoose 8, indexed schemas, security hardening). Endpoint contract is 100% compatible with the legacy API.",
   "type": "module",
   "main": "src/server.js",
   "engines": {

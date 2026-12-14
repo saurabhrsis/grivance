@@ -183,7 +183,7 @@ export default function RaiseComplaint() {
       } else {
         res = await publicApi.raiseComplaint(false, payload);
       }
-      setComplaintId(res?.data?.complaintId || "RNG-2026-XXXX");
+      setComplaintId(res?.data?.complaintId || "JLG-2026-XXXX");
       setStep(2);
       window.scrollTo({ top: 0, behavior: "instant" });
     } catch (err) {

@@ -99,7 +99,7 @@ export const publicApi = {
           category: cd.complaintType || "Other",
           department: cd.departmentName || "Revenue & Disaster Management",
           subDepartment: cd.subDepartmentName || "",
-          taluka: cd.panchayatSamiti || pd.taluka || "Ratnagiri",
+          taluka: cd.panchayatSamiti || pd.taluka || "Jalgaon",
           village: cd.city || cd.gramPanchayat || pd.village || "",
           applicant: pd.applicantName || pd.name || "Citizen",
           mobile: f.mobileNumber || pd.mobileNumber || "",

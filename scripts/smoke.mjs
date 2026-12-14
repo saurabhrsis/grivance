@@ -8,15 +8,15 @@ import { MemoryRouter } from "react-router";
 const storage = new Map();
 // seed a signed-in admin so dashboard routes render their real panels
 storage.set(
-  "rng-grievance-auth",
+  "jlg-grievance-auth",
   JSON.stringify({
     id: "A01",
     username: "admin",
     role: "Admin",
-    name: "Smt. A. R. Deshmukh",
+    name: "Shri. Rohan Ghuge",
     designation: "District Collector",
-    department: "Collectorate, Ratnagiri",
-    email: "collector.ratnagiri@example.gov.in",
+    department: "Collector Office, Jalgaon",
+    email: "collector.jalgaon@example.gov.in",
   })
 );
 globalThis.localStorage = {

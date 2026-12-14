@@ -7,7 +7,7 @@ import { usePreferences } from "../../context/PreferencesContext";
 const talukaOffices = talukas.map((t) => ({
   taluka: t,
   office: `Office of the Tahsildar, ${t}`,
-  phone: `02352-2${Math.floor(1000 + Math.random() * 8999)}`,
+  phone: `0257-222${Math.floor(100 + Math.random() * 899)}`,
 }));
 
 const faqContact = [
@@ -54,7 +54,7 @@ export default function Contact() {
           {[
             { icon: Phone, title: t("contact.helpline"), lines: [district.helpline, "Mon–Sat · 8 AM to 8 PM"], href: `tel:${district.helpline}` },
             { icon: Mail, title: t("contact.email"), lines: [district.email, "Reply within 1 working day"], href: `mailto:${district.email}` },
-            { icon: MapPin, title: t("contact.office"), lines: ["Collectorate, Ratnagiri – 415612", district.name + ", Maharashtra"] },
+            { icon: MapPin, title: t("contact.office"), lines: ["Collector Office, Jalgaon – 425001", district.name + ", Maharashtra"] },
             { icon: Clock, title: t("contact.hours"), lines: [t("contact.hoursVal")] },
           ].map((c) => (
             <div key={c.title} className="card p-6">

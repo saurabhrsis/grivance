@@ -1,9 +1,9 @@
 {
-  "name": "ratnagiri-grievance-portal",
+  "name": "jalgaon-grievance-portal",
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Ratnagiri District Public Grievance Redressal System - modern frontend",
+  "description": "Jalgaon District Public Grievance Redressal System - modern frontend",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },

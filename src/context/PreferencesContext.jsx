@@ -8,9 +8,9 @@ export { languages };
  * persisted to localStorage, applied to <html> (theme class + root font-size).
  */
 
-const LANG_KEY = "rng-lang";
-const THEME_KEY = "rng-theme";
-const FONT_KEY = "rng-font-scale";
+const LANG_KEY = "jlg-lang";
+const THEME_KEY = "jlg-theme";
+const FONT_KEY = "jlg-font-scale";
 
 const FONT_SIZES = { sm: "14px", md: "16px", lg: "18px" };
 

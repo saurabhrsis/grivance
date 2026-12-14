@@ -33,10 +33,10 @@ export function complaintListFilter({
   return filter;
 }
 
-/** legacy-style complaint id: RNG-YYYY-##### */
+/** legacy-style complaint id: JLG-YYYY-##### */
 export async function generateComplaintId() {
   const seq = await nextSequence(`complaint-${new Date().getFullYear()}`);
-  return `RNG-${new Date().getFullYear()}-${String(seq).padStart(4, "0")}`;
+  return `JLG-${new Date().getFullYear()}-${String(seq).padStart(4, "0")}`;
 }
 
 export const LOG_LABELS = {

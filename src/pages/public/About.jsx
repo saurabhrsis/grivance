@@ -18,12 +18,12 @@ const factIcons = [Ruler, Landmark, MapPin, Waves, Users, Anchor];
 export default function About() {
   const { t, lang } = usePreferences();
   const facts = [
-    { value: "8,208 km²", label: t("about.f1") },
-    { value: "Ratnagiri", label: t("about.f2") },
-    { value: "9", label: t("about.f3") },
-    { value: "220 km", label: t("about.f4") },
-    { value: "1.6 million+", label: t("about.f5") },
-    { value: "Konkan", label: t("about.f6") },
+    { value: "11,765 km²", label: t("about.f1") },
+    { value: "Jalgaon", label: t("about.f2") },
+    { value: "15", label: t("about.f3") },
+    { value: "Tapi & Girna", label: t("about.f4") },
+    { value: "4.2 million+", label: t("about.f5") },
+    { value: "Nashik", label: t("about.f6") },
   ];
   const famousList = famous[lang] || famous.en;
   const placesList = places[lang] || places.en;
@@ -92,7 +92,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Know Ratnagiri */}
+      {/* Know Jalgaon */}
       <section className="container-x py-16">
         <div className="grid items-start gap-12 lg:grid-cols-[1.15fr_.85fr]">
           <div>
@@ -176,7 +176,7 @@ export default function About() {
                 ))}
               </div>
             </div>
-            <img src="/images/hero-konkan-coast.jpg" alt="Ratnagiri coastline" className="h-full min-h-[300px] w-full object-cover sm:min-h-[340px]" />
+            <img src="/images/jalgaon-hero-1.jpg" alt="Jalgaon banana farms" className="h-full min-h-[300px] w-full object-cover sm:min-h-[340px]" />
           </div>
         </div>
       </section>

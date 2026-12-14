@@ -27,7 +27,7 @@ export function getToken() {
     if (match) return decodeURIComponent(match.split("=")[1]);
   }
   try {
-    return localStorage.getItem("rng-auth-token");
+    return localStorage.getItem("jlg-auth-token");
   } catch {
     return null;
   }
@@ -35,7 +35,7 @@ export function getToken() {
 
 export function setToken(token) {
   try {
-    localStorage.setItem("rng-auth-token", token);
+    localStorage.setItem("jlg-auth-token", token);
   } catch {
     /* ignore */
   }
@@ -47,7 +47,7 @@ export function setToken(token) {
 
 export function clearToken() {
   try {
-    localStorage.removeItem("rng-auth-token");
+    localStorage.removeItem("jlg-auth-token");
   } catch {
     /* ignore */
   }

@@ -61,7 +61,7 @@ See `src/routes/index.js` for the full endpoint-to-controller mapping
 - `Notification` (`notification`) — `read + time`, `complaintId`.
 - `Otp` (`otp`) — TTL index auto-expires records; per-mobile daily attempt cap.
 - `WebsiteVisitor` (`websiteVisitor`), `Counter` (`idSequence`) — atomic
-  `$inc` sequences for complaint ids (`RNG-YYYY-####`).
+  `$inc` sequences for complaint ids (`JLG-YYYY-####`).
 
 Legacy collection names are preserved so existing data keeps working.
 

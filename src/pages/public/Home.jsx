@@ -23,7 +23,7 @@ const counterTone = {
 
 const heroSlides = (t) => [
   {
-    img: "/images/hero-ratnagiri.jpg",
+    img: "/images/jalgaon-hero-1.jpg",
     kicker: t("hero.tag"),
     h1a: t("hero.h1a"),
     h1b: t("hero.h1b"),
@@ -31,7 +31,7 @@ const heroSlides = (t) => [
     sub: t("hero.sub"),
   },
   {
-    img: "/images/hero-konkan-coast.jpg",
+    img: "/images/jalgaon-hero-2.jpg",
     kicker: t("hero.s2.kicker"),
     h1a: t("hero.s2.h1a"),
     h1b: t("hero.s2.h1b"),
@@ -39,7 +39,7 @@ const heroSlides = (t) => [
     sub: t("hero.s2.sub"),
   },
   {
-    img: "/images/hero-mango-orchard.jpg",
+    img: "/images/jalgaon-hero-3.jpg",
     kicker: t("hero.s3.kicker"),
     h1a: t("hero.s3.h1a"),
     h1b: t("hero.s3.h1b"),
@@ -425,7 +425,7 @@ function Administration() {
         <SectionHeading
           light
           kicker="District administration"
-          title="Led by the Collector, Ratnagiri"
+          title="Led by the Collector, Jalgaon"
           subtitle="The District Grievance Redressal Committee reviews escalated and time-barred complaints every week."
         />
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -477,7 +477,7 @@ function FaqPreview() {
         </div>
 
         <div className="relative overflow-hidden rounded-3xl">
-          <img src="/images/coast-cta.jpg" alt="Konkan coast" className="h-full min-h-[420px] w-full object-cover" />
+          <img src="/images/jalgaon-cta.jpg" alt="Jalgaon farmland" className="h-full min-h-[420px] w-full object-cover" />
           <div className="absolute inset-0 bg-linear-to-t from-ink-950/85 via-ink-950/20 to-transparent" />
           <div className="absolute bottom-0 p-8">
             <div className="flex items-center gap-1 text-flame-300">
