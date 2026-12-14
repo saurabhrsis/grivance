@@ -60,11 +60,11 @@ export const dict = {
     "sla30.s4.t": "निराकरण व अभिप्राय",
     "sla30.s4.d": "सर्व तक्रारींचे निराकरण आणि नागरिकांचा अभिप्राय नोंदवला जातो.",
     "hero.served": "नागरिक लाभान्वित",
-    "hero.s2.kicker": "अजिंठा · पाटणादेवी · उनपदेव",
-    "hero.s2.h1a": "लेणी, दरे आणि",
+    "hero.s2.kicker": "पाटणादेवी · मनुदेवी · उनपदेव",
+    "hero.s2.h1a": "मंदिरे, धबधबे आणि",
     "hero.s2.h1b": "जीवंत वारसा",
     "hero.s2.h1c": "खानदेशाचे.",
-    "hero.s2.sub": "जागतिक वारसा अजिंठा लेणी, पाटणादेवीचे प्राचीन मंदिर आणि उनपदेवच्या गरम पाण्याचे झरे: जळगावचा प्रवास निसर्ग आणि इतिहासातून घेतलेला आहे.",
+    "hero.s2.sub": "पाटणादेवीचे प्राचीन मंदिर, मनुदेवीचे धबधबे आणि उनपदेवच्या गरम पाण्याचे झरे: जळगावचा प्रवास निसर्ग आणि भक्तीतून घेतलेला आहे.",
     "hero.s3.kicker": "केळी · कापूस · डाळी",
     "hero.s3.h1a": "केळीच्या भूमीचे.",
     "hero.s3.h1b": "शेती व व्यापार",
@@ -140,7 +140,7 @@ export const dict = {
     "about.know.p2":
       "जिल्हा 'भारताची केळी राजधानी' म्हणून ओळखला जातो: महाराष्ट्राच्या केळी उत्पादनातील मोठा वाटा जळगावमधून येतो. कापूस, डाळी, अंगठी, चहा आणि सोन्याचा व्यापारही येथील बाजारांमध्ये दिसतो. शेती आणि व्यापार यांनी ग्रामीण अर्थव्यवस्था टिकवलेली आहे.",
     "about.know.p3":
-      "इतिहास आणि भक्ती येथे जिवंत आहेत. अजिंठा लेणी हे युनेस्को जागतिक वारसा स्थळ जिल्ह्याजवळ आहे. संत मुक्ताबाई, चांगदेव महाराज आणि राणी अहिल्याबाई होलकरांच्या स्मृतीस्थळांमुळे खानदेशी वारसे जगभर ओळखले जाते. पाटणादेवी, उनपदेव आणि मनुदेवीसारख्या ठिकाणांना वर्षभर भाविकांचा मोठा ओघ असतो.",
+      "इतिहास आणि भक्ती येथे जिवंत आहेत. संत मुक्ताबाई, चांगदेव महाराज आणि राणी अहिल्याबाई होलकरांच्या स्मृतीस्थळांमुळे खानदेशी वारसे जगभर ओळखले जाते. पाटणादेवी, पद्मालय, उनपदेव आणि मनुदेवीसारख्या ठिकाणांना वर्षभर भाविकांचा मोठा ओघ असतो. जळगाव हे जवळच्या अजिंठा लेणींचे (छत्रपती संभाजीनगर जिल्ह्यात) प्रवेशद्वार देखील आहे.",
     "about.know.p4":
       "तापी ही दक्कनच्या पठारावरील अपवादात्मक पश्चिमवाहिनी नदी आहे; गिरणा, पूर्णा, बोरी आणि पंजहरा नद्या जिल्ह्याच्या शेती आणि गावांना पाण्याने सिंचित करतात. हातनूर धरण हे तापीवरील मोठे सिंचन बांध आहे.",
     "about.f1": "क्षेत्रफळ",
@@ -155,7 +155,7 @@ export const dict = {
     "about.places.title": "जिल्ह्यातील प्रसिद्ध ठिकाणे",
     "about.geo.title": "पंधरा तालुके, एक जोडलेला जिल्हा",
     "about.geo.text":
-      "उत्तरेतील सातपूडा टेकड्यांपासून ते दक्षिणेतील अजिंठा दरींपर्यंत: जळगावाचा प्रत्येक भाग एकाच पारदर्शक तक्रार प्रवाहाखाली येतो. तापी आणि गिरणा नद्या, केळीच्या बागा आणि कापूसचे शेत पंधरा तालुके एकत्र जोडतात.",
+      "उत्तरेतील सातपूडा टेकड्यांपासून ते दक्षिणेतील अजिंठा टेकड्यांपर्यंत: जळगावाचा प्रत्येक भाग एकाच पारदर्शक तक्रार प्रवाहाखाली येतो. तापी आणि गिरणा नद्या, केळीच्या बागा आणि कापूसचे शेत पंधरा तालुके एकत्र जोडतात.",
     "about.team.kicker": "नेतृत्व",
     "about.team.title": "जिल्हा तक्रार निवारण समिती",
     "about.btn.depts": "विभाग पहा",
@@ -278,7 +278,7 @@ export const dict = {
 
     "gal.kicker": "गॅलरी",
     "gal.h1": "जळगाव छायाचित्रे आणि व्हिडिओ",
-    "gal.sub": "केळीच्या बागा, लेणी, मंदिरे, धबधबे आणि निसर्गसौंदर्याचे छायाचित्रे पहा. छायाचित्रावर क्लिक करा आणि एकामागून एक पहा.",
+    "gal.sub": "केळीच्या बागा, मंदिरे, धबधबे, झरे आणि निसर्गसौंदर्याचे छायाचित्रे पहा. छायाचित्रावर क्लिक करा आणि एकामागून एक पहा.",
     "gal.images": "छायाचित्रे",
     "gal.videos": "व्हिडिओ",
     "gal.videoNote": "व्हिडिओ YouTube वर उघडतात",
@@ -296,11 +296,11 @@ export const dict = {
     "hero.s3.h1b": "कृषि और व्यापार",
     "hero.s3.h1a": "केले की भूमि।",
     "hero.s3.kicker": "केला · कपास · दालें",
-    "hero.s2.sub": "विश्व धरोहर अजंता गुफाएँ, पाटणादेवी का प्राचीन मंदिर और उनपदेव के गर्म पानी के झरने: जलगांव की यात्रा प्रकृति और इतिहास से होकर गुजरती है।",
+    "hero.s2.sub": "पाटणादेवी का प्राचीन मंदिर, मनुदेवी के झरने और उनपदेव के गर्म पानी के झरने: जलगांव की यात्रा प्रकृति और भक्ति से होकर गुजरती है।",
     "hero.s2.h1c": "खानदेश की।",
     "hero.s2.h1b": "जीवंत विरासत",
-    "hero.s2.h1a": "गुफाएँ, घाटियाँ और",
-    "hero.s2.kicker": "अजंता · पाटणादेवी · उनपदेव",
+    "hero.s2.h1a": "मंदिर, झरने और",
+    "hero.s2.kicker": "पाटणादेवी · मनुदेवी · उनपदेव",
     "top.gov": "महाराष्ट्र शासन",
     "top.division": "नासिक विभाग",
     "top.helpline": "हेल्पलाइन",
@@ -419,7 +419,7 @@ export const dict = {
     "about.know.p2":
       "जिले को 'भारत की केला राजधानी' कहा जाता है: महाराष्ट्र के केला उत्पादन का बड़ा हिस्सा जलगांव से आता है। कपास, दालें, मूँगफली, चाय और सोने का व्यापार यहाँ के बाज़ारों में दिखता है। खेती और व्यापार ने ग्रामीण अर्थव्यवस्था को संभाला है।",
     "about.know.p3":
-      "इतिहास और भक्ति यहाँ जीवित हैं। अजंता गुफाएँ जिले के पास यूनेस्को विश्व धरोहर स्थल हैं। संत मुक्ताबाई, चांगदेव महाराज और रानी अहिल्याबाई होलकर की स्मृति स्थलों से खानदेशी विरासत विश्व भर में पहचानी जाती है। पाटणादेवी, उनपदेव और मनुदेवी जैसे स्थलों पर साल भर श्रद्धालु आते हैं।",
+      "इतिहास और भक्ति यहाँ जीवित हैं। संत मुक्ताबाई, चांगदेव महाराज और रानी अहिल्याबाई होलकर की स्मृति स्थलों से खानदेशी विरासत विश्व भर में पहचानी जाती है। पाटणादेवी, पद्मालय, उनपदेव और मनुदेवी जैसे स्थलों पर साल भर श्रद्धालु आते हैं। जलगांव पास स्थित अजंता गुफाओं (छत्रपती संभाजीनगर जिला) का प्रवेश द्वार भी है।",
     "about.know.p4":
       "तापी दक्कन पठार की अपवादस्वरूप पश्चिमवाहिनी नदी है; गिरणा, पूर्णा, बोरी और पंजहरा नदियाँ जिले के खेतों और गाँवों को सिंचित करती हैं। हातनूर बांध तापी पर बड़ा सिंचाई बांध है।",
     "about.f1": "क्षेत्रफल",
@@ -434,7 +434,7 @@ export const dict = {
     "about.places.title": "जिले भर के प्रमुख स्थल",
     "about.geo.title": "पंद्रह तालुके, एक जुड़ा जिला",
     "about.geo.text":
-      "उत्तर की सातपुड़ा पहाड़ियों से लेकर दक्षिण की अजंता घाटियों तक: जिले का हर हिस्सा एक ही पारदर्शी शिकायत प्रवाह में आता है। तापी और गिरणा नदियाँ, केले के बाग और कपास के खेत पंद्रह तालुकों को जोड़ते हैं।",
+      "उत्तर की सातपुड़ा पहाड़ियों से लेकर दक्षिण की अजंता पहाड़ियों तक: जिले का हर हिस्सा एक ही पारदर्शी शिकायत प्रवाह में आता है। तापी और गिरणा नदियाँ, केले के बाग और कपास के खेत पंद्रह तालुकों को जोड़ते हैं।",
     "about.team.kicker": "नेतृत्व",
     "about.team.title": "जिला शिकायत निवारण समिति",
     "about.btn.depts": "विभाग देखें",
@@ -557,7 +557,7 @@ export const dict = {
 
     "gal.kicker": "गैलरी",
     "gal.h1": "जलगांव छायाचित्र और वीडियो",
-    "gal.sub": "केले के बाग, गुफाएँ, मंदिर, झरने और प्रकृति की सुंदरता के छायाचित्र देखें। तस्वीर पर क्लिक करें और एक के बाद एक देखें।",
+    "gal.sub": "केले के बाग, मंदिर, झरने और प्रकृति की सुंदरता के छायाचित्र देखें। तस्वीर पर क्लिक करें और एक के बाद एक देखें।",
     "gal.images": "छायाचित्र",
     "gal.videos": "वीडियो",
     "gal.videoNote": "वीडियो YouTube पर खुलते हैं",
@@ -618,11 +618,11 @@ export const dict = {
     "sla30.s4.t": "Resolution and feedback",
     "sla30.s4.d": "Every complaint is resolved and citizen feedback is recorded.",
     "hero.served": "citizens served",
-    "hero.s2.kicker": "Ajanta · Patnadevi · Unapdev",
-    "hero.s2.h1a": "Caves, gorges and",
+    "hero.s2.kicker": "Patnadevi · Manudevi · Unapdev",
+    "hero.s2.h1a": "Temples, falls and",
     "hero.s2.h1b": "living heritage",
     "hero.s2.h1c": "of Khandesh.",
-    "hero.s2.sub": "From the UNESCO World Heritage Ajanta Caves and the ancient shrine of Patnadevi to the hot springs of Unapdev: a journey through nature and history.",
+    "hero.s2.sub": "From the ancient shrine of Patnadevi and the Manudevi waterfalls to the hot springs of Unapdev: a journey through nature and devotion.",
     "hero.s3.kicker": "Banana · Cotton · Pulses",
     "hero.s3.h1a": "The banana land.",
     "hero.s3.h1b": "Farming and trade",
@@ -698,7 +698,7 @@ export const dict = {
     "about.know.p2":
       "The district is known as the 'Banana City of India': a large share of Maharashtra's banana production comes from Jalgaon. Cotton, pulses, groundnut, tea and gold trading thrive in its markets. Farming and commerce sustain the rural economy.",
     "about.know.p3":
-      "History and devotion live on here. The Ajanta Caves, a UNESCO World Heritage Site, lie close to the district. The legacies of Sant Muktabai, Changdev Maharaj and Rani Ahilyabai Holkar carry Khandeshi heritage across the world. Places like Patnadevi, Unapdev and Manudevi welcome devotees all year round.",
+      "History and devotion live on here. The legacies of Sant Muktabai, Changdev Maharaj and Rani Ahilyabai Holkar carry Khandeshi heritage across the world. Places like Patnadevi, Padmalaya, Unapdev and Manudevi welcome devotees all year round. Jalgaon also serves as the gateway to the nearby Ajanta Caves, located in Chhatrapati Sambhajinagar district.",
     "about.know.p4":
       "The Tapi is the Deccan Plateau's rare west-flowing river; the Girna, Purna, Bori and Panjhra irrigate the district's farms and villages. The Hatnur Dam is the great irrigation reservoir on the Tapi.",
     "about.f1": "Area",
@@ -713,7 +713,7 @@ export const dict = {
     "about.places.title": "Landmarks across the district",
     "about.geo.title": "Fifteen talukas, one connected district",
     "about.geo.text":
-      "From the Satpuda hills in the north to the Ajanta gorges in the south: every part of the district is covered by the same transparent grievance workflow. The Tapi and Girna rivers, banana plantations and cotton fields connect the fifteen talukas.",
+      "From the Satpuda hills in the north to the Ajanta hills in the south: every part of the district is covered by the same transparent grievance workflow. The Tapi and Girna rivers, banana plantations and cotton fields connect the fifteen talukas.",
     "about.team.kicker": "Leadership",
     "about.team.title": "District Grievance Redressal Committee",
     "about.btn.depts": "Explore Departments",
@@ -836,7 +836,7 @@ export const dict = {
 
     "gal.kicker": "Gallery",
     "gal.h1": "Jalgaon photos and videos",
-    "gal.sub": "Browse photos of banana farms, caves, temples, waterfalls and natural beauty. Click any photo and browse one after another.",
+    "gal.sub": "Browse photos of banana farms, temples, waterfalls, hot springs and natural beauty. Click any photo and browse one after another.",
     "gal.images": "Photos",
     "gal.videos": "Videos",
     "gal.videoNote": "Videos open on YouTube",
@@ -850,62 +850,62 @@ export const dict = {
 };
 
 const placeImgs = [
-  "/images/gallery/ajanta.jpg",
   "/images/gallery/patnadevi.jpg",
   "/images/gallery/unapdev.jpg",
   "/images/gallery/hatnur.jpg",
   "/images/gallery/muktabai.jpg",
   "/images/gallery/manudevi.jpg",
+  "/images/gallery/farkande.jpg",
+  "/images/gallery/padmalaya.jpg",
+  "/images/gallery/vyas-temple.jpg",
   "/images/gallery/jalgaon-city.jpg",
-  "/images/gallery/nmu.jpg",
   "/images/gallery/collectorate.jpg",
   "/images/gallery/railway.jpg",
   "/images/gallery/tapi.jpg",
-  "/images/gallery/ajanta-cliff.jpg",
 ];
 
 export const places = {
   mr: [
-    { name: "अजिंठा लेणी", text: "वाघोरा नदीच्या दरीत कोरलेल्या ३० बौद्ध लेणी; जगभर ओळखले जाणारे युनेस्को जागतिक वारसा स्थळ." },
     { name: "पाटणादेवी मंदिर", text: "चाळीसगाव जवळचे प्राचीन देवी मंदिर; निसर्गातील शक्तिपीठ आणि भाविकांचे प्रिय तीर्थ." },
     { name: "उनपदेव गरम पाण्याचे झरे", text: "चोपडा तालुक्यातील नैसर्गिक गरम पाण्याचे झरे; औषधी गुणधर्मांमुळे प्रसिद्ध." },
     { name: "हातनूर धरण", text: "तापी नदीवरील मोठे सिंचन बांध; पावसाळ्यात पाण्याचा विस्तार आणि दरवाजे उघडण्याचे दृश्य मनोहर." },
     { name: "संत मुक्ताबाई मंदिर", text: "मुक्ताईनगरातील संत मुक्ताबाईंचे स्मृतिस्थळ; खानदेशी भक्तीपरंपरेचे प्रमुख केंद्र." },
-    { name: "मनुदेवी धबधबा", text: "टेकड्यांतील दर्शनीय धबधबा आणि मनुदेवी मंदिर; पावसाळ्यात लोकप्रिय सहलस्थळ." },
+    { name: "मनुदेवी धबधबा", text: "यावल तालुक्यातील सातपूडा कड्यांतील दर्शनीय धबधबा आणि मनुदेवी मंदिर; जिल्ह्याची कुलदेवी आणि पावसाळ्यात लोकप्रिय सहलस्थळ." },
+    { name: "फरकंडेचे झुलते मीनार", text: "पाचोरा जवळच्या फरकंडे गावातील अनोखे ऐतिहासिक मीनार; हलवता येतात तरी भार धरून उभे राहतात." },
+    { name: "पद्मालय गणपती मंदिर", text: "एरंडोल जवळचे स्वयंभू गणपतीचे प्रसिद्ध मंदिर; श्रीक्षेत्र पद्मालय म्हणून ओळखले जाते." },
+    { name: "महर्षि व्यास मंदिर", text: "यावल तालुक्यातील प्राचीन महर्षि व्यास मंदिर; गुरुपौर्णिमेला हजारो भाविकांचा ओघ." },
     { name: "जळगाव शहर", text: "खानदेशाचे व्यावसायिक केंद्र आणि 'भारताची केळी राजधानी'; महानगरपालिका, बाजार आणि विद्यापीठांचे शहर." },
-    { name: "कवयित्री बहिणाबाई चौधरी उत्तर महाराष्ट्र विद्यापीठ", text: "जळगावातील प्रमुख विद्यापीठ; उत्तर महाराष्ट्रातील शिक्षण आणि संशोधनाचे केंद्र." },
     { name: "जिल्हाधिकारी कार्यालय", text: "ऐतिहासिक प्रशासनिक इमारत; जिल्हा प्रशासनाचे केंद्र आणि नागरिक सेवांचे मुख्यालय." },
-    { name: "जळगाव जंक्शन रेल्वे स्थानक", text: "मध्य रेल्वेचे महत्त्वाचे जंक्शन; अजिंठा लेणींच्या प्रवासासाठी मुख्य प्रवेशद्वार." },
+    { name: "जळगाव जंक्शन रेल्वे स्थानक", text: "मध्य रेल्वेचे महत्त्वाचे जंक्शन; खानदेशातील प्रवासाचे मुख्य प्रवेशद्वार." },
     { name: "तापी नदी", text: "दक्कन पठारावरील पश्चिमवाहिनी नदी; जिल्ह्याच्या शेती आणि जीवनाला आधार." },
-    { name: "अजिंठा टेकड्या", text: "सातपूडा आणि अजिंठा पर्वतरांगांचे हिरवेदृश्य; घासाच्या प्रदेशातील नैसर्गिक सौंदर्य." },
   ],
   hi: [
-    { name: "अजंता गुफाएँ", text: "वाघोरा नदी की घाटी में कटी 30 बौद्ध गुफाएँ; विश्व प्रसिद्ध यूनेस्को विश्व धरोहर स्थल।" },
     { name: "पाटणादेवी मंदिर", text: "चालीसगाँव के पास प्राचीन देवी मंदिर; प्रकृति में स्थित शक्तिपीठ और श्रद्धालुओं का प्रिय तीर्थ।" },
     { name: "उनपदेव गर्म पानी के झरने", text: "चोपडा तालुका के प्राकृतिक गर्म पानी के झरने; औषधीय गुणों के लिए प्रसिद्ध।" },
     { name: "हातनूर बांध", text: "तापी नदी पर बड़ा सिंचाई बांध; मानसून में पानी का विस्तार और गेट खुलने का दृश्य मनोहर।" },
     { name: "संत मुक्ताबाई मंदिर", text: "मुक्ताईनगर में संत मुक्ताबाई की स्मृति; खानदेशी भक्ति परंपरा का प्रमुख केंद्र।" },
-    { name: "मनुदेवी झरना", text: "पहाड़ों में सुंदर झरना और मनुदेवी मंदिर; मानसून में लोकप्रिय पर्यटन स्थल।" },
+    { name: "मनुदेवी झरना", text: "यावल तालुका में सातपुड़ा की तलहटी का सुंदर झरना और मनुदेवी मंदिर; जिले की कुलदेवी और मानसून में लोकप्रिय पर्यटन स्थल।" },
+    { name: "फरकंडे के झूलते मीनार", text: "पाचोरा के पास फरकंडे गाव के अनोखे ऐतिहासिक मीनार; हिलाए जा सकते हैं पर मजबूती से खड़े रहते हैं।" },
+    { name: "पद्मालय गणपति मंदिर", text: "एरंडोल के पास स्वयंभू गणपति का प्रसिद्ध मंदिर; श्रीक्षेत्र पद्मालय के नाम से जाना जाता है।" },
+    { name: "महर्षि व्यास मंदिर", text: "यावल तालुका का प्राचीन महर्षि व्यास मंदिर; गुरु पूर्णिमा पर हजारों श्रद्धालु आते हैं।" },
     { name: "जलगांव शहर", text: "खानदेश का व्यावसायिक केंद्र और 'भारत की केला राजधानी'; महानगर पालिका, बाज़ार और विश्वविद्यालयों का शहर।" },
-    { name: "कवयित्री बहिणाबाई चौधरी उत्तर महाराष्ट्र विश्वविद्यालय", text: "जलगांव का प्रमुख विश्वविद्यालय; उत्तर महाराष्ट्र के शिक्षण और अनुसंधान का केंद्र।" },
     { name: "जिलाधिकारी कार्यालय", text: "ऐतिहासिक प्रशासनिक भवन; जिला प्रशासन का केंद्र और नागरिक सेवाओं का मुख्यालय।" },
-    { name: "जलगांव जंक्शन रेलवे स्टेशन", text: "मध्य रेलवे का महत्वपूर्ण जंक्शन; अजंता गुफाओं की यात्रा का मुख्य प्रवेश द्वार।" },
+    { name: "जलगांव जंक्शन रेलवे स्टेशन", text: "मध्य रेलवे का महत्वपूर्ण जंक्शन; खानदेश की यात्रा का मुख्य प्रवेश द्वार।" },
     { name: "तापी नदी", text: "दक्कन पठार की पश्चिमवाहिनी नदी; जिले की खेती और जीवन का आधार।" },
-    { name: "अजंता पहाड़ियाँ", text: "सातपुड़ा और अजंता पर्वत श्रेणियों के हरे दृश्य; घास के मैदानों की प्राकृतिक सुंदरता।" },
   ],
   en: [
-    { name: "Ajanta Caves", text: "Thirty rock-cut Buddhist caves in the Waghora river gorge; a world-famous UNESCO World Heritage Site." },
     { name: "Patnadevi Temple", text: "Ancient goddess temple near Chalisgaon; a hillside shrine and a beloved pilgrimage centre." },
     { name: "Unapdev Hot Springs", text: "Natural hot-water springs in Chopda taluka, celebrated for their medicinal properties." },
     { name: "Hatnur Dam", text: "Major irrigation dam on the Tapi river; the monsoon spread and the opened gates are a sight to behold." },
     { name: "Sant Muktabai Temple", text: "Memorial shrine of Sant Muktabai at Muktainagar; a major centre of the Khandeshi bhakti tradition." },
-    { name: "Manudevi Waterfalls", text: "Scenic waterfall in the hills with the Manudevi temple; a favourite monsoon getaway." },
+    { name: "Manudevi Waterfalls", text: "Scenic waterfall in the Satpuda foothills of Yawal taluka with the Manudevi temple; the kuldevi of the district and a favourite monsoon getaway." },
+    { name: "Farkande Swinging Towers", text: "Unique historic minarets at Farkande village near Pachora; they can be shaken yet stand firm." },
+    { name: "Padmalaya Ganpati Temple", text: "Famous swayambhu Ganpati shrine near Erandol, known as the holy place of Padmalaya." },
+    { name: "Maharshi Vyas Temple", text: "Ancient Maharshi Vyas temple in Yawal taluka; thousands of devotees gather on Guru Purnima." },
     { name: "Jalgaon City", text: "The commercial hub of Khandesh and the 'Banana City of India'; a city of markets, the municipal corporation and universities." },
-    { name: "Kavayitri Bahinabai Chaudhari North Maharashtra University", text: "Jalgaon's premier university; a centre of education and research for North Maharashtra." },
     { name: "District Collectorate", text: "Heritage administrative building; the seat of the district administration and citizen services." },
-    { name: "Jalgaon Junction Railway Station", text: "An important Central Railway junction and the main gateway for trips to the Ajanta Caves." },
+    { name: "Jalgaon Junction Railway Station", text: "An important Central Railway junction; the main gateway for travel across Khandesh." },
     { name: "Tapi River", text: "The west-flowing river of the Deccan Plateau; the lifeline of the district's farms and villages." },
-    { name: "Ajanta Hills", text: "Green vistas of the Satpuda and Ajanta ranges; natural beauty across rolling grasslands." },
   ],
 };
 // attach images
@@ -917,35 +917,35 @@ const famousImgs = [
   "/images/gallery/kesi.jpg",
   "/images/jalgaon-cotton.jpg",
   "/images/jalgaon-cuisine.jpg",
-  "/images/gallery/ajanta-gorge.jpg",
   "/images/gallery/patnadevi-alt.jpg",
   "/images/gallery/muktabai-alt.jpg",
+  "/images/gallery/tapi-gates.jpg",
 ];
 
 export const famous = {
   mr: [
-    { title: "केळी: भारताची केळी राजधानी", text: "जळगाव जिल्हा देशातील सर्वाधिक केळी उत्पादन करतो. ग्रँड नेन, राजली आणि पळंकी केळ्या देशभर आणि परदेशात निर्यात होतात." },
+    { title: "केळी: भारताची केळी राजधानी", text: "जळगाव जिल्हा देशातील सर्वाधिक केळी उत्पादन करतो. ग्रँड नेन, राजली आणि पळंकी केळ्या देशभर आणि परदेशात निर्यात होतात; थिळक्यांना प्रतिरोधक 'फुले प्राईड' ही येथीलच नवी जात." },
     { title: "कापूस, डाळी व व्यापार", text: "काळी मातीवरील कापूस, डाळी आणि अंगठीची लागवड; चहा, सोने आणि कपासचा मोठा व्यापारी बाजार." },
     { title: "खानदेशी पाककला", text: "ज्वारीची भाकरी, पिठला, थेचा, वांगी भरीता आणि ताक: सोपी, चविष्ट खानदेशी चव महाराष्ट्रभर प्रसिद्ध." },
-    { title: "अजिंठा: जागतिक वारसा", text: "खड्ड्यात कोरलेल्या बौद्ध लेणी, भित्तिचित्रे आणि शिल्पकलेसाठी जगभर ओळखले जाणारे युनेस्को स्थळ." },
-    { title: "देवस्थाने व भक्तीपरंपरा", text: "पाटणादेवी, मनुदेवी, उनपदेव आणि पद्मालय: जिल्ह्यातील देवस्थानांना वर्षभर लाखो भाविक भेट देतात." },
+    { title: "देवस्थाने व भक्तीपरंपरा", text: "पाटणादेवी, पद्मालय, मनुदेवी आणि उनपदेव: जिल्ह्यातील देवस्थानांना वर्षभर लाखो भाविक भेट देतात." },
     { title: "संतपरंपरा आणि सण", text: "संत मुक्ताबाई, चांगदेव महाराज आणि राणी अहिल्याबाई होलकरांच्या स्मृतीतील खानदेशी संतपरंपरा व पारंपरिक सण." },
+    { title: "नद्या, सिंचन आणि हिरवळ", text: "तापी, गिरणा आणि पूर्णा नद्या, हातनूर धरण आणि १९८९ पासूनचे ठिबक सिंचन: जिल्ह्याच्या शेतीला दिलेला नवजीवन." },
   ],
   hi: [
-    { title: "केला: भारत की केला राजधानी", text: "जलगांव जिला देश में सबसे अधिक केला उत्पादन करता है। ग्रैंड नेन, राजली और पळंकी केले देश और विदेश तक निर्यात होते हैं।" },
+    { title: "केला: भारत की केला राजधानी", text: "जलगांव जिला देश में सबसे अधिक केला उत्पादन करता है। ग्रैंड नेन, राजली और पळंकी केले देश और विदेश तक निर्यात होते हैं; हवा के प्रतिरोधी 'फुले प्राइड' यहीं विकसित किस्म है।" },
     { title: "कपास, दालें और व्यापार", text: "काली मिट्टी पर कपास, दालें और मूँगफली की खेती; चाय, सोने और कपास के बड़े व्यापारिक बाज़ार।" },
     { title: "खानदेशी व्यंजन", text: "ज्वार की भाकरी, पिठला, थेचा, बैंगन भरता और ताज़ा छाछ: सादा और स्वादिष्ट खानदेशी भोजन पूरे महाराष्ट्र में प्रिय।" },
-    { title: "अजंता: विश्व धरोहर", text: "घाटी में कटी बौद्ध गुफाएँ, भित्ति चित्र और शिल्पकला के लिए विश्व प्रसिद्ध यूनेस्को स्थल।" },
-    { title: "मंदिर और आध्यात्मिकता", text: "पाटणादेवी, मनुदेवी, उनपदेव और पद्मालय: जिले के मंदिरों पर हर साल लाखों श्रद्धालु आते हैं।" },
+    { title: "मंदिर और आध्यात्मिकता", text: "पाटणादेवी, पद्मालय, मनुदेवी और उनपदेव: जिले के मंदिरों पर हर साल लाखों श्रद्धालु आते हैं।" },
     { title: "संत परंपरा और त्योहार", text: "संत मुक्ताबाई, चांगदेव महाराज और रानी अहिल्याबाई होलकर की स्मृति में खानदेशी संत परंपरा और पारंपरिक त्योहार।" },
+    { title: "नदियाँ, सिंचाई और हरियाली", text: "तापी, गिरणा और पूर्णा नदियाँ, हातनूर बांध और 1989 से ड्रिप सिंचाई: जिले की खेती को मिला नया जीवन।" },
   ],
   en: [
-    { title: "Banana: the Banana City of India", text: "Jalgaon district leads the country in banana production. Grand Naine, Rajeli and Palanki varieties are exported across India and abroad." },
+    { title: "Banana: the Banana City of India", text: "Jalgaon district leads the country in banana production. Grand Naine, Rajeli and Palanki varieties are exported across India and abroad; the wind-resistant 'Phule Pride' variety was developed here." },
     { title: "Cotton, Pulses & Trade", text: "Cotton, groundnut and pulses thrive in the black soil; the district is a major trading centre for tea, gold and cotton." },
     { title: "Khandeshi Cuisine", text: "Jowar bhakri, pitla, thecha, baingan bharta and cool buttermilk: simple, flavourful Khandeshi food loved across Maharashtra." },
-    { title: "Ajanta: World Heritage", text: "Rock-cut Buddhist caves, murals and sculpture in a dramatic gorge; a UNESCO World Heritage Site of global fame." },
-    { title: "Temples & Spirituality", text: "Patnadevi, Manudevi, Unapdev and Padmalaya: the district's temples welcome lakhs of devotees every year." },
+    { title: "Temples & Spirituality", text: "Patnadevi, Padmalaya, Manudevi and Unapdev: the district's temples welcome lakhs of devotees every year." },
     { title: "Saints & Festivals", text: "The Khandeshi saint tradition of Sant Muktabai and Changdev Maharaj, and the legacy of Rani Ahilyabai Holkar, celebrated with traditional festivals." },
+    { title: "Rivers, Irrigation & Greenery", text: "The Tapi, Girna and Purna rivers, the Hatnur Dam and drip irrigation since 1989: new life for the district's farms." },
   ],
 };
 for (const lang of Object.keys(famous)) {
@@ -987,21 +987,20 @@ export const faqs = {
 
 export const galleryVideos = [
   { id: "yf8VOkD73QU", title: "Jalgaon City: the Banana City of India (4K cinematic)" },
-  { id: "YZsAbzR1-vk", title: "Ajanta: Written in the Stone (documentary)" },
-  { id: "Pnla0ytzsk4", title: "अजंता लेणी संपूर्ण माहिती | Ajanta caves tour" },
+  { id: "dkUafxSyF4E", title: "केळी कटिंग व पॅकेजिंग | Banana farming to packaging, Jalgaon" },
+  { id: "SK4rFZjjuYE", title: "मनुदेवी धबधबा | Manudevi waterfall, Satpuda hills" },
 ];
 
 export const galleryImages = [
   { src: "/images/jalgaon-hero-1.jpg", name: "Jalgaon" },
-  { src: "/images/jalgaon-hero-2.jpg", name: "Ajanta" },
+  { src: "/images/jalgaon-hero-2.jpg", name: "Manudevi hills" },
   { src: "/images/jalgaon-hero-3.jpg", name: "Hatnur" },
   ...placeImgs.map((src, i) => ({ src, name: null, place: i })),
   { src: "/images/gallery/kesi.jpg", name: "Banana" },
   { src: "/images/jalgaon-cotton.jpg", name: "Cotton" },
   { src: "/images/jalgaon-cuisine.jpg", name: "Khandeshi cuisine" },
-  { src: "/images/gallery/ajanta-gorge.jpg", name: "Ajanta" },
   { src: "/images/gallery/manudevi-temple.jpg", name: "Manudevi" },
-  { src: "/images/gallery/tapi-gates.jpg", name: "Tapi" },
   { src: "/images/gallery/nmu-main.jpg", name: "NMU Jalgaon" },
+  { src: "/images/gallery/tapi-gates.jpg", name: "Tapi" },
   { src: "/images/jalgaon-cta.jpg", name: "Jalgaon" },
 ];
