@@ -5,7 +5,7 @@ import {
   Clock, TrendingUp, Users, MapPin, Star, ChevronRight, ChevronLeft,
   ClipboardCheck, Route, ShieldAlert, BadgeCheck,
 } from "lucide-react";
-import { district, adminTeam, categories } from "../../data/district";
+import { district, adminTeam, categories, helplines } from "../../data/district";
 import { faqs as i18nFaqs } from "../../data/i18n";
 import { counts } from "../../data/store";
 import { departments } from "../../data/mock";
@@ -494,6 +494,28 @@ function FaqPreview() {
   );
 }
 
+function HelplineBand() {
+  const { t } = usePreferences();
+  return (
+    <section className="container-x py-16">
+      <SectionHeading kicker={t("help.kicker")} title={t("help.title")} sub={t("help.sub")} />
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {helplines.map((h) => (
+          <a key={h.key} href={`tel:${h.number}`} className="card flex items-center gap-4 p-5 transition hover:-translate-y-1 hover:shadow-lift">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-flame-50 text-lg font-bold text-flame-600">
+              <PhoneCall size={20} />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-ink-700">{t(`help.${h.key}`)}</p>
+              <p className="font-display text-xl font-bold tracking-wide text-royal-600">{h.number}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function CtaBand() {
   const { t } = usePreferences();
   return (
@@ -543,7 +565,10 @@ export default function Home() {
         <FaqPreview />
       </Reveal>
       <Reveal>
-        <CtaBand />
+        <Reveal>
+        <HelplineBand />
+      </Reveal>
+      <CtaBand />
       </Reveal>
     </>
   );

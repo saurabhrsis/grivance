@@ -85,12 +85,29 @@ export const gramPanchayats = [
   "Nandre",
 ];
 
+export const helplines = [
+  { key: "citizen", number: "155300" },
+  { key: "women", number: "1091" },
+  { key: "womenDomestic", number: "181" },
+  { key: "child", number: "1098" },
+  { key: "crime", number: "1090" },
+  { key: "cyber", number: "1930" },
+  { key: "disaster", number: "1077" },
+  { key: "pds", number: "1800-22-4950" },
+];
+
 export const adminTeam = [
   {
     name: "Shri. Rohan Ghuge",
     designation: "District Collector & District Magistrate, Jalgaon",
     note: "Presiding officer of the District Grievance Redressal Committee. Reviews escalated and time-barred complaints every week.",
     initials: "RG",
+  },
+  {
+    name: "Shri. Gulabrao Patil",
+    designation: "Guardian Minister, Jalgaon",
+    note: "Guardian Minister of the district. Chairs periodic reviews of district development and citizen grievance redressal.",
+    initials: "GP",
   },
   {
     name: "Dr. Shrimant Harkar",

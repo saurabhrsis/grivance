@@ -11,7 +11,7 @@
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#f6f7fb",
-  "theme_color": "#3448e6",
+  "theme_color": "#2850e0",
   "categories": ["government", "productivity", "utilities"],
   "icons": [
     {

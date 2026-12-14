@@ -116,7 +116,7 @@ export default function Reports() {
                 <YAxis tick={{ fontSize: 12, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12 }} />
                 <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="registered" fill="#4c63f5" radius={[6, 6, 0, 0]} barSize={22} name="Registered" />
+                <Bar dataKey="registered" fill="#3b66f3" radius={[6, 6, 0, 0]} barSize={22} name="Registered" />
                 <Bar dataKey="resolved" fill="#ff7420" radius={[6, 6, 0, 0]} barSize={22} name="Resolved" />
               </BarChart>
             </ResponsiveContainer>
@@ -145,7 +145,7 @@ export default function Reports() {
                 <XAxis type="number" tick={{ fontSize: 11, fill: "#6b93a2" }} axisLine={false} tickLine={false} />
                 <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#4c7887" }} axisLine={false} tickLine={false} width={92} />
                 <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12 }} />
-                <Bar dataKey="value" fill="#3448e6" radius={[0, 8, 8, 0]} barSize={17} name="Complaints" />
+                <Bar dataKey="value" fill="#2850e0" radius={[0, 8, 8, 0]} barSize={17} name="Complaints" />
               </BarChart>
             </ResponsiveContainer>
           </div>

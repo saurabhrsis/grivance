@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
-import { Landmark, MapPin, Users, FileCheck2, Ruler, Waves, Anchor } from "lucide-react";
+import { Landmark, MapPin, Users, FileCheck2, Ruler, Waves, Anchor, ExternalLink } from "lucide-react";
 import { district, adminTeam, talukas } from "../../data/district";
 import { famous, places } from "../../data/i18n";
 import { SectionHeading, Avatar, Reveal } from "../../components/ui";
@@ -158,6 +158,22 @@ export default function About() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* District map */}
+      <section className="container-x pb-16">
+        <SectionHeading kicker={t("map.kicker")} title={t("map.title")} sub={t("map.sub")} />
+        <div className="card mt-10 overflow-hidden">
+          <img src="/images/jalgaon-map.jpg" alt={t("map.title")} className="w-full bg-white object-contain p-6" />
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-100 px-6 py-4">
+            <p className="text-sm text-ink-500">
+              {district.name} · Nashik Division · {talukas.length} talukas
+            </p>
+            <a href="/images/jalgaon-map.jpg" target="_blank" rel="noopener noreferrer" className="btn-ghost !py-2 text-sm">
+              <ExternalLink size={15} /> {t("map.full")}
+            </a>
+          </div>
         </div>
       </section>
 
