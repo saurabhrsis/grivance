@@ -453,42 +453,42 @@ export const complaints = [
 ];
 
 export const monthlyTrend = [
-  { month: "Jul", registered: 128, resolved: 111 },
-  { month: "Aug", registered: 142, resolved: 130 },
-  { month: "Sep", registered: 163, resolved: 149 },
-  { month: "Oct", registered: 151, resolved: 147 },
-  { month: "Nov", registered: 178, resolved: 158 },
-  { month: "Dec", registered: 96, resolved: 61 },
+  { month: "Jul", registered: 216, resolved: 198 },
+  { month: "Aug", registered: 241, resolved: 226 },
+  { month: "Sep", registered: 264, resolved: 251 },
+  { month: "Oct", registered: 252, resolved: 244 },
+  { month: "Nov", registered: 289, resolved: 266 },
+  { month: "Dec", registered: 178, resolved: 147 },
 ];
 
 export const departmentWise = [
-  { name: "Public Works", value: 214 },
-  { name: "Water Supply", value: 186 },
-  { name: "Electricity", value: 152 },
-  { name: "Health", value: 118 },
-  { name: "Revenue", value: 104 },
-  { name: "Rural Dev.", value: 97 },
-  { name: "Education", value: 83 },
-  { name: "Others", value: 121 },
+  { name: "Public Works", value: 331 },
+  { name: "Water Supply", value: 284 },
+  { name: "Electricity", value: 227 },
+  { name: "Health", value: 179 },
+  { name: "Revenue", value: 168 },
+  { name: "Rural Dev.", value: 141 },
+  { name: "Education", value: 116 },
+  { name: "Others", value: 186 },
 ];
 
 export const talukaWise = [
-  { name: "Jalgaon", value: 236 },
-  { name: "Bhusawal", value: 174 },
-  { name: "Chopda", value: 142 },
-  { name: "Raver", value: 121 },
-  { name: "Chalisgaon", value: 96 },
-  { name: "Yawal", value: 87 },
-  { name: "Pachora", value: 74 },
-  { name: "Amalner", value: 68 },
-  { name: "Parola", value: 55 },
+  { name: "Jalgaon", value: 297 },
+  { name: "Bhusawal", value: 208 },
+  { name: "Chopda", value: 164 },
+  { name: "Raver", value: 143 },
+  { name: "Chalisgaon", value: 118 },
+  { name: "Yawal", value: 98 },
+  { name: "Pachora", value: 87 },
+  { name: "Amalner", value: 76 },
+  { name: "Parola", value: 63 },
 ];
 
 export const statusSummary = [
-  { label: "New", value: 24, color: "#38bdf8" },
-  { label: "In Progress", value: 57, color: "#f59e0b" },
-  { label: "Resolved", value: 612, color: "#10b981" },
-  { label: "Re-opened", value: 12, color: "#8b5cf6" },
-  { label: "Closed", value: 236, color: "#64748b" },
-  { label: "Rejected", value: 34, color: "#f43f5e" },
+  { label: "New", value: 31, color: "#38bdf8" },
+  { label: "In Progress", value: 73, color: "#f59e0b" },
+  { label: "Resolved", value: 948, color: "#10b981" },
+  { label: "Re-opened", value: 17, color: "#8b5cf6" },
+  { label: "Closed", value: 341, color: "#64748b" },
+  { label: "Rejected", value: 46, color: "#f43f5e" },
 ];

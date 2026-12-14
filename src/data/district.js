@@ -5,7 +5,7 @@ export const district = {
   division: "Nashik Division",
   portalName: "Jalgaon Grievance Portal",
   portalNameMr: "जनसमाधान · जळगाव",
-  tagline: "Public Grievance Redressal System",
+  tagline: "Quick Grievance Redressal System",
   collectorate: "Office of the District Collector, Collector Office, Jalgaon – 425001",
   helpline: "155300",
   phone: "0257 2220152",

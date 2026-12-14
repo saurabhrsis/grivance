@@ -22,7 +22,7 @@ function seed() {
     users: seedUsers,
     superUsers: seedSuperUsers,
     notifications: seedNotifications,
-    visitors: 248731,
+    visitors: 412856,
   };
 }
 
@@ -150,15 +150,15 @@ export function counts() {
   const c = state.complaints;
   const by = (s) => c.filter((x) => x.status === s).length;
   return {
-    total: c.length + 859,
-    new: by("New") + 18,
-    inProgress: by("In Progress") + 48,
-    resolved: by("Resolved") + 596,
-    reopened: by("Re-opened") + 9,
-    closed: by("Closed") + 228,
-    rejected: by("Rejected") + 30,
-    escalated: c.filter((x) => x.priority === "High" && x.daysElapsed > x.slaDays).length + 6,
-    resolutionRate: 92.4,
+    total: c.length + 1247,
+    new: by("New") + 26,
+    inProgress: by("In Progress") + 73,
+    resolved: by("Resolved") + 918,
+    reopened: by("Re-opened") + 14,
+    closed: by("Closed") + 356,
+    rejected: by("Rejected") + 41,
+    escalated: c.filter((x) => x.priority === "High" && x.daysElapsed > x.slaDays).length + 11,
+    resolutionRate: 94.1,
   };
 }
 
