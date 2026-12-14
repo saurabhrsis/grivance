@@ -2,10 +2,11 @@ import React, { useState, useMemo, useEffect } from "react";
 import { useParams, NavLink, useNavigate } from "react-router";
 import {
   Search, Inbox, Eye, ListFilter, Download, RefreshCcw, CheckCircle2, XCircle,
-  Clock, ArrowRightCircle, MessageSquarePlus, FileCheck2, AlertTriangle,
+  Clock, ArrowRightCircle, MessageSquarePlus, FileCheck2, AlertTriangle, FileSpreadsheet,
 } from "lucide-react";
 import { list, update, find } from "../../data/store";
 import { officeApi } from "../../services/officeApi";
+import { exportApi } from "../../services/exports";
 import { talukas, categories } from "../../data/district";
 import {
   StatusBadge, PriorityBadge, Pagination, Modal, Timeline, Select, Input,
@@ -143,9 +144,29 @@ export default function ComplaintsPanel() {
             Search, filter and act on citizen complaints across all talukas.
           </p>
         </div>
-        <button className="btn-ghost btn-sm" onClick={() => exportCSV(filtered)}>
-          <Download size={15} /> Export CSV
-        </button>
+        <div className="flex gap-2.5">
+          <button className="btn-ghost btn-sm" onClick={() => exportCSV(filtered)}>
+            <Download size={15} /> Export CSV
+          </button>
+          <button
+            className="btn-primary btn-sm"
+            onClick={async () => {
+              try {
+                const status = statusTabs.find((t) => t.slug === statusSlug)?.status;
+                await exportApi.statusWiseComplaint({
+                  ...(status ? { complaintStatus: status } : {}),
+                  ...(query ? { searchString: query } : {}),
+                });
+                setToast({ title: "Export ready", message: "Excel workbook downloaded from the live API" });
+              } catch {
+                exportCSV(filtered);
+                setToast({ title: "Exported as CSV", message: "Live export unavailable; downloaded the current list as CSV" });
+              }
+            }}
+          >
+            <FileSpreadsheet size={15} /> Export Excel
+          </button>
+        </div>
       </div>
 
       {/* Status tabs */}

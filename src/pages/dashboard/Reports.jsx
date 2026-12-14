@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import {
-  BarChart3, Download, Printer, TrendingUp, PieChart as PieIcon, Map, CalendarRange,
+  BarChart3, Download, Printer, TrendingUp, PieChart as PieIcon, Map, CalendarRange, FileSpreadsheet,
 } from "lucide-react";
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
@@ -12,6 +12,7 @@ import { officeApi } from "../../services/officeApi";
 import { toNameValueGraph, toStatusGraph, toTrendGraph } from "../../services/adapters";
 import { useAuth } from "../../context/AuthContext";
 import { StatCard, Select, Field } from "../../components/ui";
+import { exportApi, periodRange } from "../../services/exports";
 
 const COLORS = ["#38bdf8", "#f59e0b", "#10b981", "#8b5cf6", "#64748b", "#f43f5e"];
 
@@ -68,6 +69,22 @@ export default function Reports() {
     a.click();
   };
 
+  const [exporting, setExporting] = useState(false);
+  const exportExcel = async () => {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      await exportApi.statusWiseComplaint({
+        ...(dept !== "All departments" ? { departmentId: dept } : {}),
+        ...periodRange(period),
+      });
+    } catch {
+      exportReport(); // live export unavailable: fall back to the CSV snapshot
+    } finally {
+      setExporting(false);
+    }
+  };
+
   return (
     <div className="space-y-7">
       {/* Header */}
@@ -84,8 +101,11 @@ export default function Reports() {
           <button className="btn-ghost btn-sm" onClick={() => window.print()}>
             <Printer size={15} /> Print
           </button>
-          <button className="btn-primary btn-sm" onClick={exportReport}>
-            <Download size={15} /> Export report
+          <button className="btn-ghost btn-sm" onClick={exportReport}>
+            <Download size={15} /> Export CSV
+          </button>
+          <button className="btn-primary btn-sm" onClick={exportExcel} disabled={exporting}>
+            <FileSpreadsheet size={15} /> {exporting ? "Preparing…" : "Export Excel"}
           </button>
         </div>
       </div>
