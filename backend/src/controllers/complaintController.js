@@ -321,6 +321,44 @@ export const getUserSatisfactionData = asyncHandler(async (req, res) => {
   ok(res, "Satisfaction data fetch successfully", { graphData, result: graphData });
 });
 
+export const getMonthlyComplaintGraph = asyncHandler(async (_req, res) => {
+  const rows = await Complaint.find({}).select("createdAt complaintStatus closedAt").lean();
+  const buckets = new Map();
+  const monthKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const label = (key) => {
+    const [y, m] = key.split("-").map(Number);
+    return new Date(y, m - 1, 1).toLocaleDateString("en-IN", { month: "short" });
+  };
+  for (let i = 5; i >= 0; i -= 1) {
+    const d = new Date();
+    d.setMonth(d.getMonth() - i);
+    buckets.set(monthKey(d), { registered: 0, resolved: 0 });
+  }
+  for (const c of rows) {
+    const reg = c.createdAt && buckets.get(monthKey(new Date(c.createdAt)));
+    if (reg) reg.registered += 1;
+    const when = c.closedAt || (c.complaintStatus === "Resolved" || c.complaintStatus === "Closed" ? c.updatedAt : null);
+    const res2 = when && buckets.get(monthKey(new Date(when)));
+    if (res2) res2.resolved += 1;
+  }
+  const graphData = [...buckets.entries()].map(([key, v]) => ({ month: label(key), key, registered: v.registered, resolved: v.resolved }));
+  ok(res, "Graph data fetch successfully", { graphData, result: graphData });
+});
+
+export const getTalukaWiseGraphData = asyncHandler(async (req, res) => {
+  const match = {};
+  const range = dateRange(req.body);
+  if (range) match.createdAt = range;
+  const agg = await Complaint.aggregate([
+    { $match: match },
+    { $group: { _id: "$personalDetail.taluka", count: { $sum: 1 } } },
+    { $sort: { count: -1 } },
+    { $limit: 15 },
+  ]);
+  const graphData = agg.map((a) => ({ title: a._id || "Unassigned", count: a.count }));
+  ok(res, "Graph data fetch successfully", { graphData, result: graphData });
+});
+
 export const getDepartmentComplaintByRating = asyncHandler(async (req, res) => {
   const pg = paging(req.body);
   const filter = complaintListFilter({ ...req.body, rating: req.body.rating });

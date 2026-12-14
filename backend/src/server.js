@@ -8,11 +8,13 @@ async function main() {
     await connectDB(env.MONGO_URI);
   } catch (e) {
     if (env.NODE_ENV === "production") throw e;
-    // dev: keep serving so routing/docs/validation stay testable; DB endpoints
-    // answer fast with {status:"FAILED"} instead of buffering
+    // dev: fall back to the in-memory store so every endpoint keeps serving
+    // live request/response cycles with demo data while Mongo is unreachable
     const { default: mongoose } = await import("mongoose");
     mongoose.set("bufferCommands", false);
-    console.warn(`[server] database unreachable (${e.message}); running with DB endpoints disabled`);
+    const { enableMemoryMode } = await import("./config/memdb.js");
+    await enableMemoryMode();
+    console.warn(`[server] database unreachable (${e.message}); serving live data from the in-memory store`);
   }
   const server = app.listen(env.PORT, "0.0.0.0", () => {
     console.info(`[server] Vande Mataram backend listening on :${env.PORT} (${env.NODE_ENV})`);

@@ -4,6 +4,7 @@ import {
   RefreshCcw, X, Save,
 } from "lucide-react";
 import { list, create, update, remove } from "../../data/store";
+import { officeApi } from "../../services/officeApi";
 import { talukas } from "../../data/district";
 import { departments as deptSeed } from "../../data/mock";
 import {
@@ -12,6 +13,62 @@ import {
 import { clsx } from "../../lib/cn";
 
 const PAGE_SIZE = 8;
+
+/* write-through: map the admin form onto the legacy API body shapes */
+function apiBody(collection, form, id, mode) {
+  const active = form.status !== "Inactive";
+  switch (collection) {
+    case "departments":
+      return mode === "create"
+        ? { departmentName: form.name, departmentCode: form.code, head: form.head, talukas: [], services: [] }
+        : { departmentId: id, departmentName: form.name, departmentCode: form.code, head: form.head, isActive: active };
+    case "subDepartments":
+      return mode === "create"
+        ? { subDepartmentName: form.name, head: form.incharge, location: "" }
+        : { subDepartmentId: id, subDepartmentName: form.name, head: form.incharge, isActive: active };
+    case "posts":
+      return mode === "create"
+        ? { postName: form.name, level: form.level === "District" ? 2 : 1 }
+        : { postId: id, postName: form.name, level: form.level === "District" ? 2 : 1, isActive: active };
+    case "users":
+      return mode === "create"
+        ? {
+            userId: `usr${Date.now().toString().slice(-6)}`,
+            userName: form.name,
+            password: `Temp@${Date.now().toString().slice(-6)}`,
+            userType: form.role === "Department User" ? "User" : form.role,
+            email: form.email,
+            mobileNumber: String(form.mobile || "").replace(/\D/g, "").slice(-10),
+            designation: form.post,
+          }
+        : { userId: id, userName: form.name, email: form.email, designation: form.post, isActive: active };
+    case "superUsers":
+      return mode === "create"
+        ? {
+            userId: `sup${Date.now().toString().slice(-6)}`,
+            userName: form.name,
+            password: `Temp@${Date.now().toString().slice(-6)}`,
+            userType: "Super User",
+            email: form.email,
+            designation: form.post,
+          }
+        : { userId: id, userName: form.name, email: form.email, designation: form.post, isActive: active };
+    default:
+      return form;
+  }
+}
+
+function apiWrite(collection, mode, form, id) {
+  const routes = {
+    departments: [officeApi.department.create, officeApi.department.update],
+    subDepartments: [officeApi.subDepartment.create, officeApi.subDepartment.update],
+    posts: [officeApi.post.create, officeApi.post.update],
+    users: [officeApi.user.create, officeApi.user.update],
+    superUsers: [officeApi.superUser.create, officeApi.superUser.update],
+  }[collection] || [];
+  const fn = routes[mode === "create" ? 0 : 1];
+  return fn ? fn(apiBody(collection, form, id, mode)) : Promise.resolve();
+}
 
 const configs = {
   departments: {
@@ -191,9 +248,12 @@ export default function CrudPanel({ kind }) {
       const nums = rows.map((r) => parseInt(String(r.id).replace(/\D/g, ""), 10)).filter((n) => !Number.isNaN(n));
       const id = `${cfg.idPrefix}${String((nums.length ? Math.max(...nums) : 0) + 1).padStart(2, "0")}`;
       create(cfg.collection, { ...form, id });
+      // write-through to the live API (local row stays if the API is unreachable)
+      apiWrite(cfg.collection, "create", form, id).catch(() => {});
       setToast({ title: "Created successfully", message: `New entry ${id} added` });
     } else {
       update(cfg.collection, modal.item.id, form);
+      apiWrite(cfg.collection, "update", form, modal.item.id).catch(() => {});
       setToast({ title: "Updated successfully", message: `${modal.item.id} saved` });
     }
     setModal(null);

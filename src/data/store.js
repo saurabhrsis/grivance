@@ -107,6 +107,19 @@ export function find(coll, id) {
   return state[coll].find((x) => x.id === id);
 }
 
+/** Replace a whole collection with live API data (keeps demo data as fallback). */
+export function replace(coll, items) {
+  state = { ...state, [coll]: items };
+  persist();
+}
+
+/** Live counts from the API (memory only; demo offsets apply when absent). */
+let liveCounts = null;
+export function setLiveCounts(c) {
+  liveCounts = c;
+  notify();
+}
+
 /* ---------------- complaint helpers ---------------- */
 
 export function nextComplaintId() {
@@ -147,6 +160,7 @@ export function createDemoComplaint(f = {}) {
 }
 
 export function counts() {
+  if (liveCounts) return liveCounts;
   const c = state.complaints;
   const by = (s) => c.filter((x) => x.status === s).length;
   return {

@@ -280,6 +280,7 @@ for (const [slug, summary] of listOps) {
 add("complaint-management", "get", "/complaint-management/get-all-new-and-reopen-complaint-departmentWise", "All New + Re-opened complaints (department-wise, paged)", { res: OK("Paged complaint list", listResponse) });
 add("complaint-management", "get", "/complaint-management/get-all-resolved-complaint", "All resolved/closed complaints (paged)", { res: OK("Paged complaint list", listResponse) });
 add("complaint-management", "get", "/complaint-management/get-escalated-complaint-graph", "Escalation trend (per day)");
+add("complaint-management", "get", "/complaint-management/get-monthly-complaint-graph", "Registered vs resolved complaints per month (last 6 months)");
 const actionOps = [
   ["assign-complaint", "Assign complaint to an officer (status → In Progress)", { complaintId: "str", assignedTo: "str", assignedToName: "str", note: "str" }, ["complaintId"]],
   ["resolve-complaint", "Mark complaint Resolved", { complaintId: "str", note: "str", resolutionNote: "str" }, ["complaintId"]],
@@ -299,6 +300,7 @@ const graphOps = [
   ["get-department-wise-graph-data", "Complaint counts per department"],
   ["get-sub-department-wise-graph-data", "Complaint counts per sub-department"],
   ["get-aging-graph-data", "Open complaints per aging bucket"],
+  ["get-taluka-wise-graph-data", "Complaints per taluka"],
   ["get-user-satisfaction-data", "Rating distribution"],
 ];
 for (const [slug, summary] of graphOps) {

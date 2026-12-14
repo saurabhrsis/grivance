@@ -2,6 +2,7 @@ import React from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router";
 import { useEffect } from "react";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { syncLiveData } from "./services/sync";
 
 import PublicLayout from "./components/PublicLayout";
 import Home from "./pages/public/Home";
@@ -38,6 +39,14 @@ function ScrollToTop() {
   return null;
 }
 
+/** Pull live API data into the shared store once on boot (demo data as fallback). */
+function LiveSync() {
+  useEffect(() => {
+    syncLiveData().catch(() => {});
+  }, []);
+  return null;
+}
+
 function Private({ children }) {
   const { user } = useAuth();
   return user ? children : <Navigate to="/login" replace />;
@@ -46,6 +55,7 @@ function Private({ children }) {
 export default function App() {
   return (
     <AuthProvider>
+      <LiveSync />
       <ScrollToTop />
       <Routes>
         {/* Public portal */}

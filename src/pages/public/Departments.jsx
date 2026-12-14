@@ -15,23 +15,35 @@ export default function Departments() {
   const [query, setQuery] = useState("");
   const [talukaFilter, setTalukaFilter] = useState("All");
   const [depts, setDepts] = useState(departments);
+  const [subs, setSubs] = useState(subDepartments);
 
-  // legacy endpoint: GET /public-portal/get-all-department (demo fallback in service)
+  // legacy endpoint: GET /public-portal/get-department-list-with-subdepartment
   useEffect(() => {
     let alive = true;
     publicApi
-      .getAllDepartment()
+      .fetchDepartment()
       .then((res) => {
-        const rows = res?.data?.departmentList;
+        const data = res?.data || {};
+        const rows = data.departmentList || data.department || data.result;
         if (alive && Array.isArray(rows) && rows.length) {
           setDepts(
             rows.map((r, i) => ({
               id: r.id || r._id || `D${i}`,
               name: r.name || r.departmentName || "Department",
-              code: r.code || String(r.departmentName || "DEPT").slice(0, 5).toUpperCase(),
+              code: r.code || r.departmentCode || String(r.departmentName || "DEPT").slice(0, 5).toUpperCase(),
               head: r.head || "Department head",
-              talukas: r.talukas || 9,
+              talukas: Array.isArray(r.talukas) ? r.talukas.length : (r.talukas || 15),
             }))
+          );
+          setSubs(
+            rows.flatMap((r) =>
+              (r.subDepartmentList || []).map((s, j) => ({
+                id: s._id || s.id || `S${j}`,
+                department: r.departmentName || r.name || "",
+                name: s.subDepartmentName || s.name || "",
+                incharge: s.head || s.incharge || "",
+              }))
+            )
           );
         }
       })
@@ -96,8 +108,8 @@ export default function Departments() {
               <div className="mt-4 flex-1">
                 <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">Handles</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  {(subDepartments.filter((s) => s.department === d.name).length
-                    ? subDepartments.filter((s) => s.department === d.name).map((s) => s.name)
+                  {(subs.filter((s) => s.department === d.name).length
+                    ? subs.filter((s) => s.department === d.name).map((s) => s.name)
                     : categories.slice(0, 2)
                   ).slice(0, 3).map((c) => (
                     <span key={c} className="rounded-full bg-royal-50 px-3 py-1 text-xs font-medium text-royal-700">{c}</span>

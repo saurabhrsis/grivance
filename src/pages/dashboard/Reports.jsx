@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   BarChart3, Download, Printer, TrendingUp, PieChart as PieIcon, Map, CalendarRange,
 } from "lucide-react";
@@ -6,8 +6,10 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   PieChart, Pie, Cell, LineChart, Line, AreaChart, Area,
 } from "recharts";
-import { monthlyTrend, departmentWise, talukaWise, statusSummary } from "../../data/mock";
+import { monthlyTrend as trendSeed, departmentWise as deptWiseSeed, talukaWise as talukaSeed, statusSummary as statusSeed } from "../../data/mock";
 import { counts } from "../../data/store";
+import { officeApi } from "../../services/officeApi";
+import { toNameValueGraph, toStatusGraph, toTrendGraph } from "../../services/adapters";
 import { useAuth } from "../../context/AuthContext";
 import { StatCard, Select, Field } from "../../components/ui";
 
@@ -32,6 +34,27 @@ export default function Reports() {
   const c = counts();
   const [period, setPeriod] = useState("Last 6 months");
   const [dept, setDept] = useState("All departments");
+
+  // live chart data from the API (seed data while unreachable)
+  const [monthlyTrend, setTrend] = useState(trendSeed);
+  const [departmentWise, setDeptChart] = useState(deptWiseSeed);
+  const [talukaWise, setTalukaChart] = useState(talukaSeed);
+  const [statusSummary, setStatusChart] = useState(statusSeed);
+  useEffect(() => {
+    let alive = true;
+    const pull = async (fn, apply) => {
+      try {
+        const r = await fn();
+        const d = r?.data;
+        if (alive && d?.status === "SUCCESS" && Array.isArray(d.graphData) && d.graphData.length) apply(d.graphData);
+      } catch { /* seed stays */ }
+    };
+    pull(() => officeApi.report.monthlyGraph(), (g) => setTrend(toTrendGraph(g)));
+    pull(() => officeApi.report.departmentWiseGraph({}), (g) => setDeptChart(toNameValueGraph(g)));
+    pull(() => officeApi.report.talukaWiseGraph({}), (g) => setTalukaChart(toNameValueGraph(g)));
+    pull(() => officeApi.report.statusWiseGraph({}), (g) => setStatusChart(toStatusGraph(g)));
+    return () => { alive = false; };
+  }, []);
 
   const exportReport = () => {
     const rows = [

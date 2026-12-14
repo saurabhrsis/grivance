@@ -26,7 +26,7 @@ export default function AssignedDepartments() {
       try {
         const res = await officeApi.department.getUserAccessWise();
         const d = res?.data || {};
-        const rows = d.departmentList || d.departments || (Array.isArray(d.data) ? d.data : null);
+        const rows = d.departmentList || d.departments || d.result || (Array.isArray(d.data) ? d.data : null);
         if (alive && Array.isArray(rows) && rows.length) {
           setDepartments(rows);
           setSource("live");

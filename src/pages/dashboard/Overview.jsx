@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router";
 import {
   Inbox, Clock, CheckCircle2, AlertTriangle, TrendingUp, ArrowRight,
@@ -10,7 +10,9 @@ import {
 } from "recharts";
 import { useAuth } from "../../context/AuthContext";
 import { counts, list } from "../../data/store";
-import { monthlyTrend, departmentWise, statusSummary } from "../../data/mock";
+import { monthlyTrend as trendSeed, departmentWise as deptWiseSeed, statusSummary as statusSeed } from "../../data/mock";
+import { officeApi } from "../../services/officeApi";
+import { toNameValueGraph, toStatusGraph, toTrendGraph } from "../../services/adapters";
 import { StatCard, StatusBadge, PriorityBadge, Timeline, Modal, Avatar, ProgressRing } from "../../components/ui";
 import { formatDate } from "../../lib/cn";
 
@@ -37,6 +39,25 @@ export default function Overview() {
   const complaints = list("complaints");
   const notifications = list("notifications").slice(0, 4);
   const [detail, setDetail] = useState(null);
+
+  // live chart data from the API (seed data while unreachable)
+  const [monthlyTrend, setTrend] = useState(trendSeed);
+  const [departmentWise, setDeptChart] = useState(deptWiseSeed);
+  const [statusSummary, setStatusChart] = useState(statusSeed);
+  useEffect(() => {
+    let alive = true;
+    const pull = async (fn, apply) => {
+      try {
+        const r = await fn();
+        const d = r?.data;
+        if (alive && d?.status === "SUCCESS" && Array.isArray(d.graphData) && d.graphData.length) apply(d.graphData);
+      } catch { /* seed stays */ }
+    };
+    pull(() => officeApi.report.monthlyGraph(), (g) => setTrend(toTrendGraph(g)));
+    pull(() => officeApi.report.departmentWiseGraph({}), (g) => setDeptChart(toNameValueGraph(g)));
+    pull(() => officeApi.report.statusWiseGraph({}), (g) => setStatusChart(toStatusGraph(g)));
+    return () => { alive = false; };
+  }, []);
 
   const recent = [...complaints]
     .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))

@@ -98,6 +98,8 @@ complaintRouter.post("/get-status-wise-graph", complaint.getStatusWiseGraph);
 complaintRouter.post("/get-department-wise-graph-data", complaint.getDepartmentWiseGraphData);
 complaintRouter.post("/get-sub-department-wise-graph-data", complaint.getSubDepartmentWiseGraphData);
 complaintRouter.post("/get-aging-graph-data", complaint.getAgingGraphData);
+complaintRouter.get("/get-monthly-complaint-graph", complaint.getMonthlyComplaintGraph);
+complaintRouter.post("/get-taluka-wise-graph-data", complaint.getTalukaWiseGraphData);
 complaintRouter.post("/get-user-satisfaction-data", complaint.getUserSatisfactionData);
 complaintRouter.post("/get-department-complaint-by-rating", complaint.getDepartmentComplaintByRating);
 complaintRouter.post("/search-department-complaint-by-rating", complaint.getDepartmentComplaintByRating);

@@ -8,8 +8,8 @@ import {
 import { district, adminTeam, categories, helplines } from "../../data/district";
 import { faqs as i18nFaqs } from "../../data/i18n";
 import { counts } from "../../data/store";
-import { departments } from "../../data/mock";
 import { publicApi } from "../../services/publicApi";
+import { useStore } from "../../context/AuthContext";
 import { SectionHeading, ProgressRing, Avatar, Reveal } from "../../components/ui";
 import { usePreferences } from "../../context/PreferencesContext";
 import { clsx } from "../../lib/cn";
@@ -367,6 +367,7 @@ function SlaProcess() {
 }
 
 function DepartmentsStrip() {
+  const departments = useStore("departments");
   return (
     <section className="container-x py-20">
       <div className="flex flex-wrap items-end justify-between gap-6">

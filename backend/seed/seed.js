@@ -16,8 +16,9 @@ if (isProd || !env.ALLOW_DEMO_SEED) {
 }
 
 const JALGAON_TALUKAS = [
-  "Jalgaon", "Bhusawal", "Raver", "Chopda", "Yawal", "Amalner",
-  "Lanja", "Rajapur", "Kankavli", "Vaibhavwadi", "Malwan", "Devgad",
+  "Jalgaon", "Bhusawal", "Chopda", "Yawal", "Raver", "Muktainagar", "Bodwad",
+  "Erandol", "Dharangaon", "Amalner", "Parola", "Pachora", "Bhadgaon",
+  "Chalisgaon", "Jamner",
 ];
 
 async function seedDepartments() {
@@ -81,7 +82,7 @@ async function seedComplaints() {
       complaintStatus: "In Progress",
     },
     {
-      personalDetail: { applicantName: "Meera Kadam", email: "meera@example.com", taluka: "Rajapur", village: "Kasaba", landmark: "Near PHC" },
+      personalDetail: { applicantName: "Meera Kadam", email: "meera@example.com", taluka: "Raver", village: "Kasaba", landmark: "Near PHC" },
       mobileNumber: "9765432101",
       complaintData: { complaintTitle: "Potholes on approach road", complaintType: "Roads", departmentName: "Roads & Infrastructure", areaType: "rural", gramPanchayat: "Kasaba", complaintDescription: "The approach road to the primary health centre has deep potholes dangerous for two wheelers.", priority: "High" },
       complaintStatus: "Resolved",

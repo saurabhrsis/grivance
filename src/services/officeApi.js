@@ -124,6 +124,8 @@ export const officeApi = {
     statusWiseGraph: (payload) => post("/complaint-management/get-status-wise-graph", payload),
     departmentPieChart: (payload) => post("/complaint-management/get-department-pie-chart-details", payload),
     userSatisfaction: (payload) => post("/complaint-management/get-user-satisfaction-data", payload),
+    monthlyGraph: () => get("/complaint-management/get-monthly-complaint-graph"),
+    talukaWiseGraph: (payload) => post("/complaint-management/get-taluka-wise-graph-data", payload || {}),
   },
 
   /* ======================= notifications ========================== */

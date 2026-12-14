@@ -27,6 +27,12 @@ export const getCount = asyncHandler(async (_req, res) => {
     WebsiteVisitor.findOne({ key: "total" }).lean(),
   ]);
   const pct = (n) => (total ? Number(((n * 100) / total).toFixed(2)) : 0);
+  const [fresh, closed, rejected, escalated] = await Promise.all([
+    Complaint.countDocuments({ complaintStatus: "New" }),
+    Complaint.countDocuments({ complaintStatus: "Closed" }),
+    Complaint.countDocuments({ complaintStatus: "Rejected" }),
+    Complaint.countDocuments({ escalated: true }),
+  ]);
   ok(res, "Data fetch successfully", {
     countsArray: [
       { title: "Total Complaints", count: total, percentage: 100, color: "#5ECBC4" },
@@ -34,6 +40,13 @@ export const getCount = asyncHandler(async (_req, res) => {
       { title: "Resolved", count: resolved, percentage: pct(resolved), color: "#5BB435" },
       { title: "ReOpened", count: reopened, percentage: pct(reopened), color: "#9B0000" },
     ],
+    extra: {
+      new: fresh,
+      closed,
+      rejected,
+      escalated,
+      resolutionRate: pct(resolved + closed),
+    },
     websiteVisitor: visitor?.counter ?? 0,
   });
 });
