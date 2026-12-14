@@ -15,19 +15,19 @@ if (isProd || !env.ALLOW_DEMO_SEED) {
   process.exit(1);
 }
 
-const RATNAGIRI_TALUKAS = [
-  "Ratnagiri", "Chiplun", "Khed", "Dapoli", "Guhagar", "Sangameshwar",
+const JALGAON_TALUKAS = [
+  "Jalgaon", "Bhusawal", "Raver", "Chopda", "Yawal", "Amalner",
   "Lanja", "Rajapur", "Kankavli", "Vaibhavwadi", "Malwan", "Devgad",
 ];
 
 async function seedDepartments() {
   const defs = [
-    { departmentName: "Water Supply & Sanitation", departmentCode: "WSS", head: "Executive Engineer", services: ["Pipeline leakage", "Water quality", "New connection"], talukas: RATNAGIRI_TALUKAS },
-    { departmentName: "Roads & Infrastructure", departmentCode: "PWD", head: "Superintending Engineer", services: ["Road repair", "Bridge damage", "Street lights"], talukas: RATNAGIRI_TALUKAS },
-    { departmentName: "Health & Family Welfare", departmentCode: "MED", head: "District Health Officer", services: ["Hospital services", "Medicine supply", "Sanitation drive"], talukas: RATNAGIRI_TALUKAS },
-    { departmentName: "Electricity Distribution", departmentCode: "MSED", head: "Superintendent Engineer", services: ["Power outage", "Transformer fault", "Billing issue"], talukas: RATNAGIRI_TALUKAS },
-    { departmentName: "Agriculture & Farmers Welfare", departmentCode: "AGR", head: "District Agriculture Officer", services: ["Crop insurance", "Subsidy enquiry", "Soil testing"], talukas: RATNAGIRI_TALUKAS },
-    { departmentName: "Revenue & Land Records", departmentCode: "REV", head: "District Collector Office", services: ["7/12 extract", "Mutation entry", "Land dispute"], talukas: RATNAGIRI_TALUKAS },
+    { departmentName: "Water Supply & Sanitation", departmentCode: "WSS", head: "Executive Engineer", services: ["Pipeline leakage", "Water quality", "New connection"], talukas: JALGAON_TALUKAS },
+    { departmentName: "Roads & Infrastructure", departmentCode: "PWD", head: "Superintending Engineer", services: ["Road repair", "Bridge damage", "Street lights"], talukas: JALGAON_TALUKAS },
+    { departmentName: "Health & Family Welfare", departmentCode: "MED", head: "District Health Officer", services: ["Hospital services", "Medicine supply", "Sanitation drive"], talukas: JALGAON_TALUKAS },
+    { departmentName: "Electricity Distribution", departmentCode: "MSED", head: "Superintendent Engineer", services: ["Power outage", "Transformer fault", "Billing issue"], talukas: JALGAON_TALUKAS },
+    { departmentName: "Agriculture & Farmers Welfare", departmentCode: "AGR", head: "District Agriculture Officer", services: ["Crop insurance", "Subsidy enquiry", "Soil testing"], talukas: JALGAON_TALUKAS },
+    { departmentName: "Revenue & Land Records", departmentCode: "REV", head: "District Collector Office", services: ["7/12 extract", "Mutation entry", "Land dispute"], talukas: JALGAON_TALUKAS },
   ];
   const created = {};
   for (const d of defs) {
@@ -36,7 +36,7 @@ async function seedDepartments() {
     for (const name of ["Head Office", "Taluka Office"]) {
       await SubDepartment.findOneAndUpdate(
         { subDepartmentName: `${d.departmentName} ${name}`, departmentId: String(doc._id) },
-        { $set: { subDepartmentName: `${d.departmentName} ${name}`, departmentId: String(doc._id), head: d.head, location: "Ratnagiri" } },
+        { $set: { subDepartmentName: `${d.departmentName} ${name}`, departmentId: String(doc._id), head: d.head, location: "Jalgaon" } },
         { upsert: true }
       );
     }
@@ -51,10 +51,10 @@ async function seedDepartments() {
 
 async function seedUsers() {
   const users = [
-    { userId: "admin", userName: "System Administrator", password: "admin123", userType: "Admin", email: "admin@ratnagiri.gov.in", designation: "District Admin" },
-    { userId: "officer", userName: "Department Officer", password: "officer123", userType: "User", email: "officer@ratnagiri.gov.in", designation: "Assistant Engineer", level: 1 },
-    { userId: "care", userName: "Customer Care Executive", password: "care123", userType: "Customer Care", email: "care@ratnagiri.gov.in", designation: "Helpdesk" },
-    { userId: "super", userName: "Shri G. T. Bhosale", password: "super123", userType: "Super User", email: "collector@ratnagiri.gov.in", designation: "Additional Collector", level: 2 },
+    { userId: "admin", userName: "System Administrator", password: "admin123", userType: "Admin", email: "admin@jalgaon.gov.in", designation: "District Admin" },
+    { userId: "officer", userName: "Department Officer", password: "officer123", userType: "User", email: "officer@jalgaon.gov.in", designation: "Assistant Engineer", level: 1 },
+    { userId: "care", userName: "Customer Care Executive", password: "care123", userType: "Customer Care", email: "care@jalgaon.gov.in", designation: "Helpdesk" },
+    { userId: "super", userName: "Dr. S. Harkar", password: "super123", userType: "Super User", email: "collector@jalgaon.gov.in", designation: "Additional Collector", level: 2 },
   ];
   for (const u of users) {
     const existing = await User.findOne({ userId: u.userId });
@@ -69,13 +69,13 @@ async function seedComplaints() {
   if (count > 0) return;
   const samples = [
     {
-      personalDetail: { applicantName: "Sunita Patil", email: "sunita@example.com", taluka: "Chiplun", village: "Nawadi", landmark: "Near bus stand" },
+      personalDetail: { applicantName: "Sunita Patil", email: "sunita@example.com", taluka: "Bhusawal", village: "Nawadi", landmark: "Near bus stand" },
       mobileNumber: "9876543210",
       complaintData: { complaintTitle: "Water pipeline leakage on main road", complaintType: "Water Supply", departmentName: "Water Supply & Sanitation", areaType: "rural", gramPanchayat: "Nawadi", complaintDescription: "Continuous water leakage near the main road for the last five days causing waterlogging.", priority: "High" },
       complaintStatus: "New",
     },
     {
-      personalDetail: { applicantName: "Ramesh Sawant", email: "ramesh@example.com", taluka: "Dapoli", village: "Kol", landmark: "Temple road" },
+      personalDetail: { applicantName: "Ramesh Sawant", email: "ramesh@example.com", taluka: "Chopda", village: "Kol", landmark: "Temple road" },
       mobileNumber: "9823012345",
       complaintData: { complaintTitle: "Street light not working", complaintType: "Electricity", departmentName: "Electricity Distribution", areaType: "rural", gramPanchayat: "Kol", complaintDescription: "Three consecutive street lights on the temple road have been out for a week.", priority: "Medium" },
       complaintStatus: "In Progress",
@@ -91,7 +91,7 @@ async function seedComplaints() {
     const year = new Date().getFullYear();
     const seq = await nextSequence(`complaint-${year}`);
     await Complaint.create({
-      complaintId: `RNG-${year}-${String(seq).padStart(4, "0")}`,
+      complaintId: `JLG-${year}-${String(seq).padStart(4, "0")}`,
       ...s,
       logs: [{ label: "Complaint registered", date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }), note: "Complaint registered through public portal" }],
     });

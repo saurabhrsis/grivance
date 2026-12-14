@@ -11,7 +11,7 @@ import {
   notifications as seedNotifications,
 } from "./mock";
 
-const KEY = "rng-grievance-store-v2";
+const KEY = "jlg-grievance-store-v2";
 
 function seed() {
   return {
@@ -114,7 +114,7 @@ export function nextComplaintId() {
     .map((c) => parseInt(c.id.split("-")[2], 10))
     .filter((n) => !Number.isNaN(n));
   const next = (nums.length ? Math.max(...nums) : 142) + 1;
-  return `RNG-2026-${String(next).padStart(4, "0")}`;
+  return `JLG-2026-${String(next).padStart(4, "0")}`;
 }
 
 /** Create a complaint in the local demo store (used by API mock fallbacks). */
@@ -128,7 +128,7 @@ export function createDemoComplaint(f = {}) {
     category: f.category || "Other",
     department: f.department || "Revenue & Disaster Management",
     subDepartment: f.subDepartment || "",
-    taluka: f.taluka || "Ratnagiri",
+    taluka: f.taluka || "Jalgaon",
     village: f.village || "",
     applicant: f.applicant || "Citizen",
     mobile: mobile ? mobile.slice(0, 2) + "••••" + mobile.slice(-4) : "",

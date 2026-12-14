@@ -1,5 +1,5 @@
 /*
- * Service worker for the Ratnagiri Grievance Portal PWA.
+ * Service worker for the Jalgaon Grievance Portal PWA.
  *
  * Strategy:
  *  - app shell (navigation): network-first with cached fallback, so officers
@@ -9,8 +9,8 @@
  *    so dashboards always show live data (the app has its own mock fallback)
  */
 const VERSION = "v1";
-const SHELL_CACHE = `rng-shell-${VERSION}`;
-const ASSET_CACHE = `rng-assets-${VERSION}`;
+const SHELL_CACHE = `jlg-shell-${VERSION}`;
+const ASSET_CACHE = `jlg-assets-${VERSION}`;
 const PRECACHE = [
   "/",
   "/manifest.webmanifest",
@@ -18,8 +18,8 @@ const PRECACHE = [
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon-180.png",
-  "/images/ratnagiri-logo.png",
-  "/images/ratnagiri-favicon.png",
+  "/images/jalgaon-logo.png",
+  "/images/jalgaon-favicon.png",
 ];
 
 const API_PREFIXES = [

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
-import { Landmark, MapPin, Users, FileCheck2, Ruler, Waves, Anchor } from "lucide-react";
+import { Landmark, MapPin, Users, FileCheck2, Ruler, Waves, Anchor, ExternalLink } from "lucide-react";
 import { district, adminTeam, talukas } from "../../data/district";
 import { famous, places } from "../../data/i18n";
 import { SectionHeading, Avatar, Reveal } from "../../components/ui";
@@ -18,12 +18,12 @@ const factIcons = [Ruler, Landmark, MapPin, Waves, Users, Anchor];
 export default function About() {
   const { t, lang } = usePreferences();
   const facts = [
-    { value: "8,208 km²", label: t("about.f1") },
-    { value: "Ratnagiri", label: t("about.f2") },
-    { value: "9", label: t("about.f3") },
-    { value: "220 km", label: t("about.f4") },
-    { value: "1.6 million+", label: t("about.f5") },
-    { value: "Konkan", label: t("about.f6") },
+    { value: "11,765 km²", label: t("about.f1") },
+    { value: "Jalgaon", label: t("about.f2") },
+    { value: "15", label: t("about.f3") },
+    { value: "Tapi & Girna", label: t("about.f4") },
+    { value: "4.2 million+", label: t("about.f5") },
+    { value: "Nashik", label: t("about.f6") },
   ];
   const famousList = famous[lang] || famous.en;
   const placesList = places[lang] || places.en;
@@ -92,7 +92,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Know Ratnagiri */}
+      {/* Know Jalgaon */}
       <section className="container-x py-16">
         <div className="grid items-start gap-12 lg:grid-cols-[1.15fr_.85fr]">
           <div>
@@ -161,6 +161,22 @@ export default function About() {
         </div>
       </section>
 
+      {/* District map */}
+      <section className="container-x pb-16">
+        <SectionHeading kicker={t("map.kicker")} title={t("map.title")} sub={t("map.sub")} />
+        <div className="card mt-10 overflow-hidden">
+          <img src="/images/jalgaon-map.jpg" alt={t("map.title")} className="w-full bg-white object-contain p-6" />
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-100 px-6 py-4">
+            <p className="text-sm text-ink-500">
+              {district.name} · Nashik Division · {talukas.length} talukas
+            </p>
+            <a href="/images/jalgaon-map.jpg" target="_blank" rel="noopener noreferrer" className="btn-ghost !py-2 text-sm">
+              <ExternalLink size={15} /> {t("map.full")}
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Geography */}
       <section className="container-x pb-16">
         <div className="card overflow-hidden">
@@ -176,7 +192,7 @@ export default function About() {
                 ))}
               </div>
             </div>
-            <img src="/images/hero-konkan-coast.jpg" alt="Ratnagiri coastline" className="h-full min-h-[300px] w-full object-cover sm:min-h-[340px]" />
+            <img src="/images/jalgaon-hero-1.jpg" alt="Jalgaon banana farms" className="h-full min-h-[300px] w-full object-cover sm:min-h-[340px]" />
           </div>
         </div>
       </section>

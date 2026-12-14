@@ -137,7 +137,7 @@ export default function DashboardLayout() {
         {/* brand */}
         <div className="flex items-center gap-2.5 border-b border-white/10 px-5 py-4">
           <Link to="/" className="flex items-center gap-2.5">
-            <img src="/images/ratnagiri-logo.png" alt="Ratnagiri emblem" className="h-11 w-auto object-contain" />
+            <img src="/images/jalgaon-logo.png" alt="Jalgaon emblem" className="h-11 w-auto object-contain" />
             <span>
               <span className="block text-sm font-bold text-white">{district.portalName}</span>
               <span className="block text-[11px] text-royal-300">Office Dashboard</span>

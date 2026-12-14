@@ -272,7 +272,7 @@ export function Timeline({ items }) {
 }
 
 /* ---------- Progress ring ---------- */
-export function ProgressRing({ value = 0, size = 72, stroke = 8, color = "#3448e6", track = "#e3eaf2", children }) {
+export function ProgressRing({ value = 0, size = 72, stroke = 8, color = "#2850e0", track = "#e3eaf2", children }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return (

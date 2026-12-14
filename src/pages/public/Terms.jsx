@@ -6,8 +6,8 @@ export default function Terms() {
     <LegalLayout kicker="Legal" title="Terms & Conditions" updated="01 December 2026">
       <Clause n="1" title="Acceptance of terms">
         <p>
-          By accessing or using the Ratnagiri Grievance Portal (“the Portal”), operated by the District
-          Administration, Ratnagiri, you agree to be bound by these Terms & Conditions. If you do not agree,
+          By accessing or using the Jalgaon Grievance Portal (“the Portal”), operated by the District
+          Administration, Jalgaon, you agree to be bound by these Terms & Conditions. If you do not agree,
           please do not use the Portal.
         </p>
       </Clause>
@@ -49,7 +49,7 @@ export default function Terms() {
       <Clause n="7" title="Governing law">
         <p>
           These terms are governed by the laws of India and the State of Maharashtra. Disputes fall within
-          the exclusive jurisdiction of courts at Ratnagiri, Maharashtra.
+          the exclusive jurisdiction of courts at Jalgaon, Maharashtra.
         </p>
       </Clause>
     </LegalLayout>

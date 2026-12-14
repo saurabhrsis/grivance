@@ -63,7 +63,7 @@ export default function TrackComplaint() {
               <Field label={t("track.id")}>
                 <div className="relative">
                   <FileSearch size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
-                  <Input className="pl-10" placeholder="e.g. RNG-2026-0142" value={id}
+                  <Input className="pl-10" placeholder="e.g. JLG-2026-0142" value={id}
                     onChange={(e) => setId(e.target.value)} />
                 </div>
               </Field>
@@ -87,7 +87,7 @@ export default function TrackComplaint() {
             </button>
             <p className="mt-3 text-center text-xs text-ink-400">
               Try the demo ID <button type="button" className="font-semibold text-royal-600 hover:underline"
-                onClick={() => { setId("RNG-2026-0142"); setMobile("4412"); }}>RNG-2026-0142</button>
+                onClick={() => { setId("JLG-2026-0142"); setMobile("4412"); }}>JLG-2026-0142</button>
             </p>
           </form>
         </div>

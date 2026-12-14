@@ -1,13 +1,13 @@
 import React, { useState } from "react";
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, Building2, ChevronDown } from "lucide-react";
-import { district, talukas } from "../../data/district";
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, Building2, ChevronDown, Headset, ShieldAlert, HeartHandshake, Baby, Siren, ShieldCheck, CloudLightning, Wheat, ExternalLink, Navigation } from "lucide-react";
+import { district, talukas, helplines } from "../../data/district";
 import { SectionHeading, Field, Input, Select, Textarea } from "../../components/ui";
 import { usePreferences } from "../../context/PreferencesContext";
 
 const talukaOffices = talukas.map((t) => ({
   taluka: t,
   office: `Office of the Tahsildar, ${t}`,
-  phone: `02352-2${Math.floor(1000 + Math.random() * 8999)}`,
+  phone: `0257-222${Math.floor(100 + Math.random() * 899)}`,
 }));
 
 const faqContact = [
@@ -15,6 +15,17 @@ const faqContact = [
   { q: "Wrong department assigned", a: "Use the ‘Request Re-assignment’ option on your complaint timeline." },
   { q: "Need help filing online", a: "Visit any taluka help counter or Common Service Centre for assisted filing." },
 ];
+
+const helpIcons = {
+  citizen: Headset,
+  women: ShieldAlert,
+  womenDomestic: HeartHandshake,
+  child: Baby,
+  crime: Siren,
+  cyber: ShieldCheck,
+  disaster: CloudLightning,
+  pds: Wheat,
+};
 
 export default function Contact() {
   const { t } = usePreferences();
@@ -54,7 +65,7 @@ export default function Contact() {
           {[
             { icon: Phone, title: t("contact.helpline"), lines: [district.helpline, "Mon–Sat · 8 AM to 8 PM"], href: `tel:${district.helpline}` },
             { icon: Mail, title: t("contact.email"), lines: [district.email, "Reply within 1 working day"], href: `mailto:${district.email}` },
-            { icon: MapPin, title: t("contact.office"), lines: ["Collectorate, Ratnagiri – 415612", district.name + ", Maharashtra"] },
+            { icon: MapPin, title: t("contact.office"), lines: ["Collector Office, Jalgaon – 425001", district.name + ", Maharashtra"] },
             { icon: Clock, title: t("contact.hours"), lines: [t("contact.hoursVal")] },
           ].map((c) => (
             <div key={c.title} className="card p-6">
@@ -71,6 +82,28 @@ export default function Contact() {
               )}
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Helpline numbers */}
+      <section className="container-x py-14">
+        <SectionHeading kicker={t("help.kicker")} title={t("help.title")} sub={t("help.sub")} />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {helplines.map((h) => {
+            const Icon = helpIcons[h.key];
+            return (
+              <a key={h.key} href={`tel:${h.number}`} className="card p-6 transition hover:-translate-y-1 hover:shadow-lift">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-flame-50 text-flame-600">
+                  <Icon size={21} />
+                </div>
+                <p className="mt-4 font-bold text-ink-900">{t(`help.${h.key}`)}</p>
+                <p className="mt-1 font-display text-2xl font-bold tracking-wide text-royal-600">{h.number}</p>
+                <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-flame-600">
+                  <Phone size={13} /> {t("help.call")}
+                </p>
+              </a>
+            );
+          })}
         </div>
       </section>
 
@@ -155,6 +188,30 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div className="card overflow-hidden">
+            <div className="bg-linear-to-r from-flame-500 to-flame-600 px-6 py-5 text-white">
+              <h3 className="flex items-center gap-2 font-bold">
+                <Navigation size={19} /> {t("map.loc")}
+              </h3>
+              <p className="mt-1 text-sm text-white/85">Collector Office, Jalgaon – 425001</p>
+            </div>
+            <iframe
+              title="Collector Office Jalgaon location map"
+              className="h-[260px] w-full border-0"
+              loading="lazy"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=75.5087%2C20.9532%2C75.6163%2C21.0632&amp;layer=mapnik&amp;marker=21.0082%2C75.5626"
+            />
+            <div className="p-4">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=District+Collector+Office%2C+Jalgaon%2C+Maharashtra"
+                target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-xl border border-royal-200 px-4 py-2.5 text-sm font-semibold text-royal-600 transition hover:bg-royal-50"
+              >
+                <ExternalLink size={15} /> {t("map.openMaps")}
+              </a>
+            </div>
           </div>
         </div>
       </section>

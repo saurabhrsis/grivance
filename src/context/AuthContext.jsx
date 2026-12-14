@@ -13,7 +13,7 @@ export function useStore(coll) {
 }
 
 /* ------------ auth (real backend + demo fallback) ------------ */
-const AUTH_KEY = "rng-grievance-auth";
+const AUTH_KEY = "jlg-grievance-auth";
 
 const DEMO_ACCOUNTS = [
   {
@@ -23,8 +23,8 @@ const DEMO_ACCOUNTS = [
     role: "Admin",
     name: "Smt. A. R. Deshmukh",
     designation: "District Collector",
-    department: "Collectorate, Ratnagiri",
-    email: "collector.ratnagiri@example.gov.in",
+    department: "Collector Office, Jalgaon",
+    email: "collector.jalgaon@example.gov.in",
   },
   {
     id: "A02",
@@ -43,7 +43,7 @@ const DEMO_ACCOUNTS = [
     role: "Customer Care",
     name: "Smt. P. R. Kadam",
     designation: "Customer Care Executive",
-    department: "Collectorate, Ratnagiri",
+    department: "Collector Office, Jalgaon",
     email: "pkadam@example.gov.in",
   },
   {
@@ -53,7 +53,7 @@ const DEMO_ACCOUNTS = [
     role: "Super User",
     name: "Shri G. T. Bhosale",
     designation: "Additional Collector",
-    department: "Collectorate, Ratnagiri",
+    department: "Collector Office, Jalgaon",
     email: "addl.collector@example.gov.in",
   },
 ];

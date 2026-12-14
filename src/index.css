@@ -12,34 +12,34 @@
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
 
   /* brand primary: vivid royal blue */
-  --color-royal-50: #eef2ff;
-  --color-royal-100: #dfe6ff;
-  --color-royal-200: #c4d0ff;
-  --color-royal-300: #9db0fe;
-  --color-royal-400: #7188fb;
-  --color-royal-500: #4c63f5;
-  --color-royal-600: #3448e6;
-  --color-royal-700: #2936c4;
-  --color-royal-800: #262f9c;
-  --color-royal-900: #242c7c;
-  --color-royal-950: #161b4b;
+  --color-royal-50: #eef3ff;
+  --color-royal-100: #dce6ff;
+  --color-royal-200: #bfd1ff;
+  --color-royal-300: #92b0fe;
+  --color-royal-400: #6189fa;
+  --color-royal-500: #3b66f3;
+  --color-royal-600: #2850e0;
+  --color-royal-700: #203fbe;
+  --color-royal-800: #1e3697;
+  --color-royal-900: #1c2f78;
+  --color-royal-950: #111c49;
 
   /* accent: vivid flame orange */
-  --color-flame-50: #fff4e8;
-  --color-flame-100: #ffe5cc;
-  --color-flame-200: #ffc597;
-  --color-flame-300: #ff9e5c;
-  --color-flame-400: #ff7420;
-  --color-flame-500: #f96007;
-  --color-flame-600: #e44704;
-  --color-flame-700: #bd3507;
-  --color-flame-800: #962c0e;
-  --color-flame-900: #7a270f;
+  --color-flame-50: #fff5e6;
+  --color-flame-100: #ffe6c7;
+  --color-flame-200: #fec793;
+  --color-flame-300: #fda356;
+  --color-flame-400: #fb7b1c;
+  --color-flame-500: #f06208;
+  --color-flame-600: #d94a04;
+  --color-flame-700: #b23707;
+  --color-flame-800: #8c2c0e;
+  --color-flame-900: #722611;
 
   /* gold highlight */
-  --color-gold-300: #f8d477;
-  --color-gold-400: #f7c948;
-  --color-gold-500: #eeb111;
+  --color-gold-300: #f8d16c;
+  --color-gold-400: #f5c13e;
+  --color-gold-500: #e8a80e;
 
   /* neutrals: cool slate */
   --color-ink-50: #f2f5f9;
@@ -66,7 +66,7 @@
   --shadow-soft: 0 2px 12px rgba(16, 22, 29, 0.06);
   --shadow-card: 0 8px 30px rgba(16, 22, 29, 0.08);
   --shadow-lift: 0 18px 50px rgba(16, 22, 29, 0.16);
-  --shadow-glow: 0 0 0 4px rgba(76, 99, 245, 0.14);
+  --shadow-glow: 0 0 0 4px rgba(59, 102, 243, 0.16);
 
   --radius-2xl: 1.15rem;
   --radius-3xl: 1.6rem;
@@ -119,16 +119,16 @@
   --color-ink-950: #0c1218;
   /* brand text shades lighten on dark surfaces; their gradient/background
      uses always sit under white text, so this is safe everywhere */
-  --color-royal-50: #172046;
-  --color-royal-500: #6175f7;
-  --color-royal-600: #7d8ff8;
-  --color-royal-700: #93a3fa;
-  --color-flame-50: #2b1c10;
-  --color-flame-500: #ff7b33;
-  --color-flame-600: #ff8a4d;
-  --color-flame-700: #ffa06b;
+  --color-royal-50: #16224a;
+  --color-royal-500: #6b93f9;
+  --color-royal-600: #86a7fb;
+  --color-royal-700: #a3bcfc;
+  --color-flame-50: #2c1c0d;
+  --color-flame-500: #ff8a2e;
+  --color-flame-600: #ff9748;
+  --color-flame-700: #ffaf70;
   --color-gold-50: #2a2210;
-  --color-gold-600: #e8b64a;
+  --color-gold-600: #eab84f;
   --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.3);
   --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.35);
   --shadow-lift: 0 18px 50px rgba(0, 0, 0, 0.5);

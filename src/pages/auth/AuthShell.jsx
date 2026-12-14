@@ -8,7 +8,7 @@ export default function AuthShell({ title, subtitle, children }) {
     <div className="flex min-h-screen lg:h-screen lg:overflow-hidden">
       {/* Left: brand panel */}
       <div className="relative hidden w-[44%] overflow-hidden lg:block">
-        <img src="/images/hero-ratnagiri.jpg" alt="Ratnagiri coast" className="absolute inset-0 h-full w-full object-cover" />
+        <img src="/images/jalgaon-hero-1.jpg" alt="Jalgaon farmland" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-br from-ink-950/92 via-royal-950/75 to-royal-800/50" />
         <div className="relative flex h-full flex-col justify-between overflow-hidden p-10">
           <div className="flex items-center gap-3">
@@ -26,7 +26,7 @@ export default function AuthShell({ title, subtitle, children }) {
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-white/80">
               The office dashboard for departments, customer care, super users and district
-              administrators of Ratnagiri. Monitor every complaint from registration to
+              administrators of Jalgaon. Monitor every complaint from registration to
               citizen-verified closure.
             </p>
             <div className="mt-8 flex items-center gap-3 text-sm text-white/80">
@@ -48,7 +48,7 @@ export default function AuthShell({ title, subtitle, children }) {
             <ArrowLeft size={16} /> Back to portal
           </Link>
           <Link to="/" className="flex items-center gap-2 lg:hidden">
-            <img src="/images/ratnagiri-logo.png" alt="Ratnagiri emblem" className="h-9 w-auto object-contain" />
+            <img src="/images/jalgaon-logo.png" alt="Jalgaon emblem" className="h-9 w-auto object-contain" />
             <span className="text-sm font-bold text-ink-900">{district.portalName}</span>
           </Link>
         </div>
@@ -56,7 +56,7 @@ export default function AuthShell({ title, subtitle, children }) {
         <div className="flex flex-1 items-center justify-center px-6 py-10">
           <div className="w-full max-w-md animate-fadeUp">
             <div className="mb-6 hidden items-center justify-center gap-3 lg:flex">
-              <img src="/images/ratnagiri-logo.png" alt="Ratnagiri emblem" className="h-14 w-auto object-contain" />
+              <img src="/images/jalgaon-logo.png" alt="Jalgaon emblem" className="h-14 w-auto object-contain" />
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-ink-900">{title}</h1>
             {subtitle && <p className="mt-2 text-sm leading-relaxed text-ink-500">{subtitle}</p>}

@@ -6,9 +6,9 @@ import { usePreferences } from "../context/PreferencesContext";
 import { clsx } from "../lib/cn";
 import InstallAppButton from "./InstallAppButton";
 
-function RatnagiriLogo({ size = "md" }) {
+function DistrictLogo({ size = "md" }) {
   const box = size === "sm" ? "h-10" : "h-11";
-  return <img src="/images/ratnagiri-logo.png" alt="Ratnagiri Nagar Parishad emblem" className={clsx("w-auto object-contain", box)} />;
+  return <img src="/images/jalgaon-logo.png" alt="Jalgaon district emblem" className={clsx("w-auto object-contain", box)} />;
 }
 
 function Logo({ light = false }) {
@@ -16,7 +16,7 @@ function Logo({ light = false }) {
   return (
     <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
       <span className="shrink-0">
-        <RatnagiriLogo />
+        <DistrictLogo />
       </span>
       <span className="min-w-0 leading-tight">
         <span

@@ -1,7 +1,7 @@
-# Ratnagiri Grievance Portal · जनसमाधान
+# Jalgaon Grievance Portal · जनसमाधान
 
 A complete, modern rebuild of the district **Public Grievance Redressal System**: this time for
-**Ratnagiri district** (Konkan Division, Maharashtra), with a fresh design language that moves away
+**Jalgaon district** (Nashik Division, Maharashtra, the Banana City of India), with a fresh design language that moves away
 from traditional government-software look-and-feel.
 
 > 🖥️ **Backend included** (`backend/`): the legacy Vande Mataram Node/MongoDB backend, converted to a
@@ -14,7 +14,7 @@ from traditional government-software look-and-feel.
 
 > 🎨 Design system: vivid **royal blue** (#4c63f5) + **flame orange** (#f96007) + gold accents, soft
 > cards, glass headers, Inter typography. A clean, contemporary SaaS-style experience with no dull
-> greens. The official **Ratnagiri Nagar Parishad** emblem and the **Government of Maharashtra** mudra
+> greens. The official **Jalgaon district** seal and the **Government of Maharashtra** mudra
 > are used in the header, footer and auth screens.
 
 ## ✨ What's inside
@@ -26,7 +26,7 @@ from traditional government-software look-and-feel.
 | **Raise a Complaint** | 3-step flow: mobile OTP verification → complaint form (category, taluka, village, priority) → confirmation with complaint ID |
 | **Track Complaint** | Lookup by complaint ID + mobile, full status timeline, SLA info |
 | **Departments** | All 10 district departments with heads & coverage |
-| **About / Contact / FAQ / Terms / Privacy** | Full content pages incl. Know Ratnagiri (facts, famous things and places to visit with real photographs), contact form, taluka office directory |
+| **About / Contact / FAQ / Terms / Privacy** | Full content pages incl. Know Jalgaon (facts, famous things and places to visit with real photographs), contact form, taluka office directory |
 | **Gallery** | Photo grid + video cards with fullscreen lightbox (keyboard arrows, continuous browsing); videos embed from YouTube |
 
 ### Office dashboard (role-based)
@@ -45,7 +45,7 @@ from traditional government-software look-and-feel.
 
 > Privacy: complaint data is never listed publicly. Citizens can only view their own complaint and its full details through Track Complaint (complaint ID + registered mobile).
 >
-> Branding: the official Ratnagiri Nagar Parishad emblem is used as the favicon and across the header, dashboard sidebar and auth screens (transparent logo asset `public/images/ratnagiri-logo.png`).
+> Branding: the official Jalgaon district seal is used as the favicon and across the header, dashboard sidebar and auth screens (transparent logo asset `public/images/jalgaon-logo.png`).
 
 ## 🧭 Demo accounts
 
@@ -57,7 +57,7 @@ from traditional government-software look-and-feel.
 | Super User (Additional Collector) | `super` | `super123` |
 
 ## 🏛 District data
-- **9 talukas**: Ratnagiri, Chiplun, Dapoli, Guhagar, Khed, Lanja, Mandangad, Rajapur, Sangameshwar
+- **15 talukas**: Jalgaon, Bhusawal, Chopda, Yawal, Raver, Muktainagar, Bodwad, Erandol, Dharangaon, Amalner, Parola, Pachora, Bhadgaon, Chalisgaon, Jamner
 - 10 departments, complaint categories, gram panchayats, taluka offices
 - All complaint/officer data is **sample data** for demonstration: no real citizen information.
 
@@ -98,7 +98,7 @@ node scripts/smoke.mjs   # SSR smoke test of every route
 ## 📁 Structure
 ```
 src/
-├── data/            # Ratnagiri district data, mock dataset, client store
+├── data/            # Jalgaon district data, mock dataset, client store
 ├── context/         # Auth (demo, role-based)
 ├── components/      # Shared UI kit (badges, tables, modals, timeline…) + public layout
 ├── lib/             # cn(), date helpers

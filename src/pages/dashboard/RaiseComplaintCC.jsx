@@ -103,7 +103,7 @@ export default function RaiseComplaintCC() {
           return mockResponse({ complaintId: id, message: "Complaint registered (demo)" });
         }
       );
-      setComplaintId(res?.data?.complaintId || "RNG-2026-XXXX");
+      setComplaintId(res?.data?.complaintId || "JLG-2026-XXXX");
       setStep(2);
       window.scrollTo({ top: 0, behavior: "instant" });
     } catch (err) {

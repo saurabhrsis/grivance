@@ -95,8 +95,8 @@ export default function Overview() {
               <AreaChart data={monthlyTrend} margin={{ top: 5, right: 5, left: -18, bottom: 0 }}>
                 <defs>
                   <linearGradient id="gReg" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#4c63f5" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#4c63f5" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#3b66f3" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="#3b66f3" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="gRes" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#ff7420" stopOpacity={0.3} />
@@ -109,8 +109,8 @@ export default function Overview() {
                 <Tooltip
                   contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12, boxShadow: "0 8px 30px rgba(18,33,42,.08)" }}
                 />
-                <Area type="monotone" dataKey="registered" stroke="#3448e6" strokeWidth={2.5} fill="url(#gReg)" name="Registered" />
-                <Area type="monotone" dataKey="resolved" stroke="#f96007" strokeWidth={2.5} fill="url(#gRes)" name="Resolved" />
+                <Area type="monotone" dataKey="registered" stroke="#2850e0" strokeWidth={2.5} fill="url(#gReg)" name="Registered" />
+                <Area type="monotone" dataKey="resolved" stroke="#f06208" strokeWidth={2.5} fill="url(#gRes)" name="Resolved" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -201,7 +201,7 @@ export default function Overview() {
                   <XAxis type="number" hide />
                   <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#4c7887" }} axisLine={false} tickLine={false} width={86} />
                   <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e3eaf2", fontSize: 12 }} />
-                  <Bar dataKey="value" fill="#4c63f5" radius={[0, 8, 8, 0]} barSize={18} name="Complaints" />
+                  <Bar dataKey="value" fill="#3b66f3" radius={[0, 8, 8, 0]} barSize={18} name="Complaints" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
