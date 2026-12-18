@@ -42,7 +42,7 @@ function toRow(c) {
 
 async function sendWorkbook(res, sheetName, columns, rows, filename) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Vande Mataram Grievance Portal";
+  workbook.creator = "Nagpur Grievance Workflow Prototype";
   const sheet = workbook.addWorksheet(sheetName);
   sheet.columns = columns.map((c) => ({ header: c.header, key: c.key, width: 22 }));
   rows.forEach((r) => sheet.addRow(r));

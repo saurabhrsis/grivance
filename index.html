@@ -2,28 +2,43 @@
 <html lang="mr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/images/jalgaon-favicon.png" />
+    <link rel="icon" type="image/png" href="/images/nagpur-favicon.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2850e0" />
-    <meta name="application-name" content="जनसमाधान" />
+    <meta name="application-name" content="जनसमाधान · नागपूर" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="जनसमाधान" />
+    <meta name="apple-mobile-web-app-title" content="जनसमाधान · नागपूर" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta
       name="description"
-      content="Jalgaon District Quick Grievance Portal (जनसमाधान): not just e-Grievance, it's Quick Grievance. Raise, track and resolve citizen complaints online, every complaint resolved within 30 days."
+      content="Independent grievance-workflow prototype for Nagpur District. Complaints and statistics are synthetic samples; not an official government service."
     />
-    <title>Jalgaon Grievance Portal · जनसमाधान</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Nagpur District Grievance Prototype · जनसमाधान</title>
   </head>
   <body>
     <script>
-      // apply saved theme before first paint to avoid a flash
+      // Migrate harmless preferences before first paint; never reuse prior district-specific data or sessions.
       try {
-        if (localStorage.getItem("jlg-theme") === "dark") document.documentElement.classList.add("dark");
-        var fs = localStorage.getItem("jlg-font-scale");
+        document.cookie = "vandeMataramToken=; path=/; max-age=0; SameSite=Lax";
+        document.cookie = "ngpPrototypeToken=; path=/; max-age=0; SameSite=Lax";
+        [["jlg-theme", "ngp-theme"], ["jlg-font-scale", "ngp-font-scale"], ["jlg-lang", "ngp-lang"]].forEach(function (pair) {
+          var value = localStorage.getItem(pair[0]);
+          if (localStorage.getItem(pair[1]) == null && value != null) localStorage.setItem(pair[1], value);
+          localStorage.removeItem(pair[0]);
+        });
+        localStorage.removeItem("ngp-auth-token");
+        localStorage.removeItem("jlg-grievance-auth");
+        localStorage.removeItem("jlg-grievance-store-v2");
+        for (var i = localStorage.length - 1; i >= 0; i -= 1) {
+          var key = localStorage.key(i);
+          if (key && key.indexOf("jlg-") === 0) localStorage.removeItem(key);
+        }
+        if (localStorage.getItem("ngp-theme") === "dark") document.documentElement.classList.add("dark");
+        var fs = localStorage.getItem("ngp-font-scale");
         if (fs === "sm") document.documentElement.style.fontSize = "14px";
         if (fs === "lg") document.documentElement.style.fontSize = "18px";
       } catch (e) {}

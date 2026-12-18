@@ -3,7 +3,6 @@ import {
   Bell, BellOff, CheckCheck, AlertTriangle, UserPlus, CheckCircle2, RefreshCcw, Info, Mail,
 } from "lucide-react";
 import { list, update } from "../../data/store";
-import { officeApi } from "../../services/officeApi";
 import { clsx } from "../../lib/cn";
 import { EmptyState, Toast } from "../../components/ui";
 
@@ -31,9 +30,7 @@ export default function Notifications() {
 
   const markAll = () => {
     items.forEach((n) => n.read === false && update("notifications", n.id, { read: true }));
-    // best-effort sync: POST /complaint-management/mark-notification-as-seen
-    officeApi.notification.markAsSeen({ all: true }).catch(() => {});
-    setToast({ title: "All notifications marked as read" });
+    setToast({ title: "Sample notifications marked as read" });
   };
 
   return (
@@ -52,7 +49,7 @@ export default function Notifications() {
             )}
           </h1>
           <p className="mt-1 text-sm text-ink-500">
-            Complaint assignments, escalations, SLA reminders and system announcements.
+            Synthetic notification examples only; this prototype sends no email, SMS, assignment, or government alert.
           </p>
         </div>
         <button className="btn-ghost btn-sm" onClick={markAll} disabled={unread === 0}>

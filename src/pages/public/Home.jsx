@@ -2,17 +2,17 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import {
   FilePlus2, SearchCheck, Building2, PhoneCall, ArrowRight, ShieldCheck,
-  Clock, TrendingUp, Users, MapPin, Star, ChevronRight, ChevronLeft,
+  Clock, TrendingUp, Users, MapPin, ChevronRight, ChevronLeft, ExternalLink,
   ClipboardCheck, Route, ShieldAlert, BadgeCheck,
 } from "lucide-react";
-import { district, adminTeam, categories, helplines } from "../../data/district";
+import { district, categories, helplines, divisionalCommissioner, districtCollector, divisionDistricts } from "../../data/district";
 import { faqs as i18nFaqs } from "../../data/i18n";
 import { counts } from "../../data/store";
-import { publicApi } from "../../services/publicApi";
 import { useStore } from "../../context/AuthContext";
 import { SectionHeading, ProgressRing, Avatar, Reveal } from "../../components/ui";
 import { usePreferences } from "../../context/PreferencesContext";
 import { clsx } from "../../lib/cn";
+import PlaceArtwork from "../../components/PlaceArtwork";
 
 const counterTone = {
   total: { icon: FilePlus2, tone: "text-royal-600 bg-royal-50" },
@@ -23,7 +23,11 @@ const counterTone = {
 
 const heroSlides = (t) => [
   {
-    img: "/images/jalgaon-hero-1.jpg",
+    img: "/images/nagpur-metro-wardha-road.webp",
+    credit: "Nagpur Metro · Wardha Road skyline — Heramb2",
+    source: "https://commons.wikimedia.org/wiki/File:Nagpur-Metro.webp",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     kicker: t("hero.tag"),
     h1a: t("hero.h1a"),
     h1b: t("hero.h1b"),
@@ -31,15 +35,11 @@ const heroSlides = (t) => [
     sub: t("hero.sub"),
   },
   {
-    img: "/images/jalgaon-hero-2.jpg",
-    kicker: t("hero.s2.kicker"),
-    h1a: t("hero.s2.h1a"),
-    h1b: t("hero.s2.h1b"),
-    h1c: t("hero.s2.h1c"),
-    sub: t("hero.s2.sub"),
-  },
-  {
-    img: "/images/jalgaon-hero-3.jpg",
+    img: "/images/nagpur-oranges.jpg",
+    credit: "Nagpur oranges — Ranjithkumar Murugesan",
+    source: "https://commons.wikimedia.org/wiki/File:NAGPUR_ORANGE.jpg",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
     kicker: t("hero.s3.kicker"),
     h1a: t("hero.s3.h1a"),
     h1b: t("hero.s3.h1b"),
@@ -50,26 +50,9 @@ const heroSlides = (t) => [
 
 function Hero() {
   const { t } = usePreferences();
-  const [visitors, setVisitors] = useState(district.websiteVisitors);
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const slides = heroSlides(t);
-
-  useEffect(() => {
-    let alive = true;
-    // legacy endpoints: POST /public-portal/website-visitor, GET /public-portal/get-count
-    publicApi.webSiteVisitors().catch(() => {});
-    publicApi
-      .fetchCounts()
-      .then((res) => {
-        const v = res?.data?.websiteVisitor;
-        if (alive && typeof v === "number") setVisitors(v);
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, []);
 
   useEffect(() => {
     if (paused) return undefined;
@@ -93,11 +76,22 @@ function Hero() {
           className={clsx("absolute inset-0 transition-opacity duration-1000", i === idx ? "opacity-100" : "opacity-0")}
           aria-hidden={i !== idx}
         >
-          <img src={sl.img} alt="" className="h-full w-full object-cover" />
+          <img src={sl.img} alt="" className="h-full w-full object-cover" loading={i === 0 ? "eager" : "lazy"} />
           <div className="absolute inset-0 bg-linear-to-r from-ink-950/92 via-ink-950/70 to-royal-950/40" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(76,99,245,0.22),transparent_55%)]" />
         </div>
       ))}
+
+      {/* Current photo attribution is visible and linked to the source and licence. */}
+      <div className="absolute bottom-[62px] left-4 z-20 max-w-[calc(100%-9rem)] rounded-lg border border-white/15 bg-ink-950/55 px-3 py-1.5 text-[10px] leading-snug text-white/85 shadow-sm backdrop-blur sm:left-6 sm:max-w-none lg:left-10">
+        <a href={s.source} target="_blank" rel="noreferrer" className="underline decoration-white/40 underline-offset-2 hover:text-white">
+          Photo: {s.credit}
+        </a>
+        <span> · </span>
+        <a href={s.licenseUrl} target="_blank" rel="noreferrer" className="underline decoration-white/40 underline-offset-2 hover:text-white">
+          {s.license}
+        </a>
+      </div>
 
       {/* content */}
       <div className="relative flex min-h-[calc(100svh-104px)] items-center">
@@ -145,7 +139,7 @@ function Hero() {
                 <Clock size={16} className="text-emerald-300" /> {t("hero.sla")}
               </span>
               <span className="flex items-center gap-2">
-                <Users size={16} className="text-emerald-300" /> {visitors.toLocaleString("en-IN")}+ {t("hero.served")}
+                <Users size={16} className="text-emerald-300" /> {counts().total.toLocaleString("en-IN")} {t("hero.served")}
               </span>
             </div>
           </div>
@@ -269,14 +263,13 @@ function Counters() {
           <ProgressRing value={c.resolutionRate} size={130} stroke={11} color="#ff7420" track="rgba(255,255,255,0.15)">
             <div>
               <p className="text-2xl font-bold text-white">{c.resolutionRate}%</p>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-royal-200">Resolved</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-royal-200">{t("stats.resolved")}</p>
             </div>
           </ProgressRing>
           <div>
             <p className="text-lg font-bold text-white">{t("stats.rate")}</p>
             <p className="mt-1 text-sm text-royal-100/85">
-              {(c.resolved + c.closed).toLocaleString("en-IN")} of {c.total.toLocaleString("en-IN")} complaints
-              resolved or closed with citizen feedback.
+              {(c.resolved + c.closed).toLocaleString("en-IN")} of {c.total.toLocaleString("en-IN")} sample records. {t("stats.rateDetail")}
             </p>
           </div>
           <Link to="/track-complaint" className="btn mt-2 border border-white/20 bg-white/10 text-white hover:bg-white/20 btn-sm">
@@ -374,8 +367,8 @@ function DepartmentsStrip() {
         <SectionHeading
           center={false}
           kicker="Departments"
-          title="Routed to the right desk, automatically"
-          subtitle="Complaints are auto-assigned to the concerned department and taluka officer based on category and location."
+          title="Sample department routing"
+          subtitle="The prototype shows category-to-department mapping only; it is not connected to live Nagpur District offices."
         />
         <Link to="/departments" className="btn-ghost">
           All departments <ArrowRight size={16} />
@@ -419,29 +412,48 @@ function DepartmentsStrip() {
 }
 
 function Administration() {
+  const commissioner = divisionalCommissioner;
   return (
     <section className="relative overflow-hidden bg-ink-950 py-20 text-white">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(76,99,245,0.18),transparent_55%)]" />
       <div className="container-x relative">
         <SectionHeading
           light
-          kicker="District administration"
-          title="Led by the Collector, Jalgaon"
-          subtitle="The District Grievance Redressal Committee reviews escalated and time-barred complaints every week."
+          kicker="Nagpur Division · Administrative leadership"
+          title="Vijayalakshmi Prasanna Bidari, IAS"
+          subtitle="The official divisional website lists Smt. Bidari as Divisional Commissioner. Nagpur District is one of six districts in the division; district administration is separately led by the Collector. This independent prototype does not imply her authorship, commissioning, or endorsement."
         />
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {adminTeam.map((m) => (
-            <div key={m.name} className="rounded-2xl border border-white/10 bg-white/[0.06] p-7 backdrop-blur transition-all hover:border-royal-400/40 hover:bg-white/[0.1]">
-              <div className="flex items-center gap-4">
-                <Avatar name={m.name} size="lg" />
-                <div>
-                  <h3 className="text-lg font-bold text-white">{m.name}</h3>
-                  <p className="text-sm font-medium text-royal-300">{m.designation}</p>
-                </div>
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <article className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur sm:p-7">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-2xl font-bold text-white" aria-label="Official profile link; portrait not reproduced">VPB</div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-royal-300">{commissioner.designation}</p>
+                <h3 className="mt-2 text-xl font-bold text-white">{commissioner.honorificName}</h3>
+                <p className="mt-2 text-sm text-white/75">{commissioner.batch} · {commissioner.cadre}</p>
+                <a href={commissioner.profileUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-flame-300 hover:text-flame-200">
+                  Official divisional profile <ExternalLink size={14} />
+                </a>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-white/75">{m.note}</p>
             </div>
-          ))}
+            <p className="mt-5 text-sm leading-relaxed text-white/75">Nagpur Division comprises {divisionDistricts.join(", ")}. This portal prototype covers Nagpur District content only.</p>
+          </article>
+
+          <article className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur sm:p-7">
+            <p className="text-xs font-semibold uppercase tracking-wider text-royal-300">District-level leadership · separate role</p>
+            <div className="mt-3 flex items-center gap-4">
+              <Avatar name={districtCollector.name} size="lg" />
+              <div>
+                <h3 className="text-xl font-bold text-white">{districtCollector.name}</h3>
+                <p className="text-sm font-medium text-royal-300">{districtCollector.designation}</p>
+              </div>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-white/75">{districtCollector.office}</p>
+            <p className="mt-2 text-sm text-white/75">{districtCollector.phone} · {districtCollector.email}</p>
+            <a href={districtCollector.profileUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-flame-300 hover:text-flame-200">
+              Nagpur Collector Office <ExternalLink size={14} />
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -477,15 +489,13 @@ function FaqPreview() {
           </Link>
         </div>
 
-        <div className="relative overflow-hidden rounded-3xl">
-          <img src="/images/jalgaon-cta.jpg" alt="Jalgaon farmland" className="h-full min-h-[420px] w-full object-cover" />
+        <div className="relative min-h-[420px] overflow-hidden rounded-3xl">
+          <PlaceArtwork art="lake" title="Nagpur district · illustrative scene" className="absolute inset-0 h-full w-full" />
           <div className="absolute inset-0 bg-linear-to-t from-ink-950/85 via-ink-950/20 to-transparent" />
           <div className="absolute bottom-0 p-8">
-            <div className="flex items-center gap-1 text-flame-300">
-              {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={16} fill="currentColor" />)}
-            </div>
+            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-white">Prototype note</span>
             <p className="mt-3 text-lg font-semibold leading-relaxed text-white">
-              “{t("home.quote")}”
+              {t("home.quote")}
             </p>
             <p className="mt-2 text-sm text-royal-200">{t("home.quoteBy")}</p>
           </div>
@@ -500,7 +510,7 @@ function HelplineBand() {
   return (
     <section className="container-x py-16">
       <SectionHeading kicker={t("help.kicker")} title={t("help.title")} sub={t("help.sub")} />
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {helplines.map((h) => (
           <a key={h.key} href={`tel:${h.number}`} className="card flex items-center gap-4 p-5 transition hover:-translate-y-1 hover:shadow-lift">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-flame-50 text-lg font-bold text-flame-600">
@@ -566,11 +576,9 @@ export default function Home() {
         <FaqPreview />
       </Reveal>
       <Reveal>
-        <Reveal>
         <HelplineBand />
       </Reveal>
       <CtaBand />
-      </Reveal>
     </>
   );
 }

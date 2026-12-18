@@ -4,8 +4,8 @@
  * `/user-department/*`, `/complaint-management/*`, `/data-to-export/*`).
  *
  * Paths match the legacy backend 1:1. All calls go through httpClient:
- * JWT is attached automatically (cookie `vandeMataramToken` contract kept),
- * session expiry is handled centrally, errors are uniform.
+ * Prototype mode short-circuits every request before fetch;
+ * the legacy-compatible adapter shapes remain for local contract tests.
  */
 import { http } from "./httpClient";
 import { toFormData } from "./adapters";

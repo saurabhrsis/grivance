@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Nagpur district prototype artwork: orange orchards</title>
+<desc id="d">Original stylized vector illustration of an orange grove and central Indian landscape; not a photograph or depiction of a particular farm.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#243d74"/><stop offset=".55" stop-color="#e37d4d"/><stop offset="1" stop-color="#f2b16c"/></linearGradient><linearGradient id="field" x2="0" y2="1"><stop stop-color="#627348"/><stop offset="1" stop-color="#172a32"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/><circle cx="1175" cy="177" r="105" fill="#ffd789" opacity=".9"/><circle cx="1175" cy="177" r="190" fill="#ffd789" opacity=".15"/>
+<path d="M0 500c197-73 365-62 562 1s361 49 550-11 347-46 488-8v418H0Z" fill="url(#field)"/>
+<path d="M0 635c216-69 393-61 584 3s388 69 573 2 314-60 443-20v280H0Z" fill="#2c4b36"/>
+<g fill="#163c30"><path d="M98 638v-128h24v128zm-32-92c0-70 43-121 44-121s48 51 48 121c0 40-21 69-48 69s-44-29-44-69z"/><path d="M342 652V488h28v164zm-48-114c0-84 61-140 61-140s64 56 64 140c0 49-27 81-64 81s-61-32-61-81z"/><path d="M1337 650V476h29v174zm-46-118c0-85 60-146 60-146s68 61 68 146c0 52-31 86-68 86s-60-34-60-86z"/><path d="M1490 661V508h25v153zm-40-102c0-75 52-124 52-124s54 49 54 124c0 45-24 74-54 74s-52-29-52-74z"/></g>
+<g fill="#ff911f" stroke="#ffd06c" stroke-width="7"><circle cx="94" cy="523" r="18"/><circle cx="125" cy="538" r="17"/><circle cx="345" cy="503" r="20"/><circle cx="386" cy="522" r="16"/><circle cx="1339" cy="502" r="18"/><circle cx="1386" cy="518" r="20"/><circle cx="1494" cy="539" r="17"/></g>
+<path d="M0 805c189-46 402-35 602 13s445 55 629 7 257-57 369-26v101H0Z" fill="#111d24" opacity=".75"/>
+<path d="M740 900c75-105 151-151 227-168 90-20 174 9 269 168Z" fill="#d79356" opacity=".5"/>
+<g fill="#fff" opacity=".58"><circle cx="233" cy="164" r="3"/><circle cx="479" cy="124" r="2"/><circle cx="770" cy="204" r="2.5"/><circle cx="1440" cy="313" r="2"/></g>
+</svg>

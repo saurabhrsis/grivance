@@ -1,16 +1,15 @@
 import React, { useState } from "react";
 import { Link } from "react-router";
 import { Search, ChevronDown, LifeBuoy, MessageCircleQuestion, FilePlus2, SearchCheck } from "lucide-react";
-import { faqs } from "../../data/district";
 import { SectionHeading } from "../../components/ui";
 import { clsx } from "../../lib/cn";
 import { usePreferences } from "../../context/PreferencesContext";
 import { faqs as i18nFaqs } from "../../data/i18n";
 
 const topics = [
-  { icon: FilePlus2, title: "Filing a Complaint", text: "OTP verification, categories, attachments and counter filing." },
-  { icon: SearchCheck, title: "Tracking & Updates", text: "Complaint ID, status timeline, SMS alerts and feedback." },
-  { icon: MessageCircleQuestion, title: "Escalation & Appeals", text: "SLA breaches, reopening complaints and collector review." },
+  { icon: FilePlus2, title: "Sample filing flow", text: "Local sample form, fictional details and no SMS delivery or government submission." },
+  { icon: SearchCheck, title: "Sample tracking", text: "Fictional IDs and timelines only; there are no live updates or SMS alerts." },
+  { icon: MessageCircleQuestion, title: "Workflow examples", text: "Illustrative timing and reopening steps, not official rules or district review." },
 ];
 
 export default function Faq() {
@@ -102,10 +101,10 @@ export default function Faq() {
           <div className="rounded-2xl bg-linear-to-br from-flame-400 to-flame-500 p-6 text-white shadow-card">
             <h3 className="text-lg font-bold">Still stuck?</h3>
             <p className="mt-1.5 text-sm text-white/90">
-              Our helpline is open Mon–Sat, 8 AM to 8 PM. Or write to the grievance cell directly.
+              This prototype does not provide a live grievance channel. Use the official Nagpur District Administration contact links to confirm current procedures.
             </p>
             <Link to="/contact" className="btn mt-4 w-full bg-card text-flame-600 hover:bg-white/90">
-              Contact support
+              Official contact information
             </Link>
           </div>
         </aside>

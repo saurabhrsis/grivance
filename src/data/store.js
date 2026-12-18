@@ -1,6 +1,5 @@
-// Lightweight client-side store: seeds mock data and persists edits in localStorage
-// so every panel behaves like a real CRUD app during the demo.
-
+// Lightweight client-side store for the Nagpur District prototype.
+// Persisted records are synthetic sample data; no live government dataset is implied.
 import {
   complaints as seedComplaints,
   departments as seedDepartments,
@@ -11,7 +10,7 @@ import {
   notifications as seedNotifications,
 } from "./mock";
 
-const KEY = "jlg-grievance-store-v2";
+const KEY = "ngp-grievance-store-v3";
 
 function seed() {
   return {
@@ -22,7 +21,7 @@ function seed() {
     users: seedUsers,
     superUsers: seedSuperUsers,
     notifications: seedNotifications,
-    visitors: 412856,
+    visitors: 0,
   };
 }
 
@@ -34,7 +33,7 @@ function load() {
       return { ...seed(), ...parsed };
     }
   } catch {
-    /* ignore */
+    // Malformed browser storage falls back to the bundled prototype data.
   }
   return seed();
 }
@@ -45,19 +44,19 @@ function persist() {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
-    /* ignore */
+    // The interface remains usable when storage is disabled or full.
   }
   notify();
 }
 
 const listeners = new Set();
 function notify() {
-  listeners.forEach((l) => l());
+  listeners.forEach((listener) => listener());
 }
 
-export function subscribe(fn) {
-  listeners.add(fn);
-  return () => listeners.delete(fn);
+export function subscribe(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 }
 
 export function getState() {
@@ -69,8 +68,6 @@ export function resetStore() {
   persist();
 }
 
-/* ---------------- generic CRUD ---------------- */
-
 const collections = {
   complaints: ["complaints", "setComplaints"],
   departments: ["departments", "setDepartments"],
@@ -81,79 +78,77 @@ const collections = {
   notifications: ["notifications", "setNotifications"],
 };
 
-export function list(coll) {
-  return state[coll] || [];
+export function list(collection) {
+  return state[collection] || [];
 }
 
-export function create(coll, item) {
-  state = { ...state, [coll]: [{ ...item }, ...state[coll]] };
+export function create(collection, item) {
+  state = { ...state, [collection]: [{ ...item }, ...(state[collection] || [])] };
   persist();
 }
 
-export function update(coll, id, patch) {
+export function update(collection, id, patch) {
   state = {
     ...state,
-    [coll]: state[coll].map((x) => (x.id === id ? { ...x, ...patch } : x)),
+    [collection]: (state[collection] || []).map((item) => (item.id === id ? { ...item, ...patch } : item)),
   };
   persist();
 }
 
-export function remove(coll, id) {
-  state = { ...state, [coll]: state[coll].filter((x) => x.id !== id) };
+export function remove(collection, id) {
+  state = { ...state, [collection]: (state[collection] || []).filter((item) => item.id !== id) };
   persist();
 }
 
-export function find(coll, id) {
-  return state[coll].find((x) => x.id === id);
+export function find(collection, id) {
+  return (state[collection] || []).find((item) => item.id === id);
 }
 
-/** Replace a whole collection with live API data (keeps demo data as fallback). */
-export function replace(coll, items) {
-  state = { ...state, [coll]: items };
+/** Replace a whole collection with API data; only do this after a successful response. */
+export function replace(collection, items) {
+  state = { ...state, [collection]: items };
   persist();
 }
 
-/** Live counts from the API (memory only; demo offsets apply when absent). */
 let liveCounts = null;
-export function setLiveCounts(c) {
-  liveCounts = c;
+export function setLiveCounts(counts) {
+  liveCounts = counts;
   notify();
 }
 
-/* ---------------- complaint helpers ---------------- */
-
 export function nextComplaintId() {
+  const year = new Date().getFullYear();
   const nums = state.complaints
-    .map((c) => parseInt(c.id.split("-")[2], 10))
-    .filter((n) => !Number.isNaN(n));
+    .map((complaint) => Number.parseInt(String(complaint.id || "").split("-")[2], 10))
+    .filter(Number.isFinite);
   const next = (nums.length ? Math.max(...nums) : 142) + 1;
-  return `JLG-2026-${String(next).padStart(4, "0")}`;
+  return `NGP-${year}-${String(next).padStart(4, "0")}`;
 }
 
-/** Create a complaint in the local demo store (used by API mock fallbacks). */
-export function createDemoComplaint(f = {}) {
-  const id = f.id || nextComplaintId();
+/** Create a synthetic local sample complaint used by the mock API fallback. */
+export function createSampleComplaint(form = {}) {
+  const id = form.id || nextComplaintId();
   const today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-  const mobile = String(f.mobile || "");
   create("complaints", {
     id,
-    title: f.title || "New complaint",
-    category: f.category || "Other",
-    department: f.department || "Revenue & Disaster Management",
-    subDepartment: f.subDepartment || "",
-    taluka: f.taluka || "Jalgaon",
-    village: f.village || "",
-    applicant: f.applicant || "Citizen",
-    mobile: mobile ? mobile.slice(0, 2) + "••••" + mobile.slice(-4) : "",
+    sample: true,
+    title: `SAMPLE · ${form.title || "New sample complaint"}`,
+    category: form.category || "Other",
+    department: form.department || "Revenue & Disaster Management",
+    subDepartment: form.subDepartment || "Sample routing",
+    taluka: form.taluka || "Nagpur Urban",
+    village: form.village || "Nagpur",
+    applicant: "Sample Citizen",
+    mobile: "SAMPLE",
     status: "New",
-    priority: f.priority || "Medium",
+    priority: form.priority || "Medium",
     createdAt: new Date().toISOString().slice(0, 10),
-    slaDays: f.priority === "High" ? 7 : 14,
+    slaDays: form.priority === "High" ? 7 : 14,
     daysElapsed: 0,
-    description: f.description || "",
+    description: `SAMPLE RECORD: ${form.description || "Synthetic sample content for the Nagpur District prototype."}`,
     timeline: [
-      { label: "Complaint registered", date: today, note: f.registeredBy || "Registered online by citizen" },
-      { label: "Auto-routing in progress", date: today, note: `Queued for ${f.department || "relevant department"}` },
+      { label: "Sample complaint registered", date: today, note: form.registeredBy || "Prototype record only" },
+      { label: "Sample routing", date: today, note: `Prototype-only example for ${form.department || "a sample department"}` },
     ],
   });
   return id;
@@ -161,22 +156,26 @@ export function createDemoComplaint(f = {}) {
 
 export function counts() {
   if (liveCounts) return liveCounts;
-  const c = state.complaints;
-  const by = (s) => c.filter((x) => x.status === s).length;
+  const complaints = state.complaints || [];
+  const byStatus = (status) => complaints.filter((complaint) => complaint.status === status).length;
+  const total = complaints.length;
+  const resolved = byStatus("Resolved");
+  const closed = byStatus("Closed");
   return {
-    total: c.length + 1247,
-    new: by("New") + 26,
-    inProgress: by("In Progress") + 73,
-    resolved: by("Resolved") + 918,
-    reopened: by("Re-opened") + 14,
-    closed: by("Closed") + 356,
-    rejected: by("Rejected") + 41,
-    escalated: c.filter((x) => x.priority === "High" && x.daysElapsed > x.slaDays).length + 11,
-    resolutionRate: 94.1,
+    total,
+    new: byStatus("New"),
+    inProgress: byStatus("In Progress"),
+    resolved,
+    reopened: byStatus("Re-opened"),
+    closed,
+    rejected: byStatus("Rejected"),
+    escalated: complaints.filter((complaint) => complaint.escalated || (complaint.priority === "High" && complaint.daysElapsed > complaint.slaDays)).length,
+    resolutionRate: total ? Math.round(((resolved + closed) / total) * 1000) / 10 : 0,
+    visitors: 0,
   };
 }
 
 export function bumpVisitors() {
-  state = { ...state, visitors: state.visitors + 1 };
-  persist();
+  // Visitor metrics are disabled in this prototype build.
+  return state.visitors;
 }

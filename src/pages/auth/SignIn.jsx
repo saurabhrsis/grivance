@@ -7,7 +7,7 @@ import { Field, Input } from "../../components/ui";
 import { clsx } from "../../lib/cn";
 
 export default function SignIn() {
-  const { user, login, demoAccounts } = useAuth();
+  const { user, login, sampleAccounts } = useAuth();
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -30,7 +30,7 @@ export default function SignIn() {
   return (
     <AuthShell
       title="Office Login"
-      subtitle="Sign in to the grievance management dashboard. Access is restricted to authorised department and district officials."
+      subtitle="Sign in to the independent prototype dashboard with synthetic sample credentials. This is not an official officer account or government service."
     >
       <form onSubmit={submit} className="space-y-5">
         {error && (
@@ -74,13 +74,13 @@ export default function SignIn() {
         </button>
       </form>
 
-      {/* Demo accounts */}
+      {/* Sample accounts */}
       <div className="mt-6 rounded-2xl border border-royal-100 bg-royal-50/60 p-4">
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-royal-700">
-          <Info size={14} /> Demo accounts
+          <Info size={14} /> Sample accounts
         </p>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          {demoAccounts.map((a) => (
+          {sampleAccounts.map((a) => (
             <button
               key={a.id}
               type="button"
@@ -95,9 +95,7 @@ export default function SignIn() {
           ))}
         </div>
         <p className="mt-2.5 text-[11px] leading-relaxed text-ink-400">
-          Click any card to autofill credentials. When the backend from <code>.env</code> is online,
-          sign-in goes through <code>POST /user/login</code>; offline, these demo accounts keep the
-          portal usable (VITE_USE_MOCK_FALLBACK).
+          Click any card to autofill public sample credentials. Authentication is local to this prototype; no government account or live identity service is contacted.
         </p>
       </div>
     </AuthShell>

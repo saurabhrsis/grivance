@@ -1,12 +1,10 @@
 /**
- * sync: hydrate the client store from the live API on app boot.
- *
- * Every dashboard/public panel renders from the shared store; this pulls the
- * API's current data into it once so the UI shows live values wherever the
- * backend is reachable. When a call fails (or answers with a FAILED envelope)
- * the seeded demo data stays in place, so the portal never breaks offline.
+ * Optional API-compatible store hydration retained for isolated contract work.
+ * The shipped Nagpur UI has prototype mode enabled and never hydrates live data;
+ * all displayed users, complaints, metrics and outcomes remain synthetic.
  */
 import { publicApi } from "./publicApi";
+import { config } from "./httpClient";
 import { officeApi } from "./officeApi";
 import {
   toViewComplaint,
@@ -26,10 +24,11 @@ function payload(res) {
 }
 
 export async function syncLiveData() {
+  if (config.PROTOTYPE_MODE) return; // the prototype uses only bundled synthetic fixtures
   /* ---- counts (also feeds visitors + resolution rate) ---- */
   try {
     const d = payload(await publicApi.fetchCounts());
-    if (d) {
+    if (d && (d.countsArray || []).length > 0) {
       const byTitle = Object.fromEntries((d.countsArray || []).map((c) => [c.title, c.count]));
       const extra = d.extra || {};
       setLiveCounts({
@@ -45,7 +44,7 @@ export async function syncLiveData() {
         visitors: d.websiteVisitor,
       });
     }
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 
   /* ---- complaints ---- */
   try {
@@ -53,7 +52,7 @@ export async function syncLiveData() {
     if (d && Array.isArray(d.complaints)) {
       replace("complaints", d.complaints.map(toViewComplaint).filter(Boolean));
     }
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 
   /* ---- notifications ---- */
   try {
@@ -61,7 +60,7 @@ export async function syncLiveData() {
     if (d && Array.isArray(d.notification)) {
       replace("notifications", d.notification.map(toViewNotification));
     }
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 
   /* ---- departments + sub-departments (one call carries both) ---- */
   try {
@@ -80,24 +79,24 @@ export async function syncLiveData() {
           .flatMap((raw) => (raw.subDepartmentList || []).map((s) => toViewSubDepartment(s, raw.departmentName)))
       );
     }
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 
   /* ---- posts ---- */
   try {
     const d = payload(await officeApi.post.getAll());
     const list = d?.post || d?.posts || d?.result || [];
     if (Array.isArray(list) && list.length) replace("posts", list.map(toViewPost));
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 
   /* ---- users + super users ---- */
   try {
     const d = payload(await officeApi.user.getList());
     const list = d?.user || d?.users || d?.result || [];
     if (Array.isArray(list) && list.length) replace("users", list.map((u) => toViewUser(u)));
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
   try {
     const d = payload(await officeApi.superUser.getList());
     const list = d?.superUser || d?.superUsers || d?.result || [];
     if (Array.isArray(list) && list.length) replace("superUsers", list.map(toViewSuperUser));
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 }

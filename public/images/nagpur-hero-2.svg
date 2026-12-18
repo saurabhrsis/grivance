@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Nagpur district prototype artwork: heritage and hills</title>
+<desc id="d">Original stylized vector illustration of a domed heritage landmark and Vidarbha hills; not an exact depiction, photograph, or government seal.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172d61"/><stop offset=".65" stop-color="#54468c"/><stop offset="1" stop-color="#d27061"/></linearGradient><linearGradient id="hill" x2="0" y2="1"><stop stop-color="#527070"/><stop offset="1" stop-color="#182f45"/></linearGradient><linearGradient id="dome" x2="0" y2="1"><stop stop-color="#f1c981"/><stop offset="1" stop-color="#b47755"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/><circle cx="1180" cy="204" r="95" fill="#ffd08b" opacity=".75"/><circle cx="1180" cy="204" r="170" fill="#ffd08b" opacity=".12"/>
+<path d="M0 585 180 475l210 137 184-238 235 221 205-196 170 151 214-207 202 179v378H0Z" fill="url(#hill)"/>
+<path d="M0 690c224-90 438-86 668 3s463 93 932-31v238H0Z" fill="#152b34" opacity=".92"/>
+<g transform="translate(620 310)"><path d="M-210 420h470v34h-470z" fill="#493946"/><path d="M-174 243h395v177h-395z" fill="#bf9166"/><path d="M-198 227h443v32h-443z" fill="#ecc58b"/><path d="M-145 160h338v66h-338z" fill="#d4a574"/><path d="M-119 161c7-105 67-166 143-166s136 61 143 166z" fill="url(#dome)"/><path d="M24-7V-50" stroke="#f3d8a1" stroke-width="10"/><path d="M-123 274h48v72h-48zm93 0h48v72h-48zm93 0h48v72H63zm93 0h48v72h-48z" fill="#644a4a"/><path d="M-165 371h375" stroke="#f2d6a6" stroke-width="12" opacity=".7"/></g>
+<g fill="#e79b58"><circle cx="265" cy="618" r="20"/><circle cx="302" cy="648" r="17"/><circle cx="1290" cy="646" r="21"/><circle cx="1332" cy="670" r="15"/></g>
+<path d="M0 826c262-40 479-37 681 3s476 32 919-24v95H0Z" fill="#0a1528" opacity=".85"/>
+<g fill="#fff" opacity=".55"><circle cx="224" cy="186" r="3"/><circle cx="475" cy="112" r="2"/><circle cx="872" cy="143" r="2.5"/><circle cx="1452" cy="304" r="2.5"/></g>
+</svg>

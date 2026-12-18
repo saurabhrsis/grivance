@@ -137,10 +137,10 @@ export default function DashboardLayout() {
         {/* brand */}
         <div className="flex items-center gap-2.5 border-b border-white/10 px-5 py-4">
           <Link to="/" className="flex items-center gap-2.5">
-            <img src="/images/jalgaon-logo.png" alt="Jalgaon emblem" className="h-11 w-auto object-contain" />
+            <img src="/images/nagpur-logo.svg" alt="Custom Nagpur prototype mark; not an official seal" className="h-11 w-11 object-contain" />
             <span>
               <span className="block text-sm font-bold text-white">{district.portalName}</span>
-              <span className="block text-[11px] text-royal-300">Office Dashboard</span>
+              <span className="block text-[11px] text-royal-300">Sample Dashboard</span>
             </span>
           </Link>
           <button className="ml-auto text-white/60 lg:hidden" onClick={() => setSidebarOpen(false)}>
@@ -203,6 +203,9 @@ export default function DashboardLayout() {
 
       {/* Main */}
       <div className="flex min-w-0 flex-1 flex-col">
+        <div role="note" className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-xs font-semibold leading-relaxed text-amber-950 lg:px-8">
+          Independent prototype dashboard · synthetic sample users, complaints, assignments, notifications and outcomes only · no live government workflow
+        </div>
         {/* Topbar */}
         <header className="glass sticky top-0 z-30 border-b border-ink-100">
           <div className="flex min-h-[68px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 lg:px-8">
@@ -281,8 +284,7 @@ export default function DashboardLayout() {
 
         <footer className="border-t border-ink-100 px-8 py-4">
           <p className="text-xs text-ink-400">
-            © {new Date().getFullYear()} {district.portalName} · District Administration, {district.name} ·
-            Sample data for demonstration
+            © {new Date().getFullYear()} {district.portalName} · Independent prototype · Synthetic data only
           </p>
         </footer>
       </div>

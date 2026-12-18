@@ -4,7 +4,6 @@ import {
   RefreshCcw, X, Save,
 } from "lucide-react";
 import { list, create, update, remove } from "../../data/store";
-import { officeApi } from "../../services/officeApi";
 import { talukas } from "../../data/district";
 import { departments as deptSeed } from "../../data/mock";
 import {
@@ -14,66 +13,10 @@ import { clsx } from "../../lib/cn";
 
 const PAGE_SIZE = 8;
 
-/* write-through: map the admin form onto the legacy API body shapes */
-function apiBody(collection, form, id, mode) {
-  const active = form.status !== "Inactive";
-  switch (collection) {
-    case "departments":
-      return mode === "create"
-        ? { departmentName: form.name, departmentCode: form.code, head: form.head, talukas: [], services: [] }
-        : { departmentId: id, departmentName: form.name, departmentCode: form.code, head: form.head, isActive: active };
-    case "subDepartments":
-      return mode === "create"
-        ? { subDepartmentName: form.name, head: form.incharge, location: "" }
-        : { subDepartmentId: id, subDepartmentName: form.name, head: form.incharge, isActive: active };
-    case "posts":
-      return mode === "create"
-        ? { postName: form.name, level: form.level === "District" ? 2 : 1 }
-        : { postId: id, postName: form.name, level: form.level === "District" ? 2 : 1, isActive: active };
-    case "users":
-      return mode === "create"
-        ? {
-            userId: `usr${Date.now().toString().slice(-6)}`,
-            userName: form.name,
-            password: `Temp@${Date.now().toString().slice(-6)}`,
-            userType: form.role === "Department User" ? "User" : form.role,
-            email: form.email,
-            mobileNumber: String(form.mobile || "").replace(/\D/g, "").slice(-10),
-            designation: form.post,
-          }
-        : { userId: id, userName: form.name, email: form.email, designation: form.post, isActive: active };
-    case "superUsers":
-      return mode === "create"
-        ? {
-            userId: `sup${Date.now().toString().slice(-6)}`,
-            userName: form.name,
-            password: `Temp@${Date.now().toString().slice(-6)}`,
-            userType: "Super User",
-            email: form.email,
-            designation: form.post,
-          }
-        : { userId: id, userName: form.name, email: form.email, designation: form.post, isActive: active };
-    default:
-      return form;
-  }
-}
-
-function apiWrite(collection, mode, form, id) {
-  const routes = {
-    departments: [officeApi.department.create, officeApi.department.update],
-    subDepartments: [officeApi.subDepartment.create, officeApi.subDepartment.update],
-    posts: [officeApi.post.create, officeApi.post.update],
-    users: [officeApi.user.create, officeApi.user.update],
-    superUsers: [officeApi.superUser.create, officeApi.superUser.update],
-  }[collection] || [];
-  const fn = routes[mode === "create" ? 0 : 1];
-  return fn ? fn(apiBody(collection, form, id, mode)) : Promise.resolve();
-}
-
 const configs = {
   departments: {
     title: "Department Management",
-    subtitle: "District departments that receive and resolve citizen complaints.",
+    subtitle: "Synthetic department examples and category routing for the local prototype.",
     icon: Building2,
     collection: "departments",
     idPrefix: "D",
@@ -94,7 +37,7 @@ const configs = {
   },
   subDepartments: {
     title: "Sub Department Management",
-    subtitle: "Divisions, cells and field units under each department.",
+    subtitle: "Fictional divisions and field-unit labels for the sample workflow.",
     icon: Network,
     collection: "subDepartments",
     idPrefix: "S",
@@ -118,7 +61,7 @@ const configs = {
   },
   posts: {
     title: "Post Name Management",
-    subtitle: "Official posts that can be assigned to portal users.",
+    subtitle: "Illustrative post titles used by the synthetic prototype accounts.",
     icon: Briefcase,
     collection: "posts",
     idPrefix: "P",
@@ -137,7 +80,7 @@ const configs = {
   },
   users: {
     title: "User Management",
-    subtitle: "Department officers and customer care executives with portal access.",
+    subtitle: "Synthetic account examples; no real officer or portal access is managed here.",
     icon: Users,
     collection: "users",
     idPrefix: "U",
@@ -159,14 +102,14 @@ const configs = {
       },
       { key: "post", label: "Post", placeholder: "e.g. Executive Engineer" },
       { key: "taluka", label: "Taluka", type: "select", options: ["All", ...talukas] },
-      { key: "mobile", label: "Mobile (masked)", placeholder: "98••••2211" },
-      { key: "email", label: "Email", type: "email", placeholder: "user@example.gov.in" },
+      { key: "mobile", label: "Mobile (masked)", placeholder: "SAMPLE" },
+      { key: "email", label: "Email", type: "email", placeholder: "user@example.invalid" },
       { key: "status", label: "Status", type: "select", options: ["Active", "Inactive"] },
     ],
   },
   superUsers: {
     title: "Super User Management",
-    subtitle: "District level approvers with multi-department oversight.",
+    subtitle: "Fictional review roles and scopes for this local prototype.",
     icon: UserCog,
     collection: "superUsers",
     idPrefix: "SU",
@@ -248,13 +191,10 @@ export default function CrudPanel({ kind }) {
       const nums = rows.map((r) => parseInt(String(r.id).replace(/\D/g, ""), 10)).filter((n) => !Number.isNaN(n));
       const id = `${cfg.idPrefix}${String((nums.length ? Math.max(...nums) : 0) + 1).padStart(2, "0")}`;
       create(cfg.collection, { ...form, id });
-      // write-through to the live API (local row stays if the API is unreachable)
-      apiWrite(cfg.collection, "create", form, id).catch(() => {});
-      setToast({ title: "Created successfully", message: `New entry ${id} added` });
+      setToast({ title: "Sample entry created locally", message: `${id} was added only to this prototype.` });
     } else {
       update(cfg.collection, modal.item.id, form);
-      apiWrite(cfg.collection, "update", form, modal.item.id).catch(() => {});
-      setToast({ title: "Updated successfully", message: `${modal.item.id} saved` });
+      setToast({ title: "Sample entry updated locally", message: `${modal.item.id} remains local to this prototype.` });
     }
     setModal(null);
   };
@@ -382,7 +322,7 @@ export default function CrudPanel({ kind }) {
         onCancel={() => setConfirm(null)}
         onConfirm={() => {
           remove(cfg.collection, confirm.id);
-          setToast({ title: "Record deleted", message: `${confirm.id} removed` });
+          setToast({ title: "Sample entry removed locally", message: `${confirm.id} was removed only from this prototype.` });
           setConfirm(null);
         }}
       />

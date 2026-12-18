@@ -7,8 +7,8 @@ import { clsx } from "../lib/cn";
 import InstallAppButton from "./InstallAppButton";
 
 function DistrictLogo({ size = "md" }) {
-  const box = size === "sm" ? "h-10" : "h-11";
-  return <img src="/images/jalgaon-logo.png" alt="Jalgaon district emblem" className={clsx("w-auto object-contain", box)} />;
+  const box = size === "sm" ? "h-10 w-10" : "h-11 w-11";
+  return <img src="/images/nagpur-logo.svg" alt="Custom Nagpur prototype mark; not an official seal" className={clsx("object-contain", box)} />;
 }
 
 function Logo({ light = false }) {
@@ -128,14 +128,17 @@ export default function PublicLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-sand-50">
+      <div role="note" className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-xs font-semibold leading-relaxed text-amber-950">
+        {t("sample.banner")}
+      </div>
       {/* Top utility strip */}
       <div className="hidden bg-ink-950 md:block">
         <div className="container-x flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5 text-xs">
           <p className="flex items-center gap-2.5 text-white/80">
             <img
-              src="/images/maharashtra-mudra.jpg"
-              alt="Government of Maharashtra emblem"
-              className="h-8 rounded-md border border-white/10 object-cover"
+              src="/images/nagpur-logo.svg"
+              alt="Custom Nagpur prototype mark; not a government seal"
+              className="h-8 w-8 rounded-md border border-white/10 object-contain"
             />
             <span>
               {t("top.gov")} · {t("top.division")} · {district.name}
@@ -237,11 +240,7 @@ export default function PublicLayout() {
             </p>
             <p className="mt-4 text-sm leading-relaxed text-white/70">{t("footer.about")}</p>
             <p className="mt-4 text-xs text-white/50">{district.collectorate}</p>
-            <img
-              src="/images/maharashtra-mudra.jpg"
-              alt="Government of Maharashtra emblem"
-              className="mt-5 h-14 rounded-xl border border-white/10 object-cover"
-            />
+
           </div>
 
           <div>
@@ -296,17 +295,7 @@ export default function PublicLayout() {
                 </a>
               </li>
             </ul>
-            <div className="mt-5 flex gap-2">
-              {["Twitter", "Facebook", "YouTube", "Instagram"].map((s) => (
-                <a
-                  key={s}
-                  href="#"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-xs font-semibold text-white/70 transition-all hover:border-flame-400 hover:text-flame-300"
-                >
-                  {s[0]}
-                </a>
-              ))}
-            </div>
+            <p className="mt-5 text-xs text-white/45">This independent prototype is not connected to government social accounts.</p>
           </div>
         </div>
 

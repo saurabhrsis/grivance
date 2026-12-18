@@ -4,31 +4,13 @@ import {
   Smartphone, ShieldCheck, FileText, CheckCircle2, MapPin, User, ArrowRight,
   ArrowLeft, Copy, SearchCheck, Headphones,
 } from "lucide-react";
-import { talukas, cities, categories } from "../../data/district";
+import { talukas, cities, categories, departmentForCategory } from "../../data/district";
 import { Field, Input, Select, Textarea } from "../../components/ui";
 import { AttachmentPicker, PaperclipIcon } from "../../components/attachments";
 import { officeApi } from "../../services/officeApi";
 import { withFallback, mockResponse } from "../../services/httpClient";
-import { createDemoComplaint } from "../../data/store";
+import { createSampleComplaint } from "../../data/store";
 import { clsx } from "../../lib/cn";
-
-function mapCategoryToDept(category) {
-  const map = {
-    "Water Supply": "Water Supply & Sanitation",
-    "Roads & Potholes": "Public Works (PWD)",
-    "Street Lighting": "Electricity (MSEDCL)",
-    "Sanitation & Drainage": "Rural Development",
-    "Health Services": "Public Health",
-    Education: "School Education",
-    Electricity: "Electricity (MSEDCL)",
-    "Public Transport": "Transport (MSRTC)",
-    "Revenue / 7-12 Extract": "Revenue & Disaster Management",
-    "Agriculture Support": "Agriculture",
-    "Women & Child Welfare": "Women & Child Development",
-    Other: "Revenue & Disaster Management",
-  };
-  return map[category] || "Revenue & Disaster Management";
-}
 
 export default function RaiseComplaintCC() {
   const navigate = useNavigate();
@@ -72,9 +54,9 @@ export default function RaiseComplaintCC() {
       complaintData: {
         complaintTitle: form.title,
         complaintType: form.category,
-        departmentName: mapCategoryToDept(form.category),
+        departmentName: departmentForCategory(form.category),
         subDepartmentName: "",
-        areaType: "rural",
+        areaType: ["Nagpur Urban", "Kamptee"].includes(form.taluka) || ["Nagpur", "Kamptee", "Wadi", "Butibori", "Koradi", "Wanadongri"].includes(form.village) ? "urban" : "rural",
         city: form.village,
         panchayatSamiti: form.taluka,
         gramPanchayat: form.village,
@@ -88,22 +70,22 @@ export default function RaiseComplaintCC() {
       const res = await withFallback(
         () => officeApi.complaint.raise(payload, files.map((f) => f.file)),
         () => {
-          const id = createDemoComplaint({
+          const id = createSampleComplaint({
             title: form.title,
             category: form.category,
-            department: mapCategoryToDept(form.category),
+            department: departmentForCategory(form.category),
             taluka: form.taluka,
             village: form.village,
             applicant: form.name,
             mobile,
             priority: form.priority,
             description: form.description,
-            registeredBy: "Registered by customer care executive",
+            registeredBy: "Synthetic local entry via the sample customer-care flow",
           });
-          return mockResponse({ complaintId: id, message: "Complaint registered (demo)" });
+          return mockResponse({ complaintId: id, message: "Sample record created locally; not submitted" });
         }
       );
-      setComplaintId(res?.data?.complaintId || "JLG-2026-XXXX");
+      setComplaintId(res?.data?.complaintId || `NGP-${new Date().getFullYear()}-SAMPLE`);
       setStep(2);
       window.scrollTo({ top: 0, behavior: "instant" });
     } catch (err) {
@@ -119,9 +101,9 @@ export default function RaiseComplaintCC() {
           <Headphones size={22} />
         </div>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-ink-900">Raise Complaint · Citizen Desk</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-ink-900">Create a Sample Record · Citizen Desk</h1>
           <p className="mt-0.5 text-sm text-ink-500">
-            Counter-assisted filing: verify the citizen’s mobile number, then register the grievance.
+            Independent prototype only. No SMS is sent, no government office is notified, and no real officer is assigned. Use invented test details.
           </p>
         </div>
       </div>
@@ -155,20 +137,20 @@ export default function RaiseComplaintCC() {
         {step === 0 && (
           <div className="animate-fadeUp">
             <h2 className="text-lg font-bold text-ink-900">Step 1: Mobile verification</h2>
-            <p className="mt-1 text-sm text-ink-500">An OTP is sent to the citizen’s mobile before filing.</p>
+            <p className="mt-1 text-sm text-ink-500">This local sample simulates a phone step only. No OTP or SMS is sent; use an invented test number.</p>
 
             <div className="mt-6">
-              <Field label="Citizen mobile number" error={mobileErr} hint="Demo: any 10-digit number">
+              <Field label="Sample mobile number" error={mobileErr} hint="Use a fictional 10-digit number only">
                 <div className="flex gap-3">
                   <div className="flex items-center rounded-xl border border-ink-200 bg-ink-50 px-4 text-sm font-semibold text-ink-600">+91</div>
-                  <Input placeholder="98765 43210" maxLength={10} value={mobile} error={mobileErr} disabled={otpSent}
+                  <Input placeholder="fictional test number" maxLength={10} value={mobile} error={mobileErr} disabled={otpSent}
                     onChange={(e) => setMobile(e.target.value.replace(/\D/g, ""))} />
                   {!otpSent && (
                     <button className="btn-primary whitespace-nowrap" onClick={() => {
-                      if (mobile.length !== 10) return setMobileErr("Enter a valid 10-digit mobile number");
+                      if (mobile.length !== 10) return setMobileErr("Enter a 10-digit fictional test number");
                       setMobileErr(""); setOtpSent(true);
                     }}>
-                      Send OTP
+                      Start sample step
                     </button>
                   )}
                 </div>
@@ -178,10 +160,10 @@ export default function RaiseComplaintCC() {
             {otpSent && (
               <div className="mt-5 rounded-2xl border border-royal-100 bg-royal-50/60 p-5 animate-fadeUp">
                 <p className="flex items-center gap-2 text-sm font-semibold text-royal-800">
-                  <ShieldCheck size={16} /> OTP sent to +91 {mobile}: ask the citizen for the code
+                  <ShieldCheck size={16} /> Sample OTP step active for +91 {mobile}; no message was sent
                 </p>
                 <div className="mt-4">
-                  <Field label="Enter OTP" error={otpErr} hint="Demo: any 6 digits">
+                  <Field label="Enter OTP" error={otpErr} hint="Any six digits continue this local sample; this is not identity verification">
                     <div className="flex gap-3">
                       <Input placeholder="• • • • • •" maxLength={6}
                         className="text-center text-lg font-bold tracking-[0.5em]"
@@ -190,7 +172,7 @@ export default function RaiseComplaintCC() {
                         if (otp.length !== 6) return setOtpErr("Enter the 6-digit OTP");
                         setOtpErr(""); setStep(1);
                       }}>
-                        Verify & Continue
+                        Continue sample
                       </button>
                     </div>
                   </Field>
@@ -202,16 +184,16 @@ export default function RaiseComplaintCC() {
 
         {step === 1 && (
           <form className="animate-fadeUp" onSubmit={submit} noValidate>
-            <h2 className="text-lg font-bold text-ink-900">Step 2: Complaint details</h2>
+            <h2 className="text-lg font-bold text-ink-900">Step 2: Sample details</h2>
             <p className="mt-1 text-sm text-ink-500">
-              Verified mobile: <b className="text-royal-700">+91 {mobile}</b>
+              Sample number (not verified): <b className="text-royal-700">+91 {mobile}</b>
             </p>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <Field label="Citizen name" error={errors.name}>
+              <Field label="Sample name" error={errors.name}>
                 <div className="relative">
                   <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
-                  <Input className="pl-10" placeholder="Full name" value={form.name} error={errors.name}
+                  <Input className="pl-10" placeholder="Sample Citizen" value={form.name} error={errors.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })} />
                 </div>
               </Field>
@@ -232,7 +214,7 @@ export default function RaiseComplaintCC() {
                 </div>
               </Field>
               <Field label="Village / City" error={errors.village}>
-                <Input list="cc-city-list" placeholder="e.g. Malgund" value={form.village} error={errors.village}
+                <Input list="cc-city-list" placeholder="e.g. Nagpur" value={form.village} error={errors.village}
                   onChange={(e) => setForm({ ...form, village: e.target.value })} />
                 <datalist id="cc-city-list">
                   {cities.map((c) => <option key={c} value={c} />)}
@@ -255,7 +237,7 @@ export default function RaiseComplaintCC() {
               </div>
               <div className="sm:col-span-2">
                 <Field label="Description" error={errors.description}>
-                  <Textarea placeholder="Describe the issue as reported by the citizen…" value={form.description} error={errors.description}
+                  <Textarea placeholder="Enter invented sample text only…" value={form.description} error={errors.description}
                     onChange={(e) => setForm({ ...form, description: e.target.value })} />
                 </Field>
               </div>
@@ -284,9 +266,9 @@ export default function RaiseComplaintCC() {
             <div className="mx-auto flex h-18 w-18 items-center justify-center rounded-full bg-emerald-100 p-4">
               <CheckCircle2 size={40} className="text-emerald-600" />
             </div>
-            <h2 className="mt-5 text-xl font-bold text-ink-900">Complaint registered!</h2>
+            <h2 className="mt-5 text-xl font-bold text-ink-900">Sample record created · not submitted</h2>
             <p className="mt-2 text-sm text-ink-500">
-              Share the complaint ID with the citizen: they can track it on the public portal with their mobile number.
+              This record is synthetic and local to the prototype. No government office was notified and no real complaint was registered.
             </p>
             <div className="mx-auto mt-6 max-w-xs rounded-2xl border-2 border-dashed border-royal-300 bg-royal-50/70 px-6 py-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-royal-600">Complaint ID</p>

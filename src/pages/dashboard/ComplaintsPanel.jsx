@@ -1,19 +1,17 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { useParams, NavLink, useNavigate } from "react-router";
+import { useParams, NavLink } from "react-router";
 import {
   Search, Inbox, Eye, ListFilter, Download, RefreshCcw, CheckCircle2, XCircle,
-  Clock, ArrowRightCircle, MessageSquarePlus, FileCheck2, AlertTriangle, FileSpreadsheet,
+  Clock, ArrowRightCircle, MessageSquarePlus, FileCheck2, AlertTriangle,
 } from "lucide-react";
 import { list, update, find } from "../../data/store";
-import { officeApi } from "../../services/officeApi";
-import { exportApi } from "../../services/exports";
 import { talukas, categories } from "../../data/district";
 import {
   StatusBadge, PriorityBadge, Pagination, Modal, Timeline, Select, Input,
   EmptyState, Field, Textarea, Toast,
 } from "../../components/ui";
 import { AttachmentPicker, AttachmentChips, PaperclipIcon } from "../../components/attachments";
-import { clsx, formatDate, todayISO } from "../../lib/cn";
+import { clsx, formatDate } from "../../lib/cn";
 
 const statusTabs = [
   { slug: "all", label: "All", icon: Inbox },
@@ -28,20 +26,22 @@ const statusTabs = [
 const PAGE_SIZE = 8;
 
 function exportCSV(rows) {
-  const header = ["ID", "Title", "Category", "Department", "Taluka", "Village", "Applicant", "Status", "Priority", "Created"];
-  const body = rows.map((r) =>
-    [r.id, `"${r.title}"`, r.category, r.department, r.taluka, r.village, r.applicant, r.status, r.priority, r.createdAt].join(",")
-  );
-  const blob = new Blob([[header.join(","), ...body].join("\n")], { type: "text/csv" });
+  const escapeCell = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
+  const content = [
+    ["Nagpur grievance workflow prototype · synthetic sample data only"],
+    ["Sample ID", "Title", "Category", "Department", "Taluka", "Village", "Sample applicant", "Status", "Priority", "Sample date"],
+    ...rows.map((row) => [row.id, row.title, row.category, row.department, row.taluka, row.village, row.applicant, row.status, row.priority, row.createdAt]),
+  ].map((row) => row.map(escapeCell).join(",")).join("\n");
+  const blob = new Blob([content], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "complaints.csv";
+  a.download = "nagpur-prototype-sample-complaints.csv";
   a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 export default function ComplaintsPanel() {
   const { status: statusSlug } = useParams();
-  const navigate = useNavigate();
   const all = list("complaints");
 
   const [query, setQuery] = useState("");
@@ -88,11 +88,11 @@ export default function ComplaintsPanel() {
   const applyAction = (newStatus) => {
     const today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
     const labels = {
-      "In Progress": "Moved to In Progress",
-      Resolved: "Marked as Resolved",
-      "Re-opened": "Complaint Re-opened",
-      Closed: "Complaint Closed",
-      Rejected: "Complaint Rejected",
+      "In Progress": "Sample status: In Progress",
+      Resolved: "Sample status: Resolved",
+      "Re-opened": "Sample status: Re-opened",
+      Closed: "Sample status: Closed",
+      Rejected: "Sample status: Rejected",
     };
     const fileItems = actionFiles.map((f) => ({ name: f.name, url: f.previewUrl || null }));
     update("complaints", detail.id, {
@@ -102,34 +102,16 @@ export default function ComplaintsPanel() {
         {
           label: labels[newStatus] || `Status changed to ${newStatus}`,
           date: today,
-          note: remark.trim() || "Updated by office dashboard user",
+          note: remark.trim() || "Local prototype action",
           attachments: fileItems,
         },
       ],
     });
 
-    // best-effort sync to the backend endpoints (same contract, optional files)
-    const syncByStatus = {
-      "In Progress": officeApi.complaint.assign,
-      Resolved: officeApi.complaint.resolve,
-      Rejected: officeApi.complaint.reject,
-      "Re-opened": officeApi.complaint.reOpen,
-      Closed: officeApi.complaint.close,
-    };
-    const sync = syncByStatus[newStatus];
-    if (sync) {
-      sync(
-        { complaintId: detail.id, status: newStatus, remark: remark.trim(), note: remark.trim() },
-        actionFiles.map((f) => f.file)
-      ).catch(() => {
-        /* demo mode: local store remains the source of truth */
-      });
-    }
-
     setRemark("");
     setActionStatus("");
     setActionFiles([]);
-    setToast({ title: `Status updated to “${newStatus}”`, message: `${detail.id} · timeline updated` });
+    setToast({ title: "Sample record updated", message: `${detail.id} changed locally to ${newStatus}; no office was notified.` });
   };
 
   return (
@@ -139,32 +121,14 @@ export default function ComplaintsPanel() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-ink-900">Complaint Lookups</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-ink-900">Sample complaint records</h1>
           <p className="mt-1 text-sm text-ink-500">
-            Search, filter and act on citizen complaints across all talukas.
+            Browse fictional sample complaints and update local sample records; nothing is sent to a government office.
           </p>
         </div>
         <div className="flex gap-2.5">
-          <button className="btn-ghost btn-sm" onClick={() => exportCSV(filtered)}>
-            <Download size={15} /> Export CSV
-          </button>
-          <button
-            className="btn-primary btn-sm"
-            onClick={async () => {
-              try {
-                const status = statusTabs.find((t) => t.slug === statusSlug)?.status;
-                await exportApi.statusWiseComplaint({
-                  ...(status ? { complaintStatus: status } : {}),
-                  ...(query ? { searchString: query } : {}),
-                });
-                setToast({ title: "Export ready", message: "Excel workbook downloaded from the live API" });
-              } catch {
-                exportCSV(filtered);
-                setToast({ title: "Exported as CSV", message: "Live export unavailable; downloaded the current list as CSV" });
-              }
-            }}
-          >
-            <FileSpreadsheet size={15} /> Export Excel
+          <button className="btn-primary btn-sm" onClick={() => exportCSV(filtered)}>
+            <Download size={15} /> Export sample CSV
           </button>
         </div>
       </div>
@@ -297,7 +261,7 @@ export default function ComplaintsPanel() {
                 <PriorityBadge priority={detail.priority} />
                 {detail.daysElapsed > detail.slaDays && (
                   <span className="chip bg-rose-50 text-rose-600 ring-1 ring-rose-200">
-                    <AlertTriangle size={12} /> SLA breached
+                    <AlertTriangle size={12} /> Beyond example threshold
                   </span>
                 )}
               </div>
@@ -310,7 +274,7 @@ export default function ComplaintsPanel() {
                   ["Department", `${detail.department} · ${detail.subDepartment || ""}`],
                   ["Location", `${detail.village}, ${detail.taluka} taluka`],
                   ["Registered", formatDate(detail.createdAt)],
-                  ["SLA / Elapsed", `${detail.slaDays} days / ${detail.daysElapsed} days`],
+                  ["Example threshold / elapsed", `${detail.slaDays} days / ${detail.daysElapsed} days · sample only`],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-4 px-5 py-3">
                     <dt className="text-sm text-ink-500">{k}</dt>
@@ -350,7 +314,7 @@ export default function ComplaintsPanel() {
                   </Field>
                 </div>
                 <div className="mt-3">
-                  <Field label="Action remark" hint="Added to the citizen-visible timeline">
+                  <Field label="Sample remark" hint="Added only to this local sample timeline">
                     <Textarea className="min-h-[70px]" placeholder="e.g. Site inspection completed, repair work scheduled…" value={remark}
                       onChange={(e) => setRemark(e.target.value)} />
                   </Field>
@@ -358,7 +322,7 @@ export default function ComplaintsPanel() {
                 <div className="mt-3">
                   <p className="flex items-center gap-1.5 text-xs font-semibold text-ink-500">
                     <PaperclipIcon size={13} /> Attach proof / work order
-                    <span className="font-medium text-ink-400">(optional · visible to the citizen)</span>
+                    <span className="font-medium text-ink-400">(optional · local sample only)</span>
                   </p>
                   <div className="mt-1.5">
                     <AttachmentPicker files={actionFiles} onChange={setActionFiles} />

@@ -4,7 +4,7 @@ import {
   Smartphone, ShieldCheck, FileText, CheckCircle2, MapPin, User, Phone,
   ArrowRight, ArrowLeft, Copy, SearchCheck, Clock as ClockIcon,
 } from "lucide-react";
-import { district, talukas, cities, categories } from "../../data/district";
+import { district, talukas, cities, categories, departmentForCategory } from "../../data/district";
 import { Field, Input, Select, Textarea } from "../../components/ui";
 import { AttachmentPicker, PaperclipIcon } from "../../components/attachments";
 import { publicApi } from "../../services/publicApi";
@@ -159,9 +159,9 @@ export default function RaiseComplaint() {
       complaintData: {
         complaintTitle: form.title,
         complaintType: form.category,
-        departmentName: mapCategoryToDept(form.category),
+        departmentName: departmentForCategory(form.category),
         subDepartmentName: "",
-        areaType: "rural",
+        areaType: ["Nagpur Urban", "Kamptee"].includes(form.taluka) || ["Nagpur", "Kamptee", "Wadi", "Butibori", "Koradi", "Wanadongri"].includes(form.village) ? "urban" : "rural",
         city: form.village,
         panchayatSamiti: form.taluka,
         gramPanchayat: form.village,
@@ -183,7 +183,7 @@ export default function RaiseComplaint() {
       } else {
         res = await publicApi.raiseComplaint(false, payload);
       }
-      setComplaintId(res?.data?.complaintId || "JLG-2026-XXXX");
+      setComplaintId(res?.data?.complaintId || `NGP-${new Date().getFullYear()}-SAMPLE`);
       setStep(2);
       window.scrollTo({ top: 0, behavior: "instant" });
     } catch (err) {
@@ -315,12 +315,12 @@ export default function RaiseComplaint() {
                   <Field label={<>{t("raise.fullName")} <span className="text-rose-500">*</span></>} error={errors.name}>
                     <div className="relative">
                       <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
-                      <Input className="pl-10" placeholder="Applicant name" value={form.name} error={errors.name}
+                      <Input className="pl-10" placeholder="Sample Citizen" value={form.name} error={errors.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })} />
                     </div>
                   </Field>
                   <Field label={t("raise.emailOpt")}>
-                    <Input type="email" placeholder="you@example.com" value={form.email}
+                    <Input type="email" placeholder="sample@example.invalid" value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })} />
                   </Field>
                 </div>
@@ -376,7 +376,7 @@ export default function RaiseComplaint() {
                     </div>
                   </Field>
                   <Field label={<>{t("raise.village")} <span className="text-rose-500">*</span></>} error={errors.village}>
-                    <Input list="city-list" placeholder="e.g. Malgund" value={form.village} error={errors.village}
+                    <Input list="city-list" placeholder="e.g. Nagpur" value={form.village} error={errors.village}
                       onChange={(e) => setForm({ ...form, village: e.target.value })} />
                     <datalist id="city-list">
                       {cities.map((c) => <option key={c} value={c} />)}
@@ -385,14 +385,14 @@ export default function RaiseComplaint() {
 
                   <div className="sm:col-span-2">
                     <Field label={t("raise.landmark")}>
-                      <Input placeholder="Near bus stop, ward no., survey no…" value={form.landmark}
+                      <Input placeholder="Invented test landmark (optional)" value={form.landmark}
                         onChange={(e) => setForm({ ...form, landmark: e.target.value })} />
                     </Field>
                   </div>
 
                   <div className="sm:col-span-2">
                     <Field label={<>{t("raise.title")} <span className="text-rose-500">*</span></>} error={errors.title}>
-                      <Input placeholder="Short summary: e.g. Pipeline leakage near bus stop" value={form.title} error={errors.title}
+                      <Input placeholder="Sample issue title" value={form.title} error={errors.title}
                         onChange={(e) => setForm({ ...form, title: e.target.value })} />
                     </Field>
                   </div>
@@ -466,7 +466,7 @@ export default function RaiseComplaint() {
                 <div className="rounded-xl border border-ink-100 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">{t("raise.nextT")}</p>
                   <p className="mt-1.5 text-sm text-ink-600">
-                    {t("raise.nextD")} <b>{mapCategoryToDept(form.category)}</b>.
+                    {t("raise.nextD")} <b>{departmentForCategory(form.category)}</b>.
                   </p>
                 </div>
                 <div className="rounded-xl border border-ink-100 p-4">
@@ -551,22 +551,4 @@ export default function RaiseComplaint() {
       </div>
     </section>
   );
-}
-
-function mapCategoryToDept(category) {
-  const map = {
-    "Water Supply": "Water Supply & Sanitation",
-    "Roads & Potholes": "Public Works (PWD)",
-    "Street Lighting": "Electricity (MSEDCL)",
-    "Sanitation & Drainage": "Rural Development",
-    "Health Services": "Public Health",
-    Education: "School Education",
-    Electricity: "Electricity (MSEDCL)",
-    "Public Transport": "Transport (MSRTC)",
-    "Revenue / 7-12 Extract": "Revenue & Disaster Management",
-    "Agriculture Support": "Agriculture",
-    "Women & Child Welfare": "Women & Child Development",
-    Other: "Revenue & Disaster Management",
-  };
-  return map[category] || "Revenue & Disaster Management";
 }

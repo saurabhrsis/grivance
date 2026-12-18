@@ -1,20 +1,15 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState } from "react";
 import {
-  BarChart3, Download, Printer, TrendingUp, PieChart as PieIcon, Map, CalendarRange, FileSpreadsheet,
+  BarChart3, Download, Printer, TrendingUp, PieChart as PieIcon, Map, CalendarRange,
 } from "lucide-react";
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
-  PieChart, Pie, Cell, LineChart, Line, AreaChart, Area,
+  PieChart, Pie, Cell, AreaChart, Area,
 } from "recharts";
 import { monthlyTrend as trendSeed, departmentWise as deptWiseSeed, talukaWise as talukaSeed, statusSummary as statusSeed } from "../../data/mock";
 import { counts } from "../../data/store";
-import { officeApi } from "../../services/officeApi";
-import { toNameValueGraph, toStatusGraph, toTrendGraph } from "../../services/adapters";
 import { useAuth } from "../../context/AuthContext";
 import { StatCard, Select, Field } from "../../components/ui";
-import { exportApi, periodRange } from "../../services/exports";
-
-const COLORS = ["#38bdf8", "#f59e0b", "#10b981", "#8b5cf6", "#64748b", "#f43f5e"];
 
 function ChartCard({ title, icon: Icon, children }) {
   return (
@@ -36,53 +31,26 @@ export default function Reports() {
   const [period, setPeriod] = useState("Last 6 months");
   const [dept, setDept] = useState("All departments");
 
-  // live chart data from the API (seed data while unreachable)
-  const [monthlyTrend, setTrend] = useState(trendSeed);
-  const [departmentWise, setDeptChart] = useState(deptWiseSeed);
-  const [talukaWise, setTalukaChart] = useState(talukaSeed);
-  const [statusSummary, setStatusChart] = useState(statusSeed);
-  useEffect(() => {
-    let alive = true;
-    const pull = async (fn, apply) => {
-      try {
-        const r = await fn();
-        const d = r?.data;
-        if (alive && d?.status === "SUCCESS" && Array.isArray(d.graphData) && d.graphData.length) apply(d.graphData);
-      } catch { /* seed stays */ }
-    };
-    pull(() => officeApi.report.monthlyGraph(), (g) => setTrend(toTrendGraph(g)));
-    pull(() => officeApi.report.departmentWiseGraph({}), (g) => setDeptChart(toNameValueGraph(g)));
-    pull(() => officeApi.report.talukaWiseGraph({}), (g) => setTalukaChart(toNameValueGraph(g)));
-    pull(() => officeApi.report.statusWiseGraph({}), (g) => setStatusChart(toStatusGraph(g)));
-    return () => { alive = false; };
-  }, []);
+  // Bundled synthetic fixtures; report views are not hydrated from an API.
+  const monthlyTrend = trendSeed;
+  const departmentWise = deptWiseSeed;
+  const talukaWise = talukaSeed;
+  const statusSummary = statusSeed;
+  const representedTalukas = talukaWise.filter((taluka) => taluka.value > 0).length;
 
   const exportReport = () => {
     const rows = [
-      ["Month", "Registered", "Resolved"],
+      ["Independent Nagpur workflow prototype · synthetic sample data only"],
+      ["Month", "Sample entries", "Sample outcomes"],
       ...monthlyTrend.map((m) => [m.month, m.registered, m.resolved]),
     ];
-    const blob = new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" });
+    const escapeCell = (value) => `"${String(value).replaceAll('"', '""')}"`;
+    const blob = new Blob([rows.map((row) => row.map(escapeCell).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "grievance-report.csv";
+    a.download = "nagpur-prototype-sample-report.csv";
     a.click();
-  };
-
-  const [exporting, setExporting] = useState(false);
-  const exportExcel = async () => {
-    if (exporting) return;
-    setExporting(true);
-    try {
-      await exportApi.statusWiseComplaint({
-        ...(dept !== "All departments" ? { departmentId: dept } : {}),
-        ...periodRange(period),
-      });
-    } catch {
-      exportReport(); // live export unavailable: fall back to the CSV snapshot
-    } finally {
-      setExporting(false);
-    }
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
 
   return (
@@ -91,26 +59,27 @@ export default function Reports() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-ink-900">
-            {user?.role === "Department User" ? "Department Report" : "District Reports"}
+            {user?.role === "Department User" ? "Sample department report" : "Sample district reports"}
           </h1>
           <p className="mt-1 text-sm text-ink-500">
-            Analytical view of grievance inflow, resolution performance and department-wise load.
+            Synthetic fixture charts only. Nothing here is live government data or an official performance report.
           </p>
         </div>
         <div className="flex gap-2.5">
           <button className="btn-ghost btn-sm" onClick={() => window.print()}>
             <Printer size={15} /> Print
           </button>
-          <button className="btn-ghost btn-sm" onClick={exportReport}>
-            <Download size={15} /> Export CSV
-          </button>
-          <button className="btn-primary btn-sm" onClick={exportExcel} disabled={exporting}>
-            <FileSpreadsheet size={15} /> {exporting ? "Preparing…" : "Export Excel"}
+          <button className="btn-primary btn-sm" onClick={exportReport}>
+            <Download size={15} /> Export sample CSV
           </button>
         </div>
       </div>
 
-      {/* Filters */}
+      <div role="note" className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm text-amber-900">
+        All figures are synthetic examples. The display filters do not change the bundled sample charts.
+      </div>
+
+      {/* Display-only sample filters */}
       <div className="card grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
         <Field label="Reporting period">
           <Select value={period} onChange={(e) => setPeriod(e.target.value)}>
@@ -142,15 +111,15 @@ export default function Reports() {
 
       {/* KPI strip */}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard icon={TrendingUp} label="Avg. resolution days" value="11.4" sub="↓ 2.1 days vs last period" tone="emerald" />
-        <StatCard icon={BarChart3} label="Complaints this period" value="858" sub="↑ 12% vs last period" tone="royal" />
-        <StatCard icon={PieIcon} label="First-call resolution" value="64%" sub="Resolved without reopening" tone="violet" />
-        <StatCard icon={Map} label="Talukas active" value="9 / 9" sub="All field offices reporting" tone="flame" />
+        <StatCard icon={TrendingUp} label="Sample records" value={c.total} sub="Bundled synthetic complaint examples" tone="emerald" />
+        <StatCard icon={BarChart3} label="Sample outcomes" value={c.resolved} sub="Local sample statuses only" tone="royal" />
+        <StatCard icon={PieIcon} label="Example resolution rate" value={`${c.resolutionRate}%`} sub="Calculated from sample records" tone="violet" />
+        <StatCard icon={Map} label="Talukas represented" value={`${representedTalukas} / 14`} sub="Synthetic chart rows · no office reporting" tone="flame" />
       </div>
 
       {/* Charts */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <ChartCard title="Monthly inflow vs resolution" icon={BarChart3}>
+        <ChartCard title="Sample entries vs outcomes" icon={BarChart3}>
           <div className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthlyTrend} margin={{ top: 5, right: 5, left: -18, bottom: 0 }}>
@@ -180,7 +149,7 @@ export default function Reports() {
           </div>
         </ChartCard>
 
-        <ChartCard title="Department-wise complaints" icon={BarChart3}>
+        <ChartCard title="Sample department distribution" icon={BarChart3}>
           <div className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={departmentWise} layout="vertical" margin={{ left: 10, right: 16 }}>
@@ -194,7 +163,7 @@ export default function Reports() {
           </div>
         </ChartCard>
 
-        <ChartCard title="Taluka-wise distribution" icon={Map}>
+        <ChartCard title="Sample taluka distribution" icon={Map}>
           <div className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={talukaWise} margin={{ top: 5, right: 5, left: -18, bottom: 0 }}>
@@ -219,7 +188,7 @@ export default function Reports() {
       <div className="card overflow-hidden">
         <div className="border-b border-ink-100 px-6 py-4">
           <h3 className="flex items-center gap-2 font-bold text-ink-900">
-            <CalendarRange size={17} className="text-royal-600" /> Month-wise summary · {period}
+            <CalendarRange size={17} className="text-royal-600" /> Sample month-wise summary · {period}
           </h3>
         </div>
         <div className="overflow-x-auto">
@@ -256,7 +225,7 @@ export default function Reports() {
                     </td>
                     <td>
                       <span className={rate >= 90 ? "text-emerald-600" : "text-amber-600"}>
-                        {rate >= 90 ? "▲ Healthy" : "△ Needs attention"}
+                        {rate >= 90 ? "▲ Higher sample ratio" : "△ Lower sample ratio"}
                       </span>
                     </td>
                   </tr>

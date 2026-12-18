@@ -3,18 +3,21 @@
  *
  * Improvements over the legacy axios-per-call pattern:
  *  - base URL / timeout / auth cookie come from .env (import.meta.env)
- *  - one request pipeline: JSON/FormData handling, timeout via AbortController,
- *    JWT attach/refresh point, uniform ApiError, session-expiry handling
+ *  - one request pipeline retained for isolated endpoint-contract tests
+ *  - network guard runs before token lookup, URL construction, or fetch
  *  - axios-compatible response shape ({ data }) so the legacy response contract
  *    ({ status: "SUCCESS" | "JWT_INVALID" | ... , message, ... }) still works
- *  - optional graceful fallback to bundled demo data when the backend is down
- *    (VITE_USE_MOCK_FALLBACK=true): the portal never breaks in demo mode
+ *  - prototype-mode network guard: the public sample never sends API payloads
+ *    and always uses local synthetic fixtures
  */
 
 const BASE_URL = (import.meta.env?.VITE_API_BASE_URL || "").replace(/\/+$/, "");
 const TIMEOUT = Number(import.meta.env?.VITE_API_TIMEOUT || 15000);
-const AUTH_COOKIE = import.meta.env?.VITE_AUTH_COOKIE || "vandeMataramToken";
-const MOCK_FALLBACK = String(import.meta.env?.VITE_USE_MOCK_FALLBACK ?? "true") !== "false";
+const AUTH_COOKIE = import.meta.env?.VITE_AUTH_COOKIE || "ngpPrototypeToken";
+// This repository is an independent prototype: never transmit credentials, OTPs,
+// complaint details, attachments, or dashboard mutations to a configured backend.
+const PROTOTYPE_MODE = true;
+const MOCK_FALLBACK = true;
 
 /* ------------------------------- tokens ------------------------------- */
 
@@ -27,7 +30,7 @@ export function getToken() {
     if (match) return decodeURIComponent(match.split("=")[1]);
   }
   try {
-    return localStorage.getItem("jlg-auth-token");
+    return localStorage.getItem("ngp-auth-token");
   } catch {
     return null;
   }
@@ -35,19 +38,19 @@ export function getToken() {
 
 export function setToken(token) {
   try {
-    localStorage.setItem("jlg-auth-token", token);
+    localStorage.setItem("ngp-auth-token", token);
   } catch {
     /* ignore */
   }
   if (typeof document !== "undefined") {
-    // keep the legacy cookie contract so old backend session checks still work
+    // local prototype API compatibility only; public UI requests remain disabled
     document.cookie = `${AUTH_COOKIE}=${encodeURIComponent(token)}; path=/; max-age=86400; SameSite=Lax`;
   }
 }
 
 export function clearToken() {
   try {
-    localStorage.removeItem("jlg-auth-token");
+    localStorage.removeItem("ngp-auth-token");
   } catch {
     /* ignore */
   }
@@ -121,6 +124,14 @@ export async function request(path, options = {}) {
     raw = false, // return { data: Blob } for file downloads
   } = options;
 
+  if (PROTOTYPE_MODE) {
+    throw new ApiError("Network requests are disabled in prototype mode; use synthetic sample data.", {
+      isNetworkError: true,
+      status: 0,
+      payload: { status: "PROTOTYPE_MODE" },
+    });
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
 
@@ -184,20 +195,21 @@ export const http = {
     request(path, { ...options, method: "POST", body: formData, formData: true }),
 };
 
-/* --------------------------- demo fallback ---------------------------- */
+/* --------------------------- sample fallback ---------------------------- */
 
 /**
- * withFallback(apiCall, mockFactory): try the real backend first; if it is
- * unreachable (or mock fallback is disabled), either return demo data or
- * rethrow, keeping the UI fully functional in demo environments.
+ * withFallback(apiCall, mockFactory): the prototype guard prevents network
+ * traffic and returns the local synthetic fallback. Legacy endpoint adapters
+ * remain available for isolated contract tests outside this UI.
  */
 export async function withFallback(apiCall, mockFactory) {
+  if (PROTOTYPE_MODE) return typeof mockFactory === "function" ? mockFactory() : mockFactory;
   try {
     return await apiCall();
   } catch (err) {
     if (MOCK_FALLBACK && err instanceof ApiError && err.isNetworkError) {
       if (typeof console !== "undefined") {
-        console.info(`[api] backend unreachable (${err.message}): using demo data`);
+        console.info(`[api] ${err.message}`);
       }
       return typeof mockFactory === "function" ? mockFactory() : mockFactory;
     }
@@ -210,4 +222,4 @@ export function mockResponse(data) {
   return { data: { status: "SUCCESS", ...data } };
 }
 
-export const config = { BASE_URL, TIMEOUT, MOCK_FALLBACK, AUTH_COOKIE };
+export const config = { BASE_URL, TIMEOUT, MOCK_FALLBACK, AUTH_COOKIE, PROTOTYPE_MODE };

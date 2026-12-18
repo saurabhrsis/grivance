@@ -2,9 +2,9 @@
  * memdb: in-memory data layer behind the Mongoose models.
  *
  * When MongoDB is unreachable the API still serves real request/response
- * cycles with live demo data: this module swaps each model's statics for
+ * cycles with live sample data: this module swaps each model's statics for
  * equivalent in-memory implementations (find/aggregate/create/save/...),
- * seeded from config/demoData.js. Controllers keep calling the exact same
+ * seeded from config/sampleData.js. Controllers keep calling the exact same
  * model surface, so nothing above this layer changes.
  */
 import bcrypt from "bcryptjs";
@@ -19,7 +19,7 @@ import {
   DEPARTMENT_DEFS,
   USER_DEFS,
   VISITOR_COUNTER,
-} from "./demoData.js";
+} from "./sampleData.js";
 
 let active = false;
 export function isMemoryMode() {
@@ -375,7 +375,7 @@ async function seed() {
         subDepartmentName: `${d.departmentName} ${name}`,
         departmentId: String(dept._id),
         head: d.head,
-        location: "Jalgaon",
+        location: "Nagpur District",
         isActive: true,
       });
     }
@@ -405,5 +405,5 @@ export async function enableMemoryMode() {
   patchModel(Counter, "counters", { seq: 0 });
   await seed();
   active = true;
-  console.info("[memdb] in-memory data store enabled (demo data seeded)");
+  console.info("[memdb] in-memory data store enabled (sample data seeded)");
 }
