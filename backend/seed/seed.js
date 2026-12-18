@@ -1,6 +1,6 @@
 /**
  * Development-only Nagpur prototype seed. Requires NODE_ENV=development and
- * ALLOW_DEMO_SEED=true. All inserted complaints/accounts are synthetic samples.
+ * ALLOW_SAMPLE_SEED=true. All inserted complaints/accounts are synthetic samples.
  */
 import "../src/config/env.js";
 import mongoose from "mongoose";
@@ -9,10 +9,10 @@ import Department, { SubDepartment, Post } from "../src/models/Department.js";
 import Complaint from "../src/models/Complaint.js";
 import { WebsiteVisitor } from "../src/models/Meta.js";
 import { env, isProd } from "../src/config/env.js";
-import { DEPARTMENT_DEFS, USER_DEFS, buildComplaints } from "../src/config/demoData.js";
+import { DEPARTMENT_DEFS, USER_DEFS, buildComplaints } from "../src/config/sampleData.js";
 
-if (env.NODE_ENV !== "development" || isProd || !env.ALLOW_DEMO_SEED) {
-  console.error("[seed] refusing to seed: requires NODE_ENV=development and ALLOW_DEMO_SEED=true");
+if (env.NODE_ENV !== "development" || isProd || !env.ALLOW_SAMPLE_SEED) {
+  console.error("[seed] refusing to seed: requires NODE_ENV=development and ALLOW_SAMPLE_SEED=true");
   process.exit(1);
 }
 
@@ -32,8 +32,8 @@ async function seedDepartments() {
       );
     }
     await Post.findOneAndUpdate(
-      { postName: "Demo Engineer", departmentId: String(doc._id) },
-      { $set: { postName: "Demo Engineer", departmentId: String(doc._id), level: 1 } },
+      { postName: "Sample Engineer", departmentId: String(doc._id) },
+      { $set: { postName: "Sample Engineer", departmentId: String(doc._id), level: 1 } },
       { upsert: true }
     );
   }
@@ -43,7 +43,7 @@ async function seedUsers() {
   for (const user of USER_DEFS) {
     if (await User.findOne({ userId: user.userId })) continue;
     await User.create(user);
-    console.info(`[seed] development demo account created: ${user.userId}`);
+    console.info(`[seed] development sample account created: ${user.userId}`);
   }
 }
 
@@ -60,7 +60,7 @@ async function main() {
   await seedUsers();
   await seedComplaints();
   await WebsiteVisitor.findOneAndUpdate({ key: "total" }, { $setOnInsert: { counter: 0 } }, { upsert: true });
-  console.info("[seed] demo seed complete");
+  console.info("[seed] sample seed complete");
   await mongoose.connection.close(false);
 }
 

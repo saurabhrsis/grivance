@@ -44,7 +44,7 @@ export function migrateLegacyStorage(storage = null) {
       if (key?.startsWith("jlg-")) storage.removeItem(key);
     }
 
-    // Older prototype builds could serialize demo passwords or JWTs in the profile.
+    // Older prototype builds could serialize sample passwords or JWTs in the profile.
     const authKey = "ngp-grievance-auth";
     const rawUser = storage.getItem(authKey);
     if (rawUser) {

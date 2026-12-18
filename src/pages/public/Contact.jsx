@@ -111,14 +111,14 @@ export default function Contact() {
                   <Input placeholder="e.g. Sample Citizen" value={form.name} error={errors.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />
                 </Field>
                 <Field label={t("contact.mobile")} error={errors.mobile}>
-                  <Input placeholder="10-digit demo number" value={form.mobile} error={errors.mobile} onChange={(event) => setForm({ ...form, mobile: event.target.value })} />
+                  <Input placeholder="10-digit sample number" value={form.mobile} error={errors.mobile} onChange={(event) => setForm({ ...form, mobile: event.target.value })} />
                 </Field>
               </div>
               <Field label={t("contact.email")} error={errors.email}>
                 <Input type="email" placeholder="you@example.invalid" value={form.email} error={errors.email} onChange={(event) => setForm({ ...form, email: event.target.value })} />
               </Field>
               <Field label={t("contact.subject")} error={errors.subject}>
-                <Input placeholder="Demo message subject" value={form.subject} error={errors.subject} onChange={(event) => setForm({ ...form, subject: event.target.value })} />
+                <Input placeholder="Sample message subject" value={form.subject} error={errors.subject} onChange={(event) => setForm({ ...form, subject: event.target.value })} />
               </Field>
               <Field label={t("contact.message")} error={errors.message}>
                 <Textarea placeholder="Enter sample text only; this form does not send a message…" value={form.message} error={errors.message} onChange={(event) => setForm({ ...form, message: event.target.value })} />

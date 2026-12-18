@@ -129,7 +129,7 @@ export default function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-sand-50">
       <div role="note" className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-xs font-semibold leading-relaxed text-amber-950">
-        {t("demo.banner")}
+        {t("sample.banner")}
       </div>
       {/* Top utility strip */}
       <div className="hidden bg-ink-950 md:block">

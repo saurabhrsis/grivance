@@ -79,7 +79,7 @@ export default function Overview() {
         <StatCard icon={Inbox} label="Total Complaints" value={c.total.toLocaleString("en-IN")} sub="Bundled synthetic sample records" tone="royal" />
         <StatCard icon={Clock} label="In Progress" value={c.inProgress} sub={`${c.new} new sample records`} tone="amber" />
         <StatCard icon={CheckCircle2} label="Resolved" value={c.resolved.toLocaleString("en-IN")} sub={`${c.resolutionRate}% resolved or closed in sample data`} tone="emerald" />
-        <StatCard icon={AlertTriangle} label="Escalated" value={c.escalated} sub="Illustrative threshold · demo queue" tone="rose" />
+        <StatCard icon={AlertTriangle} label="Escalated" value={c.escalated} sub="Illustrative threshold · sample queue" tone="rose" />
       </div>
 
       {/* Charts row */}

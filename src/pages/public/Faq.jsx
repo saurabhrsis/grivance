@@ -7,7 +7,7 @@ import { usePreferences } from "../../context/PreferencesContext";
 import { faqs as i18nFaqs } from "../../data/i18n";
 
 const topics = [
-  { icon: FilePlus2, title: "Sample filing flow", text: "Local demo form, fictional details and no SMS delivery or government submission." },
+  { icon: FilePlus2, title: "Sample filing flow", text: "Local sample form, fictional details and no SMS delivery or government submission." },
   { icon: SearchCheck, title: "Sample tracking", text: "Fictional IDs and timelines only; there are no live updates or SMS alerts." },
   { icon: MessageCircleQuestion, title: "Workflow examples", text: "Illustrative timing and reopening steps, not official rules or district review." },
 ];

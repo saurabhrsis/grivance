@@ -29,7 +29,7 @@ export default function Escalated() {
       timeline: [
         ...detail.timeline,
         {
-          label: `Demo review: ${newStatus}`,
+          label: `Sample review: ${newStatus}`,
           date: today,
           note: remark.trim() || "Sample workflow step",
         },
@@ -53,13 +53,13 @@ export default function Escalated() {
           Sample escalation queue
         </h1>
         <p className="mt-1 text-sm text-ink-500">
-          Fictional records beyond an illustrative demo threshold. No real service deadline or district review is represented.
+          Fictional records beyond an illustrative sample threshold. No real service deadline or district review is represented.
         </p>
       </div>
 
       <div className="rounded-2xl border border-rose-100 bg-linear-to-r from-rose-50 to-flame-50 p-5">
         <p className="flex items-center gap-2 text-sm font-semibold text-rose-700">
-          <Timer size={17} /> {rows.length} sample records beyond the demo threshold
+          <Timer size={17} /> {rows.length} sample records beyond the sample threshold
           <span className="font-normal text-rose-600/80">· no official SLA or officer notification</span>
         </p>
       </div>
@@ -112,7 +112,7 @@ export default function Escalated() {
       </div>
 
       {/* Review modal */}
-      <Modal open={!!detail} onClose={() => setDetailId(null)} title={detail ? `${detail.id} · Demo review` : ""} wide>
+      <Modal open={!!detail} onClose={() => setDetailId(null)} title={detail ? `${detail.id} · Sample review` : ""} wide>
         {detail && (
           <div className="grid gap-7 lg:grid-cols-2">
             <div>
@@ -153,7 +153,7 @@ export default function Escalated() {
                   </Field>
                 </div>
                 <div className="mt-3">
-                  <Field label="Demo remark">
+                  <Field label="Sample remark">
                     <Textarea className="min-h-[70px]" placeholder="Add an invented note for this local sample record…"
                       value={remark} onChange={(e) => setRemark(e.target.value)} />
                   </Field>

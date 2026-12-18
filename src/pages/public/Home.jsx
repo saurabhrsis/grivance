@@ -23,7 +23,11 @@ const counterTone = {
 
 const heroSlides = (t) => [
   {
-    img: "/images/nagpur-hero-1.svg",
+    img: "/images/nagpur-metro-wardha-road.webp",
+    credit: "Nagpur Metro · Wardha Road skyline — Heramb2",
+    source: "https://commons.wikimedia.org/wiki/File:Nagpur-Metro.webp",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     kicker: t("hero.tag"),
     h1a: t("hero.h1a"),
     h1b: t("hero.h1b"),
@@ -31,15 +35,11 @@ const heroSlides = (t) => [
     sub: t("hero.sub"),
   },
   {
-    img: "/images/nagpur-hero-2.svg",
-    kicker: t("hero.s2.kicker"),
-    h1a: t("hero.s2.h1a"),
-    h1b: t("hero.s2.h1b"),
-    h1c: t("hero.s2.h1c"),
-    sub: t("hero.s2.sub"),
-  },
-  {
-    img: "/images/nagpur-hero-3.svg",
+    img: "/images/nagpur-oranges.jpg",
+    credit: "Nagpur oranges — Ranjithkumar Murugesan",
+    source: "https://commons.wikimedia.org/wiki/File:NAGPUR_ORANGE.jpg",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
     kicker: t("hero.s3.kicker"),
     h1a: t("hero.s3.h1a"),
     h1b: t("hero.s3.h1b"),
@@ -76,11 +76,22 @@ function Hero() {
           className={clsx("absolute inset-0 transition-opacity duration-1000", i === idx ? "opacity-100" : "opacity-0")}
           aria-hidden={i !== idx}
         >
-          <img src={sl.img} alt="" className="h-full w-full object-cover" />
+          <img src={sl.img} alt="" className="h-full w-full object-cover" loading={i === 0 ? "eager" : "lazy"} />
           <div className="absolute inset-0 bg-linear-to-r from-ink-950/92 via-ink-950/70 to-royal-950/40" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(76,99,245,0.22),transparent_55%)]" />
         </div>
       ))}
+
+      {/* Current photo attribution is visible and linked to the source and licence. */}
+      <div className="absolute bottom-[62px] left-4 z-20 max-w-[calc(100%-9rem)] rounded-lg border border-white/15 bg-ink-950/55 px-3 py-1.5 text-[10px] leading-snug text-white/85 shadow-sm backdrop-blur sm:left-6 sm:max-w-none lg:left-10">
+        <a href={s.source} target="_blank" rel="noreferrer" className="underline decoration-white/40 underline-offset-2 hover:text-white">
+          Photo: {s.credit}
+        </a>
+        <span> · </span>
+        <a href={s.licenseUrl} target="_blank" rel="noreferrer" className="underline decoration-white/40 underline-offset-2 hover:text-white">
+          {s.license}
+        </a>
+      </div>
 
       {/* content */}
       <div className="relative flex min-h-[calc(100svh-104px)] items-center">
@@ -357,7 +368,7 @@ function DepartmentsStrip() {
           center={false}
           kicker="Departments"
           title="Sample department routing"
-          subtitle="The prototype demonstrates category-to-department mapping only; it is not connected to live Nagpur District offices."
+          subtitle="The prototype shows category-to-department mapping only; it is not connected to live Nagpur District offices."
         />
         <Link to="/departments" className="btn-ghost">
           All departments <ArrowRight size={16} />

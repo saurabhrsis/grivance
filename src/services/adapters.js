@@ -1,8 +1,8 @@
 /**
  * adapters: bridge the legacy backend response shapes to the UI view models.
- * The demo store uses a flat view model ({ id, title, timeline, ... }); the
+ * The sample store uses a flat view model ({ id, title, timeline, ... }); the
  * backend returns ({ complaintId, personalDetail, complaintData, logs, ... }).
- * All API results are normalised through here so live and demo data look
+ * All API results are normalised through here so live and sample data look
  * identical to the components.
  */
 import { isImageName, filePreviewUrl, displayName } from "../components/attachments";

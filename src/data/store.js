@@ -1,5 +1,5 @@
 // Lightweight client-side store for the Nagpur District prototype.
-// Persisted records are synthetic demo data; no live government dataset is implied.
+// Persisted records are synthetic sample data; no live government dataset is implied.
 import {
   complaints as seedComplaints,
   departments as seedDepartments,
@@ -126,28 +126,28 @@ export function nextComplaintId() {
 }
 
 /** Create a synthetic local sample complaint used by the mock API fallback. */
-export function createDemoComplaint(form = {}) {
+export function createSampleComplaint(form = {}) {
   const id = form.id || nextComplaintId();
   const today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
   create("complaints", {
     id,
     sample: true,
-    title: `DEMO · ${form.title || "New sample complaint"}`,
+    title: `SAMPLE · ${form.title || "New sample complaint"}`,
     category: form.category || "Other",
     department: form.department || "Revenue & Disaster Management",
     subDepartment: form.subDepartment || "Sample routing",
     taluka: form.taluka || "Nagpur Urban",
     village: form.village || "Nagpur",
     applicant: "Sample Citizen",
-    mobile: "DEMO",
+    mobile: "SAMPLE",
     status: "New",
     priority: form.priority || "Medium",
     createdAt: new Date().toISOString().slice(0, 10),
     slaDays: form.priority === "High" ? 7 : 14,
     daysElapsed: 0,
-    description: `DEMO RECORD: ${form.description || "Synthetic sample content for the Nagpur District prototype."}`,
+    description: `SAMPLE RECORD: ${form.description || "Synthetic sample content for the Nagpur District prototype."}`,
     timeline: [
-      { label: "Sample complaint registered", date: today, note: form.registeredBy || "Demonstration record only" },
+      { label: "Sample complaint registered", date: today, note: form.registeredBy || "Prototype record only" },
       { label: "Sample routing", date: today, note: `Prototype-only example for ${form.department || "a sample department"}` },
     ],
   });
@@ -176,6 +176,6 @@ export function counts() {
 }
 
 export function bumpVisitors() {
-  // Visitor metrics are disabled in this demonstration build.
+  // Visitor metrics are disabled in this prototype build.
   return state.visitors;
 }

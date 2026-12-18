@@ -123,7 +123,7 @@ export default function ComplaintsPanel() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-ink-900">Sample complaint records</h1>
           <p className="mt-1 text-sm text-ink-500">
-            Browse fictional sample complaints and update local demo records; nothing is sent to a government office.
+            Browse fictional sample complaints and update local sample records; nothing is sent to a government office.
           </p>
         </div>
         <div className="flex gap-2.5">
@@ -274,7 +274,7 @@ export default function ComplaintsPanel() {
                   ["Department", `${detail.department} · ${detail.subDepartment || ""}`],
                   ["Location", `${detail.village}, ${detail.taluka} taluka`],
                   ["Registered", formatDate(detail.createdAt)],
-                  ["Example threshold / elapsed", `${detail.slaDays} days / ${detail.daysElapsed} days · demo only`],
+                  ["Example threshold / elapsed", `${detail.slaDays} days / ${detail.daysElapsed} days · sample only`],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-4 px-5 py-3">
                     <dt className="text-sm text-ink-500">{k}</dt>
@@ -314,7 +314,7 @@ export default function ComplaintsPanel() {
                   </Field>
                 </div>
                 <div className="mt-3">
-                  <Field label="Demo remark" hint="Added only to this local sample timeline">
+                  <Field label="Sample remark" hint="Added only to this local sample timeline">
                     <Textarea className="min-h-[70px]" placeholder="e.g. Site inspection completed, repair work scheduled…" value={remark}
                       onChange={(e) => setRemark(e.target.value)} />
                   </Field>

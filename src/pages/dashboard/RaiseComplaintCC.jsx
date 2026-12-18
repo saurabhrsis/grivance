@@ -9,7 +9,7 @@ import { Field, Input, Select, Textarea } from "../../components/ui";
 import { AttachmentPicker, PaperclipIcon } from "../../components/attachments";
 import { officeApi } from "../../services/officeApi";
 import { withFallback, mockResponse } from "../../services/httpClient";
-import { createDemoComplaint } from "../../data/store";
+import { createSampleComplaint } from "../../data/store";
 import { clsx } from "../../lib/cn";
 
 export default function RaiseComplaintCC() {
@@ -70,7 +70,7 @@ export default function RaiseComplaintCC() {
       const res = await withFallback(
         () => officeApi.complaint.raise(payload, files.map((f) => f.file)),
         () => {
-          const id = createDemoComplaint({
+          const id = createSampleComplaint({
             title: form.title,
             category: form.category,
             department: departmentForCategory(form.category),
@@ -80,12 +80,12 @@ export default function RaiseComplaintCC() {
             mobile,
             priority: form.priority,
             description: form.description,
-            registeredBy: "Synthetic local entry via the demo customer-care flow",
+            registeredBy: "Synthetic local entry via the sample customer-care flow",
           });
           return mockResponse({ complaintId: id, message: "Sample record created locally; not submitted" });
         }
       );
-      setComplaintId(res?.data?.complaintId || `NGP-${new Date().getFullYear()}-DEMO`);
+      setComplaintId(res?.data?.complaintId || `NGP-${new Date().getFullYear()}-SAMPLE`);
       setStep(2);
       window.scrollTo({ top: 0, behavior: "instant" });
     } catch (err) {
@@ -137,7 +137,7 @@ export default function RaiseComplaintCC() {
         {step === 0 && (
           <div className="animate-fadeUp">
             <h2 className="text-lg font-bold text-ink-900">Step 1: Mobile verification</h2>
-            <p className="mt-1 text-sm text-ink-500">This local demo simulates a phone step only. No OTP or SMS is sent; use an invented test number.</p>
+            <p className="mt-1 text-sm text-ink-500">This local sample simulates a phone step only. No OTP or SMS is sent; use an invented test number.</p>
 
             <div className="mt-6">
               <Field label="Sample mobile number" error={mobileErr} hint="Use a fictional 10-digit number only">
@@ -150,7 +150,7 @@ export default function RaiseComplaintCC() {
                       if (mobile.length !== 10) return setMobileErr("Enter a 10-digit fictional test number");
                       setMobileErr(""); setOtpSent(true);
                     }}>
-                      Start demo step
+                      Start sample step
                     </button>
                   )}
                 </div>
@@ -160,10 +160,10 @@ export default function RaiseComplaintCC() {
             {otpSent && (
               <div className="mt-5 rounded-2xl border border-royal-100 bg-royal-50/60 p-5 animate-fadeUp">
                 <p className="flex items-center gap-2 text-sm font-semibold text-royal-800">
-                  <ShieldCheck size={16} /> Demo OTP step active for +91 {mobile}; no message was sent
+                  <ShieldCheck size={16} /> Sample OTP step active for +91 {mobile}; no message was sent
                 </p>
                 <div className="mt-4">
-                  <Field label="Enter OTP" error={otpErr} hint="Any six digits continue this local demo; this is not identity verification">
+                  <Field label="Enter OTP" error={otpErr} hint="Any six digits continue this local sample; this is not identity verification">
                     <div className="flex gap-3">
                       <Input placeholder="• • • • • •" maxLength={6}
                         className="text-center text-lg font-bold tracking-[0.5em]"
@@ -172,7 +172,7 @@ export default function RaiseComplaintCC() {
                         if (otp.length !== 6) return setOtpErr("Enter the 6-digit OTP");
                         setOtpErr(""); setStep(1);
                       }}>
-                        Continue demo
+                        Continue sample
                       </button>
                     </div>
                   </Field>
@@ -186,7 +186,7 @@ export default function RaiseComplaintCC() {
           <form className="animate-fadeUp" onSubmit={submit} noValidate>
             <h2 className="text-lg font-bold text-ink-900">Step 2: Sample details</h2>
             <p className="mt-1 text-sm text-ink-500">
-              Demo number (not verified): <b className="text-royal-700">+91 {mobile}</b>
+              Sample number (not verified): <b className="text-royal-700">+91 {mobile}</b>
             </p>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">

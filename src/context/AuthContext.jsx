@@ -12,18 +12,18 @@ export function useStore(coll) {
   );
 }
 
-/* ------------ synthetic demo authentication (no live government login) ------------ */
+/* ------------ synthetic sample authentication (no live government login) ------------ */
 const AUTH_KEY = "ngp-grievance-auth";
 
-const DEMO_ACCOUNTS = [
+const SAMPLE_ACCOUNTS = [
   {
     id: "A01",
     username: "admin",
     password: "admin123",
     role: "Admin",
-    name: "Demo Administrator",
-    designation: "Demo district review role",
-    department: "Nagpur District · demo workspace",
+    name: "Sample Administrator",
+    designation: "Sample district review role",
+    department: "Nagpur District · sample workspace",
     email: "admin@example.invalid",
   },
   {
@@ -31,8 +31,8 @@ const DEMO_ACCOUNTS = [
     username: "officer",
     password: "officer123",
     role: "Department User",
-    name: "Demo Department Officer",
-    designation: "Demo department role",
+    name: "Sample Department Officer",
+    designation: "Sample department role",
     department: "Public Works (PWD)",
     email: "officer@example.invalid",
   },
@@ -41,9 +41,9 @@ const DEMO_ACCOUNTS = [
     username: "care",
     password: "care123",
     role: "Customer Care",
-    name: "Demo Customer Care User",
-    designation: "Demo customer-care role",
-    department: "Nagpur District · demo workspace",
+    name: "Sample Customer Care User",
+    designation: "Sample customer-care role",
+    department: "Nagpur District · sample workspace",
     email: "care@example.invalid",
   },
   {
@@ -51,9 +51,9 @@ const DEMO_ACCOUNTS = [
     username: "super",
     password: "super123",
     role: "Super User",
-    name: "Demo District Reviewer",
-    designation: "Demo review role",
-    department: "Nagpur District · demo workspace",
+    name: "Sample District Reviewer",
+    designation: "Sample review role",
+    department: "Nagpur District · sample workspace",
     email: "reviewer@example.invalid",
   },
 ];
@@ -112,15 +112,15 @@ export function AuthProvider({ children }) {
     } catch (err) {
       const canFallback = config.MOCK_FALLBACK && err?.isNetworkError;
       if (!canFallback) return { ok: false, error: err?.message || "Sign in failed." };
-      console.info("[auth] prototype mode: using local synthetic demo accounts");
+      console.info("[auth] prototype mode: using local synthetic sample accounts");
     }
 
-    // Public, synthetic local demo profile; no credentials leave this prototype.
-    const matchedAccount = DEMO_ACCOUNTS.find(
+    // Public, synthetic local sample profile; no credentials leave this prototype.
+    const matchedAccount = SAMPLE_ACCOUNTS.find(
       (a) => a.username === uid.toLowerCase() && a.password === password
     );
     if (!matchedAccount) return { ok: false, error: "Invalid user ID or password." };
-    const { password: _demoPassword, ...acc } = matchedAccount;
+    const { password: _samplePassword, ...acc } = matchedAccount;
     localStorage.setItem(AUTH_KEY, JSON.stringify(acc));
     setUser(acc);
     return { ok: true, user: acc };
@@ -133,7 +133,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthCtx.Provider value={{ user, login, logout, demoAccounts: DEMO_ACCOUNTS }}>
+    <AuthCtx.Provider value={{ user, login, logout, sampleAccounts: SAMPLE_ACCOUNTS }}>
       {children}
     </AuthCtx.Provider>
   );

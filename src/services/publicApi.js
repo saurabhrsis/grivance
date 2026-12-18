@@ -4,7 +4,7 @@
  * fallbacks; route names and request payload shapes remain available for tests.
  */
 import { http, withFallback, mockResponse } from "./httpClient";
-import { counts as mockCounts, list as mockList, find as mockFind, createDemoComplaint } from "../data/store";
+import { counts as mockCounts, list as mockList, find as mockFind, createSampleComplaint } from "../data/store";
 import { departments as mockDepartments, subDepartments as mockSubDepartments } from "../data/mock";
 import { toViewComplaint } from "./adapters";
 
@@ -50,43 +50,43 @@ export const publicApi = {
   sendOTP: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/mobile-verification", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "Demo OTP step only; no SMS sent" })
+      () => mockResponse({ message: "Sample OTP step only; no SMS sent" })
     ),
 
   resendOTP: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/resend-otp", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "Demo OTP step repeated; no SMS sent" })
+      () => mockResponse({ message: "Sample OTP step repeated; no SMS sent" })
     ),
 
   verifyOTP: (mobileNumber, otp) =>
     withFallback(
       () => http.post("/public-portal/otp-verify", { mobileNumber, otp }, { auth: false }),
-      () => mockResponse({ message: "Demo OTP step accepted; no identity verification performed" })
+      () => mockResponse({ message: "Sample OTP step accepted; no identity verification performed" })
     ),
 
   sendOTPToTrackComplaint: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/send-otp-for-track-complaint", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "Demo OTP step only; no SMS sent" })
+      () => mockResponse({ message: "Sample OTP step only; no SMS sent" })
     ),
 
   resendOTPToTrackComplaint: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/resend-otp-for-track-complaint", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "Demo OTP step repeated; no SMS sent" })
+      () => mockResponse({ message: "Sample OTP step repeated; no SMS sent" })
     ),
 
   sendOTPToForgetPassword: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/send-otp-for-forget-password", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "Demo OTP step only; no SMS sent" })
+      () => mockResponse({ message: "Sample OTP step only; no SMS sent" })
     ),
 
   resendOTPToForgetPassword: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/resend-otp-for-forget-password", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "Demo OTP step repeated; no SMS sent" })
+      () => mockResponse({ message: "Sample OTP step repeated; no SMS sent" })
     ),
 
   /* ------------ complaints ------------ */
@@ -97,12 +97,12 @@ export const publicApi = {
           ? http.postForm(`/public-portal/raise-complaint?isFileAttached=true`, payload, { auth: false })
           : http.post(`/public-portal/raise-complaint?isFileAttached=false`, payload, { auth: false }),
       () => {
-        // demo: persist into the local store so tracking & dashboards see it.
+        // sample: persist into the local store so tracking & dashboards see it.
         // Accepts the legacy payload shape: { personalDetail, mobileNumber, complaintData }
         const f = payload || {};
         const cd = f.complaintData || f;
         const pd = f.personalDetail || {};
-        const id = createDemoComplaint({
+        const id = createSampleComplaint({
           title: cd.complaintTitle || String(cd.complaintDescription || "New complaint").slice(0, 70),
           category: cd.complaintType || "Other",
           department: cd.departmentName || "Revenue & Disaster Management",

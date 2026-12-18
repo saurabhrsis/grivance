@@ -6,7 +6,7 @@ export const district = {
   region: "Vidarbha",
   division: "Nagpur Division",
   portalName: "Nagpur Grievance Workflow Prototype",
-  portalNameMr: "डेमो · नागपूर",
+  portalNameMr: "स्वतंत्र प्रोटोटाइप · नागपूर",
   tagline: "Citizen grievance-redressal prototype",
   collectorate: "Office of the District Collector, Civil Lines, Nagpur – 440001",
   helpline: "155300",
@@ -22,7 +22,7 @@ export const district = {
   subdivisions: 7,
   panchayatSamitis: 13,
   gramPanchayats: 776,
-  isDemo: true,
+  isSample: true,
 };
 
 // The district administration lists 14 talukas. Display spellings are normalized
@@ -152,7 +152,7 @@ export const faqs = [
   },
   {
     q: "Is the illustrated timeline an official service guarantee?",
-    a: "No. The 30-day and escalation examples are interface demonstrations only, not notified service standards or guarantees.",
+    a: "No. The 30-day and escalation examples are interface examples only, not notified service standards or guarantees.",
   },
   {
     q: "Does the mobile step send an OTP?",
@@ -182,7 +182,7 @@ export const howItWorks = [
   {
     step: "03",
     title: "Review sample progress",
-    text: "Explore synthetic status updates, remarks and dates in a demonstration timeline.",
+    text: "Explore synthetic status updates, remarks and dates in a prototype timeline.",
   },
   {
     step: "04",

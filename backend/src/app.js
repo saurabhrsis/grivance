@@ -46,7 +46,7 @@ app.use(globalLimiter);
 app.use(sanitizeNoSql);
 
 /* ------------------------------ app routes ------------------------------ */
-app.get("/", (_req, res) => res.json("Nagpur Grievance Prototype API · demo only"));
+app.get("/", (_req, res) => res.json("Nagpur Grievance Prototype API · sample only"));
 
 // Swagger/OpenAPI documentation
 app.get("/api-docs.json", (_req, res) => res.json(openApiSpec));
@@ -54,7 +54,7 @@ app.use(
   "/api-docs",
   swaggerUi.serve,
   swaggerUi.setup(openApiSpec, {
-    customSiteTitle: "Nagpur Grievance Prototype API · demo only",
+    customSiteTitle: "Nagpur Grievance Prototype API · sample only",
     swaggerOptions: { persistAuthorization: true, docExpansion: "list", tagsSorter: "alpha" },
   })
 );

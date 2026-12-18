@@ -33,7 +33,7 @@ export default function AssignedDepartments() {
             Sample department scope
           </h1>
           <p className="mt-1 text-sm text-ink-500">
-            Fictional department list and complaint counts for the <b>{user?.designation || "demo reviewer"}</b> role. No real access scope or district review is represented.
+            Fictional department list and complaint counts for the <b>{user?.designation || "sample reviewer"}</b> role. No real access scope or district review is represented.
           </p>
         </div>
         <span className="chip bg-amber-50 text-amber-700 ring-1 ring-amber-200">
@@ -92,7 +92,7 @@ export default function AssignedDepartments() {
                 </span>
               </div>
               <h3 className="mt-4 font-bold text-ink-900">{name}</h3>
-              <p className="mt-1 text-sm text-ink-500">{d.head || "Demo role"} · example coverage: {d.talukas || 14} talukas</p>
+              <p className="mt-1 text-sm text-ink-500">{d.head || "Sample role"} · example coverage: {d.talukas || 14} talukas</p>
 
               <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-sand-50 p-3.5 text-center">
                 <div>

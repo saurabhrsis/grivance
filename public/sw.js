@@ -1,9 +1,9 @@
 /*
- * Service worker for the Nagpur District grievance demonstration prototype.
+ * Service worker for the Nagpur District grievance workflow prototype.
  * Navigations are network-first; static assets use stale-while-revalidate;
  * API requests are network-only and are never cached.
  */
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL_CACHE = `ngp-shell-${VERSION}`;
 const ASSET_CACHE = `ngp-assets-${VERSION}`;
 const PRECACHE = [
@@ -15,9 +15,8 @@ const PRECACHE = [
   "/icons/apple-touch-icon-180.png",
   "/images/nagpur-logo.svg",
   "/images/nagpur-favicon.png",
-  "/images/nagpur-hero-1.svg",
-  "/images/nagpur-hero-2.svg",
-  "/images/nagpur-hero-3.svg",
+  "/images/nagpur-metro-wardha-road.webp",
+  "/images/nagpur-oranges.jpg",
 ];
 
 const API_PREFIXES = [

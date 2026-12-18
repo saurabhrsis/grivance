@@ -20,20 +20,20 @@ cd backend
 cp .env.example .env
 # Configure a disposable local MongoDB URI and a development-only secret.
 npm ci
-NODE_ENV=development ALLOW_DEMO_SEED=true npm run seed
+NODE_ENV=development ALLOW_SAMPLE_SEED=true npm run seed
 npm run dev
 ```
 
-The API listens on `127.0.0.1:3013` by default (loopback only). The default database name is `nagpurGrievancePrototype`. It is not exposed to your LAN or the public internet. Seeding exits unless `NODE_ENV=development` and `ALLOW_DEMO_SEED=true` are explicitly set. The guard is not a substitute for reviewing deployment configuration.
+The API listens on `127.0.0.1:3013` by default (loopback only). The default database name is `nagpurGrievancePrototype`. It is not exposed to your LAN or the public internet. Seeding exits unless `NODE_ENV=development` and `ALLOW_SAMPLE_SEED=true` are explicitly set. The guard is not a substitute for reviewing deployment configuration.
 
-## Synthetic demo accounts
+## Synthetic sample accounts
 
 | Role | User ID | Password |
 |---|---|---|
-| Demo administrator | `admin` | `admin123` |
-| Demo department user | `officer` | `officer123` |
-| Demo customer-care user | `care` | `care123` |
-| Demo reviewer | `super` | `super123` |
+| Sample administrator | `admin` | `admin123` |
+| Sample department user | `officer` | `officer123` |
+| Sample customer-care user | `care` | `care123` |
+| Sample reviewer | `super` | `super123` |
 
 These credentials are public test fixtures, are not secure, and must never be deployed or reused for real accounts.
 
@@ -43,8 +43,8 @@ These credentials are public test fixtures, are not secure, and must never be de
 - JSON responses retain the `{ status: "SUCCESS" | "FAILED", message, ... }` envelope for compatibility.
 - Complaint IDs use the synthetic `NGP-YYYY-####` format.
 - The development OTP utility writes its generated test value to the server console. **No SMS provider is configured and no SMS is delivered.** Never use real mobile numbers.
-- The optional escalation job operates only on whatever database is configured. Its 7-day value is a demonstration mechanic, not a service-level target or government rule. Keep it isolated to synthetic local data.
-- Demo complaint histories, routing, assignments, notifications and outcomes do not represent citizens, workloads, government decisions, or actual officer actions.
+- The optional escalation job operates only on whatever database is configured. Its 7-day value is a prototype mechanic, not a service-level target or government rule. Keep it isolated to synthetic local data.
+- Sample complaint histories, routing, assignments, notifications and outcomes do not represent citizens, workloads, government decisions, or actual officer actions.
 
 Swagger UI is available at `/api-docs`, with the raw specification at `/api-docs.json`. The prototype UI does not call these endpoints; test this API separately with local synthetic fixtures only.
 

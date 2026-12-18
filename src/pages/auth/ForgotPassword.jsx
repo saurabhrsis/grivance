@@ -26,8 +26,8 @@ export default function ForgotPassword() {
   };
 
   return (
-    <AuthShell title="Password reset demo" subtitle="This screen previews the reset flow only. No email, SMS, or OTP is sent, and no account password can be changed here.">
-      <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950">Use invented test details only. The public demo accounts keep their listed passwords.</div>
+    <AuthShell title="Password reset sample" subtitle="This screen previews the reset flow only. No email, SMS, or OTP is sent, and no account password can be changed here.">
+      <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950">Use invented test details only. The public sample accounts keep their listed passwords.</div>
       <div className="flex rounded-2xl border border-ink-200 bg-card p-1.5">
         {[
           { id: "email", label: "Email preview", icon: Mail },
@@ -54,18 +54,18 @@ export default function ForgotPassword() {
         <div className="mt-7 animate-fadeUp">
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
             <p className="flex items-center gap-2 text-sm font-semibold text-amber-900"><CheckCircle2 size={17} /> No OTP or message was sent</p>
-            <p className="mt-1 text-xs leading-relaxed text-amber-800">This is a local interface preview for {mode === "email" ? "email" : "mobile"} recovery. Any six digits continue to the next demo screen; this is not identity verification.</p>
+            <p className="mt-1 text-xs leading-relaxed text-amber-800">This is a local interface preview for {mode === "email" ? "email" : "mobile"} recovery. Any six digits continue to the next sample screen; this is not identity verification.</p>
           </div>
           <div className="mt-6">
-            <Field label="Demo code"><Input className="text-center text-lg font-bold tracking-[0.5em]" placeholder="• • • • • •" maxLength={6} value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, ""))} /></Field>
+            <Field label="Sample code"><Input className="text-center text-lg font-bold tracking-[0.5em]" placeholder="• • • • • •" maxLength={6} value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, ""))} /></Field>
           </div>
-          <button className="btn-primary mt-5 w-full py-3" onClick={() => otp.length === 6 && (window.location.href = "/reset-password")} disabled={otp.length !== 6}><KeyRound size={16} /> Continue demo</button>
-          <button className="btn-ghost mt-3 w-full" onClick={() => { setPreview(false); setOtp(""); }}>Restart demo step</button>
+          <button className="btn-primary mt-5 w-full py-3" onClick={() => otp.length === 6 && (window.location.href = "/reset-password")} disabled={otp.length !== 6}><KeyRound size={16} /> Continue sample</button>
+          <button className="btn-ghost mt-3 w-full" onClick={() => { setPreview(false); setOtp(""); }}>Restart sample step</button>
         </div>
       )}
 
-      <p className="mt-8 flex items-start gap-2 rounded-xl bg-sand-100 p-4 text-xs leading-relaxed text-ink-500"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-emerald-500" /> Password reset is not connected to an account or identity provider. Return to sign-in and use a public demo credential; no real account can be reset here.</p>
-      <p className="mt-6 text-center text-sm text-ink-500">Remembered it? <Link to="/login" className="font-semibold text-royal-600 hover:underline">Back to demo sign-in</Link></p>
+      <p className="mt-8 flex items-start gap-2 rounded-xl bg-sand-100 p-4 text-xs leading-relaxed text-ink-500"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-emerald-500" /> Password reset is not connected to an account or identity provider. Return to sign-in and use a public sample credential; no real account can be reset here.</p>
+      <p className="mt-6 text-center text-sm text-ink-500">Remembered it? <Link to="/login" className="font-semibold text-royal-600 hover:underline">Back to sample sign-in</Link></p>
     </AuthShell>
   );
 }

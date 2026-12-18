@@ -14,7 +14,7 @@ export default function ResetPassword() {
   const submit = (event) => {
     event.preventDefault();
     if (password.length < 8) return setError("Enter at least 8 invented test characters for the preview");
-    if (password !== confirm) return setError("The demo fields do not match");
+    if (password !== confirm) return setError("The sample fields do not match");
     setError("");
     setPreviewed(true);
     setPassword("");
@@ -23,13 +23,13 @@ export default function ResetPassword() {
 
   return (
     <AuthShell title="Password reset preview" subtitle="Explore the confirmation screen with fictional test text. No account is changed and no new password is saved.">
-      <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950">Do not enter a real password. This demonstration is not connected to an identity service.</div>
+      <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950">Do not enter a real password. This prototype is not connected to an identity service.</div>
       {previewed ? (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center animate-pop">
           <KeyRound size={42} className="mx-auto text-amber-700" />
           <h2 className="mt-4 text-lg font-bold text-amber-900">No password was changed</h2>
-          <p className="mt-2 text-sm text-amber-800">This was only a local UI preview. Demo account passwords remain unchanged.</p>
-          <button type="button" onClick={() => navigate("/login")} className="btn-primary mt-5">Back to demo sign-in</button>
+          <p className="mt-2 text-sm text-amber-800">This was only a local UI preview. Sample account passwords remain unchanged.</p>
+          <button type="button" onClick={() => navigate("/login")} className="btn-primary mt-5">Back to sample sign-in</button>
         </div>
       ) : (
         <form onSubmit={submit} className="space-y-5">
@@ -43,7 +43,7 @@ export default function ResetPassword() {
           <button type="submit" className="btn-primary w-full py-3"><KeyRound size={16} /> Preview local confirmation</button>
         </form>
       )}
-      <p className="mt-8 text-center text-sm text-ink-500"><Link to="/login" className="font-semibold text-royal-600 hover:underline">Back to demo sign-in</Link></p>
+      <p className="mt-8 text-center text-sm text-ink-500"><Link to="/login" className="font-semibold text-royal-600 hover:underline">Back to sample sign-in</Link></p>
     </AuthShell>
   );
 }

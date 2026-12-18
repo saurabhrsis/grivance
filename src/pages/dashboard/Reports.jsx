@@ -112,7 +112,7 @@ export default function Reports() {
       {/* KPI strip */}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard icon={TrendingUp} label="Sample records" value={c.total} sub="Bundled synthetic complaint examples" tone="emerald" />
-        <StatCard icon={BarChart3} label="Sample outcomes" value={c.resolved} sub="Local demo statuses only" tone="royal" />
+        <StatCard icon={BarChart3} label="Sample outcomes" value={c.resolved} sub="Local sample statuses only" tone="royal" />
         <StatCard icon={PieIcon} label="Example resolution rate" value={`${c.resolutionRate}%`} sub="Calculated from sample records" tone="violet" />
         <StatCard icon={Map} label="Talukas represented" value={`${representedTalukas} / 14`} sub="Synthetic chart rows · no office reporting" tone="flame" />
       </div>

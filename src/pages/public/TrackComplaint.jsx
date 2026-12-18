@@ -28,8 +28,8 @@ export default function TrackComplaint() {
         setResult(null);
         return;
       }
-      if (mobile.trim() && mobile.trim().toUpperCase() !== "DEMO") {
-        setError("Sample records have no real phone number. Enter DEMO or leave this field blank; this is not identity verification.");
+      if (mobile.trim() && mobile.trim().toUpperCase() !== "SAMPLE") {
+        setError("Sample records have no real phone number. Enter SAMPLE or leave this field blank; this is not identity verification.");
         setResult(null);
         return;
       }
@@ -70,7 +70,7 @@ export default function TrackComplaint() {
               <Field label={t("track.mobileOpt")} hint={t("track.mobileHint")}>
                 <div className="relative">
                   <Smartphone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
-                  <Input className="pl-10" placeholder="DEMO · or leave blank" value={mobile}
+                  <Input className="pl-10" placeholder="SAMPLE · or leave blank" value={mobile}
                     onChange={(e) => setMobile(e.target.value)} />
                 </div>
               </Field>
@@ -154,7 +154,7 @@ export default function TrackComplaint() {
                 <div className="rounded-2xl border border-royal-100 bg-royal-50/60 p-5">
                   <p className="text-sm font-semibold text-royal-800">Prototype tracking only</p>
                   <p className="mt-1 text-sm text-royal-700/80">
-                    This demo cannot accept follow-up information or send SMS. For official services, use the Nagpur District Administration website.
+                    This sample cannot accept follow-up information or send SMS. For official services, use the Nagpur District Administration website.
                   </p>
                 </div>
               </div>

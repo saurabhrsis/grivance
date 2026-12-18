@@ -7,7 +7,7 @@
  *  - network guard runs before token lookup, URL construction, or fetch
  *  - axios-compatible response shape ({ data }) so the legacy response contract
  *    ({ status: "SUCCESS" | "JWT_INVALID" | ... , message, ... }) still works
- *  - prototype-mode network guard: the public demo never sends API payloads
+ *  - prototype-mode network guard: the public sample never sends API payloads
  *    and always uses local synthetic fixtures
  */
 
@@ -125,7 +125,7 @@ export async function request(path, options = {}) {
   } = options;
 
   if (PROTOTYPE_MODE) {
-    throw new ApiError("Network requests are disabled in prototype mode; use synthetic demo data.", {
+    throw new ApiError("Network requests are disabled in prototype mode; use synthetic sample data.", {
       isNetworkError: true,
       status: 0,
       payload: { status: "PROTOTYPE_MODE" },
@@ -195,7 +195,7 @@ export const http = {
     request(path, { ...options, method: "POST", body: formData, formData: true }),
 };
 
-/* --------------------------- demo fallback ---------------------------- */
+/* --------------------------- sample fallback ---------------------------- */
 
 /**
  * withFallback(apiCall, mockFactory): the prototype guard prevents network

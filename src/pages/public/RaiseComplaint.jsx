@@ -183,7 +183,7 @@ export default function RaiseComplaint() {
       } else {
         res = await publicApi.raiseComplaint(false, payload);
       }
-      setComplaintId(res?.data?.complaintId || `NGP-${new Date().getFullYear()}-DEMO`);
+      setComplaintId(res?.data?.complaintId || `NGP-${new Date().getFullYear()}-SAMPLE`);
       setStep(2);
       window.scrollTo({ top: 0, behavior: "instant" });
     } catch (err) {

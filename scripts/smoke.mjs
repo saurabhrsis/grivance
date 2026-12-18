@@ -13,9 +13,9 @@ storage.set(
     id: "A01",
     username: "admin",
     role: "Admin",
-    name: "Demo Administrator",
-    designation: "Demo district review role",
-    department: "Nagpur District · demo workspace",
+    name: "Sample Administrator",
+    designation: "Sample district review role",
+    department: "Nagpur District · sample workspace",
     email: "admin@example.invalid",
   })
 );
@@ -68,7 +68,7 @@ try {
     ["jlg-grievance-store-v2", "legacy-store"],
     ["ngp-grievance-store-v2", "older-prototype-store"],
     ["ngp-auth-token", "stale-token"],
-    ["ngp-grievance-auth", JSON.stringify({ username: "admin", password: "demo-only", token: "stale-token", name: "Demo Administrator" })],
+    ["ngp-grievance-auth", JSON.stringify({ username: "admin", password: "sample-only", token: "stale-token", name: "Sample Administrator" })],
     ["ngp-grievance-store-v3", "current-sample-store"],
   ]);
   const migrationStorage = {

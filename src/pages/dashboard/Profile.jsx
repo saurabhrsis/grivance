@@ -31,7 +31,7 @@ export default function Profile() {
       </div>
 
       <div role="note" className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-amber-900">
-        Synthetic demo account only. Editing this page does not update an account, send notifications, or change a password.
+        Synthetic sample account only. Editing this page does not update an account, send notifications, or change a password.
       </div>
 
       {/* Profile card */}
@@ -136,7 +136,7 @@ export default function Profile() {
               if (pw.next.length < 8) return setToast({ type: "error", title: "Password too short", message: "Use at least 8 characters." });
               if (pw.next !== pw.confirm) return setToast({ type: "error", title: "Passwords do not match" });
               setPw({ current: "", next: "", confirm: "" });
-              setToast({ title: "Preview only", message: "No password was changed. Demo credentials remain unchanged." });
+              setToast({ title: "Preview only", message: "No password was changed. Sample credentials remain unchanged." });
             }}
           >
             <KeyRound size={16} /> Preview password action

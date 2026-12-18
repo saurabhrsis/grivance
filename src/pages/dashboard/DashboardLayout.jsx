@@ -140,7 +140,7 @@ export default function DashboardLayout() {
             <img src="/images/nagpur-logo.svg" alt="Custom Nagpur prototype mark; not an official seal" className="h-11 w-11 object-contain" />
             <span>
               <span className="block text-sm font-bold text-white">{district.portalName}</span>
-              <span className="block text-[11px] text-royal-300">Demo Dashboard</span>
+              <span className="block text-[11px] text-royal-300">Sample Dashboard</span>
             </span>
           </Link>
           <button className="ml-auto text-white/60 lg:hidden" onClick={() => setSidebarOpen(false)}>

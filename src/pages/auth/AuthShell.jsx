@@ -14,7 +14,7 @@ export default function AuthShell({ title, subtitle, children }) {
             <img src="/images/nagpur-logo.svg" alt="Custom Nagpur prototype mark, not an official seal" className="h-12 w-12 rounded-xl border border-white/10 object-contain p-1" />
             <span>
               <span className="block text-sm font-bold text-white">{district.portalName}</span>
-              <span className="block text-xs text-white/70">Independent demonstration · Nagpur District</span>
+              <span className="block text-xs text-white/70">Independent prototype · Nagpur District</span>
             </span>
           </div>
 
@@ -23,10 +23,10 @@ export default function AuthShell({ title, subtitle, children }) {
               Explore a <span className="text-flame-300">Nagpur-focused</span> grievance workflow prototype.
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-white/80">
-              The dashboard demonstrates sample roles, complaint queues and status flows. It is not connected to live Nagpur District offices or government systems.
+              The dashboard shows sample roles, complaint queues and status flows. It is not connected to live Nagpur District offices or government systems.
             </p>
             <div className="mt-8 flex items-center gap-3 text-sm text-white/80">
-              <ShieldCheck size={18} className="text-emerald-300" /> Demo accounts only · no production credentials
+              <ShieldCheck size={18} className="text-emerald-300" /> Sample accounts only · no production credentials
             </div>
           </div>
 

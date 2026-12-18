@@ -395,7 +395,7 @@ export const openApiSpec = {
     title: "Nagpur Grievance Prototype API",
     version: "2.0.0",
     description: [
-      "Nagpur District grievance-redressal prototype API (Express + Mongoose). Sample records and responses are for demonstration only; this is not an official government service.",
+      "Nagpur District grievance-redressal prototype API (Express + Mongoose). Sample records and responses are for prototype only; this is not an official government service.",
       "",
       "**Response envelope** (legacy compatible): every JSON response is `{ status: \"SUCCESS\" | \"FAILED\", message, ... }`.",
       "Business failures are answered with **HTTP 200 + status: FAILED** (legacy quirk preserved for frontend compatibility).",

@@ -1,26 +1,26 @@
 # Nagpur District Grievance Workflow Prototype · जनसमाधान
 
-> **Independent demonstration only — not an official Government of Maharashtra or Nagpur District Administration service.** This prototype does not submit real grievances, deliver SMS/OTP, contact public offices, assign officers, or promise service timelines. Its users, complaints, metrics, notifications, assignments and outcomes are synthetic. Do not enter real personal, sensitive, or complaint information.
+> **Independent prototype only — not an official Government of Maharashtra or Nagpur District Administration service.** This prototype does not submit real grievances, deliver SMS/OTP, contact public offices, assign officers, or promise service timelines. Its users, complaints, metrics, notifications, assignments and outcomes are synthetic. Do not enter real personal, sensitive, or complaint information.
 
-This repository converts an existing grievance-portal codebase into a trilingual Nagpur District workflow demonstration. It is designed for interface and API-contract evaluation, not public-service operation, production use, or government endorsement.
+This repository converts an existing grievance-portal codebase into a trilingual Nagpur District workflow prototype. It is designed for interface and API-contract evaluation, not public-service operation, production use, or government endorsement.
 
-## What the prototype demonstrates
+## What the prototype shows
 
 - A public portal in Marathi, Hindi, and English, including district facts, official-source links, FAQs, an illustrative complaint flow, and sample tracking.
-- A role-based office dashboard backed by synthetic local demo data.
+- A role-based office dashboard backed by synthetic local sample data.
 - Existing API endpoint and payload adapters retained for compatibility review. A hard-coded client network guard blocks requests before `fetch`; the UI always uses local synthetic fixtures, even if a backend URL is configured.
 - Original vector artwork and a custom portal mark. They are not photographs, official seals, or government branding.
 
 The displayed workflow stages, 30-day example, escalation, assignment, status history, and 15-day reopening path are illustrative UI content only. They are not notified service standards, operational assignments, official case records, or guarantees.
 
-## Demo sign-in
+## Sample sign-in
 
 | Role | Username | Password |
 |---|---|---|
-| Demo administrator | `admin` | `admin123` |
-| Demo department user | `officer` | `officer123` |
-| Demo customer-care user | `care` | `care123` |
-| Demo reviewer | `super` | `super123` |
+| Sample administrator | `admin` | `admin123` |
+| Sample department user | `officer` | `officer123` |
+| Sample customer-care user | `care` | `care123` |
+| Sample reviewer | `super` | `super123` |
 
 These credentials are intentionally public test fixtures and are **not secure**. Never deploy them or use them with real citizen or government data. The OTP step in the frontend is a mock interaction; no SMS is sent. A separately run development API may write a test OTP to its console and also has no SMS gateway configured.
 
@@ -40,7 +40,7 @@ The Divisional Commissioner and Nagpur District Collector are distinct offices. 
 
 ## Artwork and attribution
 
-No third-party photographs or video thumbnails are bundled or displayed. The hero illustrations, logo and favicon are original local SVG artwork; place cards use original geometric layouts and icons from [`lucide-react`](https://lucide.dev/). See [`public/images/ATTRIBUTION.md`](public/images/ATTRIBUTION.md) for the asset inventory and third-party service notes. No third-party map or media embed is used by the public pages; external official-source links remain ordinary links.
+The hero carousel uses locally bundled photographs of the Nagpur Metro and Nagpur oranges, with visible author, source and licence credits. The profile card links to the Divisional Commissioner’s official profile; her portrait is not reproduced because the office website’s copyright policy requires prior permission. See [`public/images/ATTRIBUTION.md`](public/images/ATTRIBUTION.md) for asset credits and reuse notes. No third-party map, video, or remote image embed is used by the public pages; external official-source links remain ordinary links.
 
 ## Run locally
 
@@ -57,7 +57,7 @@ The client runs at the Vite URL printed in the terminal. The smoke script server
 
 ## Optional API-compatible backend
 
-The Express/Mongoose API in [`backend/`](backend/) preserves the legacy route and response contract. It is optional for the frontend demonstration. Seeded development records are synthetic; seeding is refused in production and requires both `NODE_ENV=development` and `ALLOW_DEMO_SEED=true`. Seeded passwords are public demo credentials, not deployable credentials.
+The Express/Mongoose API in [`backend/`](backend/) preserves the legacy route and response contract. It is optional for the frontend prototype. Seeded development records are synthetic; seeding is refused in production and requires both `NODE_ENV=development` and `ALLOW_SAMPLE_SEED=true`. Seeded passwords are public sample credentials, not deployable credentials.
 
 The backend binds to loopback (`127.0.0.1`) by default. Its OTP utility logs test OTPs in the server console; no SMS gateway is configured. Never connect this prototype to a production database, real authentication provider, government service, or live citizen dataset. Keep any API compatibility tests isolated to local development and synthetic fixtures.
 
@@ -66,7 +66,7 @@ See [`backend/README.md`](backend/README.md) for API setup and constraints.
 ## Stack and layout
 
 - React 19, Vite 8, React Router, Tailwind CSS 4, Recharts, and lucide-react.
-- Express 5/Mongoose backend with in-memory demo fallback and OpenAPI documentation.
+- Express 5/Mongoose backend with in-memory sample fallback and OpenAPI documentation.
 - `src/data/district.js`: district profile, contacts, source links, and talukas.
 - `src/data/nagpurContent.js` and `src/data/i18n.js`: Marathi/Hindi/English content.
 - `src/data/mock.js` and `src/data/store.js`: synthetic sample records and local prototype state.
@@ -77,6 +77,6 @@ See [`backend/README.md`](backend/README.md) for API setup and constraints.
 ## Safety checklist before any reuse
 
 1. Replace the prototype banner and legal copy only after a service is formally authorized and its operator, privacy notice, security, accessibility, and support channels are verified.
-2. Remove all demo credentials and synthetic records; configure real authentication, SMS, privacy, retention, audit, and grievance rules through an authorized service owner.
+2. Remove all sample credentials and synthetic records; configure real authentication, SMS, privacy, retention, audit, and grievance rules through an authorized service owner.
 3. Confirm each district fact, contact number, third-party link, and asset right directly with its authoritative owner.
 4. Never treat the current workflow timing, mapping, dashboard, IDs, messages, or outcomes as government decisions.

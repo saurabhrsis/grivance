@@ -1,7 +1,7 @@
 {
   "name": "Nagpur District Grievance Prototype · जनसमाधान",
   "short_name": "जनसमाधान · नागपूर",
-  "description": "Independent demonstration prototype for a Nagpur District grievance workflow. Sample complaints and statistics only; not an official government service.",
+  "description": "Independent Nagpur District grievance workflow prototype. Synthetic complaints and statistics only; not an official government service.",
   "lang": "mr",
   "dir": "ltr",
   "start_url": "/",
@@ -22,6 +22,6 @@
   "shortcuts": [
     { "name": "तक्रार नोंदवा · Raise a sample complaint", "short_name": "Raise", "url": "/raise-complaint", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "तक्रार ट्रॅक करा · Track sample", "short_name": "Track", "url": "/track-complaint", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "डेमो डॅशबोर्ड · Demo Dashboard", "short_name": "Dashboard", "url": "/dashboard", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "नमुना डॅशबोर्ड · Sample Dashboard", "short_name": "Dashboard", "url": "/dashboard", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

@@ -39,7 +39,7 @@ function ScrollToTop() {
   return null;
 }
 
-/** Pull live API data into the shared store once on boot (demo data as fallback). */
+/** Pull live API data into the shared store once on boot (sample data as fallback). */
 function LiveSync() {
   useEffect(() => {
     syncLiveData().catch(() => {});

@@ -18,7 +18,7 @@ const envSchema = z.object({
   OTP_RATE_LIMIT_MAX: z.coerce.number().default(10),
   UPLOAD_DIR: z.string().default("uploads"),
   MAX_FILE_MB: z.coerce.number().default(5),
-  ALLOW_DEMO_SEED: z.coerce.boolean().default(false),
+  ALLOW_SAMPLE_SEED: z.coerce.boolean().default(false),
 });
 
 const parsed = envSchema.safeParse(process.env);

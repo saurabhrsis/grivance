@@ -44,7 +44,7 @@ export async function syncLiveData() {
         visitors: d.websiteVisitor,
       });
     }
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 
   /* ---- complaints ---- */
   try {
@@ -52,7 +52,7 @@ export async function syncLiveData() {
     if (d && Array.isArray(d.complaints)) {
       replace("complaints", d.complaints.map(toViewComplaint).filter(Boolean));
     }
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 
   /* ---- notifications ---- */
   try {
@@ -60,7 +60,7 @@ export async function syncLiveData() {
     if (d && Array.isArray(d.notification)) {
       replace("notifications", d.notification.map(toViewNotification));
     }
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 
   /* ---- departments + sub-departments (one call carries both) ---- */
   try {
@@ -79,24 +79,24 @@ export async function syncLiveData() {
           .flatMap((raw) => (raw.subDepartmentList || []).map((s) => toViewSubDepartment(s, raw.departmentName)))
       );
     }
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 
   /* ---- posts ---- */
   try {
     const d = payload(await officeApi.post.getAll());
     const list = d?.post || d?.posts || d?.result || [];
     if (Array.isArray(list) && list.length) replace("posts", list.map(toViewPost));
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 
   /* ---- users + super users ---- */
   try {
     const d = payload(await officeApi.user.getList());
     const list = d?.user || d?.users || d?.result || [];
     if (Array.isArray(list) && list.length) replace("users", list.map((u) => toViewUser(u)));
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
   try {
     const d = payload(await officeApi.superUser.getList());
     const list = d?.superUser || d?.superUsers || d?.result || [];
     if (Array.isArray(list) && list.length) replace("superUsers", list.map(toViewSuperUser));
-  } catch { /* demo data stays */ }
+  } catch { /* sample data stays */ }
 }
