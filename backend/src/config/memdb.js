@@ -375,7 +375,7 @@ async function seed() {
         subDepartmentName: `${d.departmentName} ${name}`,
         departmentId: String(dept._id),
         head: d.head,
-        location: "Jalgaon",
+        location: "Nagpur District",
         isActive: true,
       });
     }

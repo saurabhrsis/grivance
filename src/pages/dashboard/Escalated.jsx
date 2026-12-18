@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { AlertTriangle, Eye, Timer, ArrowUpRight } from "lucide-react";
 import { list, update, find } from "../../data/store";
-import { officeApi } from "../../services/officeApi";
 import {
   StatusBadge, PriorityBadge, Modal, Timeline, EmptyState, Field, Textarea, Select, Toast,
 } from "../../components/ui";
@@ -30,30 +29,16 @@ export default function Escalated() {
       timeline: [
         ...detail.timeline,
         {
-          label: `Collector review: ${newStatus}`,
+          label: `Demo review: ${newStatus}`,
           date: today,
-          note: remark.trim() || "Escalation reviewed at district level",
+          note: remark.trim() || "Sample workflow step",
         },
       ],
     });
 
-    // best-effort sync to the legacy backend endpoints (same contract)
-    const syncByStatus = {
-      "In Progress": officeApi.complaint.assign,
-      Resolved: officeApi.complaint.resolve,
-      Rejected: officeApi.complaint.reject,
-      Closed: officeApi.complaint.close,
-    };
-    const sync = syncByStatus[newStatus];
-    if (sync) {
-      sync({ complaintId: detail.id, status: newStatus, remark: remark.trim(), escalatedReview: true }).catch(() => {
-        /* demo mode: local store remains the source of truth */
-      });
-    }
-
     setRemark("");
     setActionStatus("");
-    setToast({ title: `Escalation updated`, message: `${detail.id} marked as ${newStatus}` });
+    setToast({ title: "Sample record updated", message: `${detail.id} changed locally to ${newStatus}; no office was notified.` });
   };
 
   return (
@@ -65,19 +50,17 @@ export default function Escalated() {
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-50 text-rose-500">
             <AlertTriangle size={21} />
           </span>
-          Escalated Complaints
+          Sample escalation queue
         </h1>
         <p className="mt-1 text-sm text-ink-500">
-          Complaints that have breached their service-level timeline and are pending district-level review.
+          Fictional records beyond an illustrative demo threshold. No real service deadline or district review is represented.
         </p>
       </div>
 
       <div className="rounded-2xl border border-rose-100 bg-linear-to-r from-rose-50 to-flame-50 p-5">
         <p className="flex items-center gap-2 text-sm font-semibold text-rose-700">
-          <Timer size={17} /> {rows.length} complaints are past SLA
-          <span className="font-normal text-rose-600/80">
-            · auto-escalated to the District Collector for weekly review
-          </span>
+          <Timer size={17} /> {rows.length} sample records beyond the demo threshold
+          <span className="font-normal text-rose-600/80">· no official SLA or officer notification</span>
         </p>
       </div>
 
@@ -90,8 +73,8 @@ export default function Escalated() {
                 <th>Title</th>
                 <th>Department</th>
                 <th>Location</th>
-                <th>SLA / Elapsed</th>
-                <th>Days overdue</th>
+                <th>Example threshold / elapsed</th>
+                <th>Days beyond example</th>
                 <th>Status</th>
                 <th className="text-right">Action</th>
               </tr>
@@ -123,13 +106,13 @@ export default function Escalated() {
             </tbody>
           </table>
           {rows.length === 0 && (
-            <EmptyState icon={AlertTriangle} title="No escalated complaints" text="All complaints are within their SLA timelines. Great work!" />
+            <EmptyState icon={AlertTriangle} title="No sample records in this queue" text="This local fixture has no items beyond the illustrative threshold." />
           )}
         </div>
       </div>
 
       {/* Review modal */}
-      <Modal open={!!detail} onClose={() => setDetailId(null)} title={detail ? `${detail.id} · Escalation review` : ""} wide>
+      <Modal open={!!detail} onClose={() => setDetailId(null)} title={detail ? `${detail.id} · Demo review` : ""} wide>
         {detail && (
           <div className="grid gap-7 lg:grid-cols-2">
             <div>
@@ -137,7 +120,7 @@ export default function Escalated() {
                 <StatusBadge status={detail.status} />
                 <PriorityBadge priority={detail.priority} />
                 <span className="chip bg-rose-50 text-rose-600 ring-1 ring-rose-200">
-                  +{detail.daysElapsed - detail.slaDays} days overdue
+                  +{detail.daysElapsed - detail.slaDays} days beyond example threshold
                 </span>
               </div>
               <h3 className="mt-3 text-lg font-bold text-ink-900">{detail.title}</h3>
@@ -157,7 +140,7 @@ export default function Escalated() {
               <p className="mt-4 rounded-2xl bg-sand-50 p-5 text-sm leading-relaxed text-ink-600">{detail.description}</p>
 
               <div className="mt-5 rounded-2xl border border-rose-100 bg-rose-50/60 p-5">
-                <p className="text-sm font-bold text-rose-800">District-level action</p>
+                <p className="text-sm font-bold text-rose-800">Sample workflow outcome</p>
                 <div className="mt-3">
                   <Field label="Review outcome">
                     <Select value={actionStatus} onChange={(e) => setActionStatus(e.target.value)}>
@@ -170,13 +153,13 @@ export default function Escalated() {
                   </Field>
                 </div>
                 <div className="mt-3">
-                  <Field label="Remarks for the record">
-                    <Textarea className="min-h-[70px]" placeholder="e.g. Department directed to complete work within 3 days…"
+                  <Field label="Demo remark">
+                    <Textarea className="min-h-[70px]" placeholder="Add an invented note for this local sample record…"
                       value={remark} onChange={(e) => setRemark(e.target.value)} />
                   </Field>
                 </div>
                 <button className="btn-primary mt-4 w-full" disabled={!actionStatus} onClick={() => applyAction(actionStatus)}>
-                  Record review outcome
+                  Apply sample outcome locally
                 </button>
               </div>
             </div>

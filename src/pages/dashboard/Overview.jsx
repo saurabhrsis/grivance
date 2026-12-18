@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router";
 import {
   Inbox, Clock, CheckCircle2, AlertTriangle, TrendingUp, ArrowRight,
@@ -11,12 +11,8 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { counts, list } from "../../data/store";
 import { monthlyTrend as trendSeed, departmentWise as deptWiseSeed, statusSummary as statusSeed } from "../../data/mock";
-import { officeApi } from "../../services/officeApi";
-import { toNameValueGraph, toStatusGraph, toTrendGraph } from "../../services/adapters";
-import { StatCard, StatusBadge, PriorityBadge, Timeline, Modal, Avatar, ProgressRing } from "../../components/ui";
+import { StatCard, StatusBadge, PriorityBadge, Timeline, Modal } from "../../components/ui";
 import { formatDate } from "../../lib/cn";
-
-const COLORS = ["#38bdf8", "#f59e0b", "#10b981", "#8b5cf6", "#64748b", "#f43f5e"];
 
 function ChartCard({ title, subtitle, children, action }) {
   return (
@@ -40,24 +36,10 @@ export default function Overview() {
   const notifications = list("notifications").slice(0, 4);
   const [detail, setDetail] = useState(null);
 
-  // live chart data from the API (seed data while unreachable)
-  const [monthlyTrend, setTrend] = useState(trendSeed);
-  const [departmentWise, setDeptChart] = useState(deptWiseSeed);
-  const [statusSummary, setStatusChart] = useState(statusSeed);
-  useEffect(() => {
-    let alive = true;
-    const pull = async (fn, apply) => {
-      try {
-        const r = await fn();
-        const d = r?.data;
-        if (alive && d?.status === "SUCCESS" && Array.isArray(d.graphData) && d.graphData.length) apply(d.graphData);
-      } catch { /* seed stays */ }
-    };
-    pull(() => officeApi.report.monthlyGraph(), (g) => setTrend(toTrendGraph(g)));
-    pull(() => officeApi.report.departmentWiseGraph({}), (g) => setDeptChart(toNameValueGraph(g)));
-    pull(() => officeApi.report.statusWiseGraph({}), (g) => setStatusChart(toStatusGraph(g)));
-    return () => { alive = false; };
-  }, []);
+  // Bundled synthetic chart fixtures; no API hydration in prototype mode.
+  const monthlyTrend = trendSeed;
+  const departmentWise = deptWiseSeed;
+  const statusSummary = statusSeed;
 
   const recent = [...complaints]
     .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
@@ -73,7 +55,7 @@ export default function Overview() {
             {user?.name?.replace(/^(Shri|Smt\.|Dr\.)\s*/, "").split(" ")[0]} 👋
           </h1>
           <p className="mt-1 text-sm text-ink-500">
-            Here’s what’s happening across the district grievance system today.
+            Explore synthetic examples of the Nagpur grievance workflow; this dashboard has no live case data.
           </p>
         </div>
         <div className="flex gap-2.5">
@@ -94,20 +76,20 @@ export default function Overview() {
 
       {/* Stat cards */}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard icon={Inbox} label="Total Complaints" value={c.total.toLocaleString("en-IN")} sub="All time · district wide" tone="royal" />
-        <StatCard icon={Clock} label="In Progress" value={c.inProgress} sub={`${c.new} new awaiting assignment`} tone="amber" />
-        <StatCard icon={CheckCircle2} label="Resolved" value={c.resolved.toLocaleString("en-IN")} sub={`${c.resolutionRate}% resolution rate`} tone="emerald" />
-        <StatCard icon={AlertTriangle} label="Escalated" value={c.escalated} sub="SLA breached · collector review" tone="rose" />
+        <StatCard icon={Inbox} label="Total Complaints" value={c.total.toLocaleString("en-IN")} sub="Bundled synthetic sample records" tone="royal" />
+        <StatCard icon={Clock} label="In Progress" value={c.inProgress} sub={`${c.new} new sample records`} tone="amber" />
+        <StatCard icon={CheckCircle2} label="Resolved" value={c.resolved.toLocaleString("en-IN")} sub={`${c.resolutionRate}% resolved or closed in sample data`} tone="emerald" />
+        <StatCard icon={AlertTriangle} label="Escalated" value={c.escalated} sub="Illustrative threshold · demo queue" tone="rose" />
       </div>
 
       {/* Charts row */}
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         <ChartCard
           title="Complaint trend"
-          subtitle="Registered vs resolved: last 6 months"
+          subtitle="Synthetic monthly entries vs outcomes · example only"
           action={
             <span className="chip bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
-              <TrendingUp size={13} /> +12% resolution
+              <TrendingUp size={13} /> Illustrative trend only
             </span>
           }
         >
@@ -137,7 +119,7 @@ export default function Overview() {
           </div>
         </ChartCard>
 
-        <ChartCard title="Status distribution" subtitle="Live snapshot of all complaints">
+        <ChartCard title="Status distribution" subtitle="Sample status counts · not live government data">
           <div className="h-[290px]">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -214,7 +196,7 @@ export default function Overview() {
 
         <div className="space-y-6">
           {/* Department-wise */}
-          <ChartCard title="Department-wise load" subtitle="Top departments this quarter">
+          <ChartCard title="Department-wise load" subtitle="Example department counts from local fixtures">
             <div className="h-[220px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={departmentWise.slice(0, 5)} layout="vertical" margin={{ left: 4, right: 12, top: 0, bottom: 0 }}>
@@ -270,8 +252,8 @@ export default function Overview() {
                   ["Category", detail.category],
                   ["Department", detail.department],
                   ["Location", `${detail.village}, ${detail.taluka}`],
-                  ["Registered", formatDate(detail.createdAt)],
-                  ["SLA", `${detail.slaDays} days`],
+                  ["Sample date", formatDate(detail.createdAt)],
+                  ["Illustrative threshold", `${detail.slaDays} days · not an official SLA`],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between px-5 py-3">
                     <dt className="text-sm text-ink-500">{k}</dt>

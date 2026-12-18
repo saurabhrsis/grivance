@@ -9,15 +9,15 @@ async function main() {
   } catch (e) {
     if (env.NODE_ENV === "production") throw e;
     // dev: fall back to the in-memory store so every endpoint keeps serving
-    // live request/response cycles with demo data while Mongo is unreachable
+    // development API requests with synthetic data while Mongo is unreachable
     const { default: mongoose } = await import("mongoose");
     mongoose.set("bufferCommands", false);
     const { enableMemoryMode } = await import("./config/memdb.js");
     await enableMemoryMode();
-    console.warn(`[server] database unreachable (${e.message}); serving live data from the in-memory store`);
+    console.warn(`[server] database unreachable (${e.message}); serving synthetic in-memory prototype data`);
   }
-  const server = app.listen(env.PORT, "0.0.0.0", () => {
-    console.info(`[server] Vande Mataram backend listening on :${env.PORT} (${env.NODE_ENV})`);
+  const server = app.listen(env.PORT, "127.0.0.1", () => {
+    console.info(`[server] Local Nagpur prototype API listening on 127.0.0.1:${env.PORT} (${env.NODE_ENV})`);
     console.info(`[server] API docs: http://localhost:${env.PORT}/api-docs`);
   });
   startEscalationJob();

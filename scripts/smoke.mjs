@@ -8,15 +8,15 @@ import { MemoryRouter } from "react-router";
 const storage = new Map();
 // seed a signed-in admin so dashboard routes render their real panels
 storage.set(
-  "jlg-grievance-auth",
+  "ngp-grievance-auth",
   JSON.stringify({
     id: "A01",
     username: "admin",
     role: "Admin",
-    name: "Shri. Rohan Ghuge",
-    designation: "District Collector",
-    department: "Collector Office, Jalgaon",
-    email: "collector.jalgaon@example.gov.in",
+    name: "Demo Administrator",
+    designation: "Demo district review role",
+    department: "Nagpur District · demo workspace",
+    email: "admin@example.invalid",
   })
 );
 globalThis.localStorage = {
@@ -58,6 +58,61 @@ const server = await createServer({
 try {
   const { default: App } = await server.ssrLoadModule("/src/App.jsx");
   const { PreferencesProvider } = await server.ssrLoadModule("/src/context/PreferencesContext.jsx");
+  const { config: httpConfig, request, withFallback } = await server.ssrLoadModule("/src/services/httpClient.js");
+  const { migrateLegacyStorage } = await server.ssrLoadModule("/src/data/storageMigration.js");
+  if (!httpConfig.PROTOTYPE_MODE) throw new Error("Prototype network guard is not enabled");
+
+  const migrationMap = new Map([
+    ["jlg-lang", "mr"],
+    ["jlg-grievance-auth", "legacy-session"],
+    ["jlg-grievance-store-v2", "legacy-store"],
+    ["ngp-grievance-store-v2", "older-prototype-store"],
+    ["ngp-auth-token", "stale-token"],
+    ["ngp-grievance-auth", JSON.stringify({ username: "admin", password: "demo-only", token: "stale-token", name: "Demo Administrator" })],
+    ["ngp-grievance-store-v3", "current-sample-store"],
+  ]);
+  const migrationStorage = {
+    get length() { return migrationMap.size; },
+    key: (index) => [...migrationMap.keys()][index] ?? null,
+    getItem: (key) => migrationMap.get(key) ?? null,
+    setItem: (key, value) => migrationMap.set(key, String(value)),
+    removeItem: (key) => migrationMap.delete(key),
+  };
+  migrateLegacyStorage(migrationStorage);
+  const migratedUser = JSON.parse(migrationStorage.getItem("ngp-grievance-auth"));
+  if (migrationStorage.getItem("ngp-lang") !== "mr" || migratedUser.password || migratedUser.token ||
+      migrationStorage.getItem("ngp-grievance-store-v2") || migrationStorage.getItem("ngp-auth-token") ||
+      migrationStorage.getItem("ngp-grievance-store-v3") !== "current-sample-store") {
+    throw new Error("Legacy storage migration did not preserve only safe prototype state");
+  }
+  console.log("legacy storage migration pass (old sessions/records removed, saved credentials stripped)");
+
+  const originalFetch = globalThis.fetch;
+  let fetchCalls = 0;
+  globalThis.fetch = async (...args) => {
+    fetchCalls += 1;
+    return originalFetch(...args);
+  };
+  try {
+    let blocked = false;
+    try {
+      await request("/prototype-guard-smoke-check");
+    } catch (error) {
+      blocked = error?.payload?.status === "PROTOTYPE_MODE" && error?.isNetworkError === true;
+    }
+    if (!blocked) throw new Error("HTTP request did not fail closed in prototype mode");
+    const fallback = await withFallback(
+      () => { throw new Error("The API callback must not run in prototype mode"); },
+      () => ({ localFixture: true })
+    );
+    if (!fallback?.localFixture || fetchCalls !== 0) {
+      throw new Error(`Unexpected fallback or network activity (fetch calls: ${fetchCalls})`);
+    }
+    console.log("prototype network guard pass (0 fetch calls)");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+
   const render = (route) =>
     renderToString(
       React.createElement(

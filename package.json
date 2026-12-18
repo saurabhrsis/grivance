@@ -1,9 +1,9 @@
 {
-  "name": "jalgaon-grievance-portal",
+  "name": "nagpur-grievance-prototype",
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Jalgaon District Public Grievance Redressal System - modern frontend",
+  "description": "Independent Nagpur District grievance workflow prototype; synthetic data only, not an official government service.",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },

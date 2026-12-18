@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Nagpur district prototype artwork: city and Zero Mile motif</title>
+<desc id="d">Original stylized vector illustration of a central Indian city with a landmark pillar and orange hues; not a documentary photograph or official emblem.</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#193e7a"/><stop offset=".58" stop-color="#2850a4"/><stop offset="1" stop-color="#ef8344"/></linearGradient>
+  <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#b95a32"/><stop offset="1" stop-color="#3d2540"/></linearGradient>
+  <radialGradient id="sun"><stop stop-color="#ffd381"/><stop offset="1" stop-color="#ff9a53" stop-opacity=".1"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1240" cy="200" r="210" fill="url(#sun)"/><circle cx="1240" cy="200" r="82" fill="#ffd083" opacity=".85"/>
+<path d="M0 560 240 468l150 64 210-142 180 138 210-180 192 188 190-126 228 151v339H0Z" fill="#192b57" opacity=".85"/>
+<path d="M0 650h1600v250H0z" fill="url(#ground)"/>
+<g fill="#142344" opacity=".85"><path d="M95 536h118v114H95zM226 497h96v153h-96zM352 554h126v96H352zM520 493h128v157H520zM677 550h94v100h-94zM827 473h147v177H827zM1012 536h91v114h-91zM1131 481h130v169h-130zM1298 530h110v120h-110zM1432 489h168v161h-168z"/><path d="M95 520h118v16H95zm131-39h96v16h-96zm294-4h128v16H520zm307-20h147v16H827zm304 8h130v16h-130zm171 1h168v16h-168z" fill="#ffb366" opacity=".65"/></g>
+<path d="M0 716c242-45 417-26 632 5s392 27 594-9 270-27 374 0v188H0Z" fill="#101c36" opacity=".8"/>
+<g transform="translate(710 338)"><path d="M-42 302h124l23 30H-65z" fill="#ed9b4a"/><path d="M-27 294h94l16 16h-126z" fill="#f5ba69"/><path d="M-7 65h54l16 229h-86z" fill="#d7a06b"/><path d="M-22 71h84l-9-29h-66z" fill="#f0bc7b"/><path d="M-3 42h46v-22H-3z" fill="#d7a06b"/><path d="M-11 20h62l-7-17H-4z" fill="#f0bc7b"/><path d="M-18 120h74" stroke="#9b6249" stroke-width="5" opacity=".65"/><path d="M-25 330h92" stroke="#1b213a" stroke-width="9" opacity=".6"/></g>
+<path d="M0 806c311-95 564-65 810 6s503 66 790-19v107H0Z" fill="#091326" opacity=".85"/>
+<g fill="#ffb347"><circle cx="248" cy="720" r="15"/><circle cx="282" cy="735" r="12"/><circle cx="1312" cy="712" r="16"/><circle cx="1342" cy="730" r="12"/></g>
+<g fill="#fff" opacity=".65"><circle cx="176" cy="186" r="3"/><circle cx="381" cy="119" r="2"/><circle cx="558" cy="228" r="2.5"/><circle cx="956" cy="115" r="3"/><circle cx="1450" cy="342" r="2"/></g>
+</svg>

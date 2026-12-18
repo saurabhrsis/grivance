@@ -1,16 +1,11 @@
 /*
- * Service worker for the Jalgaon Grievance Portal PWA.
- *
- * Strategy:
- *  - app shell (navigation): network-first with cached fallback, so officers
- *    can open the app from the desktop even when offline
- *  - static assets (icons, images, fonts, css, js): stale-while-revalidate
- *  - API calls (the 8 legacy mounts + docs): network-only, never cached,
- *    so dashboards always show live data (the app has its own mock fallback)
+ * Service worker for the Nagpur District grievance demonstration prototype.
+ * Navigations are network-first; static assets use stale-while-revalidate;
+ * API requests are network-only and are never cached.
  */
-const VERSION = "v1";
-const SHELL_CACHE = `jlg-shell-${VERSION}`;
-const ASSET_CACHE = `jlg-assets-${VERSION}`;
+const VERSION = "v2";
+const SHELL_CACHE = `ngp-shell-${VERSION}`;
+const ASSET_CACHE = `ngp-assets-${VERSION}`;
 const PRECACHE = [
   "/",
   "/manifest.webmanifest",
@@ -18,8 +13,11 @@ const PRECACHE = [
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon-180.png",
-  "/images/jalgaon-logo.png",
-  "/images/jalgaon-favicon.png",
+  "/images/nagpur-logo.svg",
+  "/images/nagpur-favicon.png",
+  "/images/nagpur-hero-1.svg",
+  "/images/nagpur-hero-2.svg",
+  "/images/nagpur-hero-3.svg",
 ];
 
 const API_PREFIXES = [
@@ -36,8 +34,7 @@ const API_PREFIXES = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(SHELL_CACHE)
+    caches.open(SHELL_CACHE)
       .then((cache) => cache.addAll(PRECACHE))
       .then(() => self.skipWaiting())
   );
@@ -45,15 +42,12 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((k) => k !== SHELL_CACHE && k !== ASSET_CACHE)
-            .map((k) => caches.delete(k))
-        )
-      )
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys
+          .filter((key) => (key.startsWith("jlg-") || key.startsWith("ngp-")) && key !== SHELL_CACHE && key !== ASSET_CACHE)
+          .map((key) => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -62,7 +56,7 @@ self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
 });
 
-const isApi = (path) => API_PREFIXES.some((p) => path === p || path.startsWith(p));
+const isApi = (path) => API_PREFIXES.some((prefix) => path === prefix || path.startsWith(prefix));
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
@@ -70,42 +64,32 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-
-  // live API + docs: always network
   if (isApi(url.pathname)) return;
 
-  // navigations: network-first, fall back to the cached app shell
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(SHELL_CACHE).then((cache) => cache.put("/", copy));
-          return res;
+        .then((response) => {
+          caches.open(SHELL_CACHE).then((cache) => cache.put("/", response.clone()));
+          return response;
         })
-        .catch(() =>
-          caches
-            .match("/")
-            .then((cached) => cached || caches.match(request))
-            .then((cached) => cached || new Response("Offline", { status: 503, headers: { "Content-Type": "text/plain" } }))
+        .catch(() => caches.match("/")
+          .then((cached) => cached || caches.match(request))
+          .then((cached) => cached || new Response("Offline", { status: 503, headers: { "Content-Type": "text/plain" } }))
         )
     );
     return;
   }
 
-  // static assets: stale-while-revalidate
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const refresh = fetch(request)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === "basic") {
-            const copy = res.clone();
-            caches.open(ASSET_CACHE).then((cache) => cache.put(request, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || refresh;
-    })
-  );
+  event.respondWith(caches.match(request).then((cached) => {
+    const refresh = fetch(request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === "basic") {
+          caches.open(ASSET_CACHE).then((cache) => cache.put(request, response.clone()));
+        }
+        return response;
+      })
+      .catch(() => cached);
+    return cached || refresh;
+  }));
 });

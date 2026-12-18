@@ -1,7 +1,7 @@
 {
-  "name": "jan-samadhan-backend",
+  "name": "nagpur-grievance-prototype-api",
   "version": "2.0.0",
-  "description": "Jalgaon District Public Grievance Redressal System API (modern rewrite of Vande-Matram backend: Express 5 + Mongoose 8, indexed schemas, security hardening). Endpoint contract is 100% compatible with the legacy API.",
+  "description": "Optional local Nagpur grievance-workflow prototype API with synthetic data; preserves legacy endpoint and response shapes for compatibility testing, not an official government service.",
   "type": "module",
   "main": "src/server.js",
   "engines": {

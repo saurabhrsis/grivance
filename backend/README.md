@@ -1,82 +1,56 @@
-# Vande Mataram Grievance Backend (Mongoose edition)
+# Nagpur Grievance Workflow Prototype API
 
-Modern rebuild of the legacy Vande Mataram Node backend, converted from the raw
-MongoDB `MongoClient` pattern to **Mongoose schema models with indexing**, and
-hardened with a current security stack. **Every endpoint path and response
-contract is identical to the legacy API**, so the existing frontend integrates
-unchanged.
+> This is an optional, local API-compatible development server for the independent Nagpur District workflow prototype. It is **not** an official Government of Maharashtra or Nagpur District service. Seed data is synthetic. Do not connect it to production, a live government database, real citizen accounts, SMS gateways, or public-service operations.
+
+The Express/Mongoose backend retains the legacy endpoint paths, payload shapes, and response envelope for isolated compatibility testing. The shipped frontend has prototype mode hard-enabled: it uses local synthetic fixtures and does not send API requests to this server or any configured URL.
 
 ## Stack
 
-| Area | Choice |
-| --- | --- |
-| Runtime | Node.js >= 20, ESM |
-| HTTP | Express 5 |
-| Database | MongoDB via **Mongoose 8** (schemas, validation, indexes) |
-| Validation | Zod (request schemas) |
-| Auth | jsonwebtoken (HS256), bcryptjs cost 12, httpOnly cookie + Bearer |
-| Security | helmet, CORS allowlist, express-rate-limit (global + OTP + login), hpp, NoSQL-operator sanitizer, strict multer upload filter |
-| Excel export | ExcelJS (streams the workbook) |
-| Jobs | node-cron escalation sweep (SLA 7 days) |
+- Node.js >= 20, ESM
+- Express 5 and Mongoose 8
+- Zod validation, JWT/bcrypt authentication
+- Helmet, CORS, request limits, upload filtering
+- ExcelJS exports, Swagger/OpenAPI at `/api-docs`
+- Optional in-memory prototype fallback when MongoDB is unavailable
 
-## Quick start
+## Local development only
 
 ```bash
 cd backend
-cp .env.example .env        # set MONGO_URI + SECRET_KEY
-npm install
-npm run seed                # optional demo data (ALLOW_DEMO_SEED=true)
-npm start                   # http://localhost:3013
+cp .env.example .env
+# Configure a disposable local MongoDB URI and a development-only secret.
+npm ci
+NODE_ENV=development ALLOW_DEMO_SEED=true npm run seed
+npm run dev
 ```
 
-Root `GET /` answers `"Vande Mataram Live"` exactly like the legacy service.
+The API listens on `127.0.0.1:3013` by default (loopback only). The default database name is `nagpurGrievancePrototype`. It is not exposed to your LAN or the public internet. Seeding exits unless `NODE_ENV=development` and `ALLOW_DEMO_SEED=true` are explicitly set. The guard is not a substitute for reviewing deployment configuration.
 
-## API documentation (Swagger / OpenAPI)
+## Synthetic demo accounts
 
-Interactive Swagger UI is served at **`/api-docs`** (raw spec at `/api-docs.json`),
-documenting all 101 mounted endpoints across the 8 groups with request/response
-schemas, the legacy response envelope and JWT/cookie auth. In development the
-Vite dev server proxies `/api-docs` too, so the docs are reachable from the
-frontend origin on :5173 as well.
+| Role | User ID | Password |
+|---|---|---|
+| Demo administrator | `admin` | `admin123` |
+| Demo department user | `officer` | `officer123` |
+| Demo customer-care user | `care` | `care123` |
+| Demo reviewer | `super` | `super123` |
 
-## Endpoints (identical to legacy)
+These credentials are public test fixtures, are not secure, and must never be deployed or reused for real accounts.
 
-Mounts: `/user`, `/department`, `/sub-department`, `/post-department`,
-`/user-department`, `/complaint-management`, `/public-portal`, `/data-to-export`.
-All responses keep the legacy envelope `{ status: "SUCCESS" | "FAILED", message, ... }`
-including the legacy quirk of HTTP 200 for business failures.
+## API compatibility and prototype behavior
 
-See `src/routes/index.js` for the full endpoint-to-controller mapping
-(~100 endpoints), grouped one-to-one with the legacy routers.
+- Route groups retain the legacy mounts: `/user`, `/department`, `/sub-department`, `/post-department`, `/user-department`, `/complaint-management`, `/public-portal`, and `/data-to-export`.
+- JSON responses retain the `{ status: "SUCCESS" | "FAILED", message, ... }` envelope for compatibility.
+- Complaint IDs use the synthetic `NGP-YYYY-####` format.
+- The development OTP utility writes its generated test value to the server console. **No SMS provider is configured and no SMS is delivered.** Never use real mobile numbers.
+- The optional escalation job operates only on whatever database is configured. Its 7-day value is a demonstration mechanic, not a service-level target or government rule. Keep it isolated to synthetic local data.
+- Demo complaint histories, routing, assignments, notifications and outcomes do not represent citizens, workloads, government decisions, or actual officer actions.
 
-## Models & indexes
+Swagger UI is available at `/api-docs`, with the raw specification at `/api-docs.json`. The prototype UI does not call these endpoints; test this API separately with local synthetic fixtures only.
 
-- `User` (`user`) — unique `userId`, hashed `password` (select false), compound
-  `departmentId + subDepartmentId + level` for access queries.
-- `Department` / `SubDepartment` / `Post` (`department`, `subdepartment`,
-  `postmanagement`) — name and parent lookups indexed.
-- `Complaint` (`complaint`) — unique `complaintId`, compound indexes on
-  `complaintStatus + createdAt`, `complaintData.departmentId + status`,
-  `mobileNumber + createdAt`, `escalated + escalatedAt`, `priority + status`.
-- `Notification` (`notification`) — `read + time`, `complaintId`.
-- `Otp` (`otp`) — TTL index auto-expires records; per-mobile daily attempt cap.
-- `WebsiteVisitor` (`websiteVisitor`), `Counter` (`idSequence`) — atomic
-  `$inc` sequences for complaint ids (`JLG-YYYY-####`).
+## Safety
 
-Legacy collection names are preserved so existing data keeps working.
-
-## Security notes
-
-- No raw driver access anywhere; all queries go through Mongoose models.
-- `$`-operator and dotted keys stripped from all user input (NoSQL injection).
-- Rate limits: global 300/15min, OTP 10/hour, login 25/15min (configurable).
-- Uploads: up to **2 files per request** (5 MB each), pdf/png/jpg/webp/doc/docx
-  only, randomised filenames, path-traversal safe file serving; complaint
-  actions (assign/resolve/re-open/reject/close) and raise-complaint all accept
-  attachment uploads that are visible on both the office and citizen sides.
-- `SECRET_KEY` and production mode enforced via Zod-validated env config.
-- Graceful shutdown on SIGTERM/SIGINT.
-
-## Demo logins (seed only)
-
-`admin/admin123`, `officer/officer123`, `care/care123`, `super/super123`
+- Do not use a production Mongo URI, production credentials, real citizen information, real evidence files, or an SMS provider.
+- Do not treat the sample 30-day workflow, 7-day escalation job, or 15-day reopening path as an official timeline or guarantee.
+- Never present this API or its seeded accounts as an authorized government service.
+- Confirm endpoint behavior, privacy, access control, security, and applicable rules before any authorized production project.

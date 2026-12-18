@@ -1,12 +1,10 @@
 /**
- * sync: hydrate the client store from the live API on app boot.
- *
- * Every dashboard/public panel renders from the shared store; this pulls the
- * API's current data into it once so the UI shows live values wherever the
- * backend is reachable. When a call fails (or answers with a FAILED envelope)
- * the seeded demo data stays in place, so the portal never breaks offline.
+ * Optional API-compatible store hydration retained for isolated contract work.
+ * The shipped Nagpur UI has prototype mode enabled and never hydrates live data;
+ * all displayed users, complaints, metrics and outcomes remain synthetic.
  */
 import { publicApi } from "./publicApi";
+import { config } from "./httpClient";
 import { officeApi } from "./officeApi";
 import {
   toViewComplaint,
@@ -26,10 +24,11 @@ function payload(res) {
 }
 
 export async function syncLiveData() {
+  if (config.PROTOTYPE_MODE) return; // the prototype uses only bundled synthetic fixtures
   /* ---- counts (also feeds visitors + resolution rate) ---- */
   try {
     const d = payload(await publicApi.fetchCounts());
-    if (d) {
+    if (d && (d.countsArray || []).length > 0) {
       const byTitle = Object.fromEntries((d.countsArray || []).map((c) => [c.title, c.count]));
       const extra = d.extra || {};
       setLiveCounts({

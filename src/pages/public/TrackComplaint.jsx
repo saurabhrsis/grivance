@@ -24,12 +24,12 @@ export default function TrackComplaint() {
       const d = res?.data || {};
       const found = d.complaintDetails || null;
       if (!found || d.status === "NOT_FOUND") {
-        setError("No complaint found with this ID. Check the ID and try again.");
+        setError("No sample record found with this ID. Check the NGP sample ID and try again.");
         setResult(null);
         return;
       }
-      if (mobile.trim() && found.mobile.replace(/\D/g, "").slice(-4) !== mobile.replace(/\D/g, "").slice(-4)) {
-        setError("The mobile number does not match our records for this complaint. Leave it blank to skip verification.");
+      if (mobile.trim() && mobile.trim().toUpperCase() !== "DEMO") {
+        setError("Sample records have no real phone number. Enter DEMO or leave this field blank; this is not identity verification.");
         setResult(null);
         return;
       }
@@ -63,14 +63,14 @@ export default function TrackComplaint() {
               <Field label={t("track.id")}>
                 <div className="relative">
                   <FileSearch size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
-                  <Input className="pl-10" placeholder="e.g. JLG-2026-0142" value={id}
+                  <Input className="pl-10" placeholder="e.g. NGP-2026-0142" value={id}
                     onChange={(e) => setId(e.target.value)} />
                 </div>
               </Field>
               <Field label={t("track.mobileOpt")} hint={t("track.mobileHint")}>
                 <div className="relative">
                   <Smartphone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
-                  <Input className="pl-10" placeholder="e.g. 4412" value={mobile}
+                  <Input className="pl-10" placeholder="DEMO · or leave blank" value={mobile}
                     onChange={(e) => setMobile(e.target.value)} />
                 </div>
               </Field>
@@ -86,8 +86,8 @@ export default function TrackComplaint() {
               <SearchCheck size={17} /> {t("track.btn")}
             </button>
             <p className="mt-3 text-center text-xs text-ink-400">
-              Try the demo ID <button type="button" className="font-semibold text-royal-600 hover:underline"
-                onClick={() => { setId("JLG-2026-0142"); setMobile("4412"); }}>JLG-2026-0142</button>
+              Try the sample ID <button type="button" className="font-semibold text-royal-600 hover:underline"
+                onClick={() => { setId("NGP-2026-0142"); setMobile(""); }}>NGP-2026-0142</button>
             </p>
           </form>
         </div>
@@ -133,7 +133,7 @@ export default function TrackComplaint() {
                       ["Applicant", result.applicant],
                       ["Department", result.department],
                       ["Registered on", result.createdAt],
-                      ["SLA", `${result.slaDays} days`],
+                      [t("track.exampleDays"), `${result.slaDays} days`],
                       ["Days elapsed", `${result.daysElapsed} days`],
                     ].map(([k, v]) => (
                       <div key={k} className="flex items-center justify-between px-5 py-3">
@@ -152,9 +152,9 @@ export default function TrackComplaint() {
                 </div>
 
                 <div className="rounded-2xl border border-royal-100 bg-royal-50/60 p-5">
-                  <p className="text-sm font-semibold text-royal-800">Need to add information?</p>
+                  <p className="text-sm font-semibold text-royal-800">Prototype tracking only</p>
                   <p className="mt-1 text-sm text-royal-700/80">
-                    Call the helpline with your complaint ID, or respond to the SMS link sent at registration.
+                    This demo cannot accept follow-up information or send SMS. For official services, use the Nagpur District Administration website.
                   </p>
                 </div>
               </div>

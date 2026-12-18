@@ -30,7 +30,7 @@ export default function SignIn() {
   return (
     <AuthShell
       title="Office Login"
-      subtitle="Sign in to the grievance management dashboard. Access is restricted to authorised department and district officials."
+      subtitle="Sign in to the independent prototype dashboard with synthetic demo credentials. This is not an official officer account or government service."
     >
       <form onSubmit={submit} className="space-y-5">
         {error && (
@@ -95,9 +95,7 @@ export default function SignIn() {
           ))}
         </div>
         <p className="mt-2.5 text-[11px] leading-relaxed text-ink-400">
-          Click any card to autofill credentials. When the backend from <code>.env</code> is online,
-          sign-in goes through <code>POST /user/login</code>; offline, these demo accounts keep the
-          portal usable (VITE_USE_MOCK_FALLBACK).
+          Click any card to autofill public demo credentials. Authentication is local to this prototype; no government account or live identity service is contacted.
         </p>
       </div>
     </AuthShell>

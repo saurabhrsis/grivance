@@ -48,7 +48,7 @@ for (const [method, path] of entries) {
 
 // sanity: root + docs
 const root = await probe("GET", "/");
-if (root.status !== 200 || !root.body.includes("Vande Mataram Live")) {
+if (root.status !== 200 || !root.body.includes("Nagpur Grievance Prototype API · demo only")) {
   bad += 1;
   console.error(`FAIL GET / -> ${root.status}`);
 }

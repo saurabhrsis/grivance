@@ -1,11 +1,11 @@
 /**
- * publicApi: every `/public-portal/*` endpoint of the grievance backend.
- * Paths match the legacy backend 1:1 (Vande-Matram Node API) so the existing
- * server works unchanged; calling code benefits from the new httpClient.
+ * publicApi: API-compatible adapters for the legacy `/public-portal/*` routes.
+ * The prototype-mode request guard keeps this UI local and uses synthetic
+ * fallbacks; route names and request payload shapes remain available for tests.
  */
 import { http, withFallback, mockResponse } from "./httpClient";
 import { counts as mockCounts, list as mockList, find as mockFind, createDemoComplaint } from "../data/store";
-import { departments as mockDepartments } from "../data/mock";
+import { departments as mockDepartments, subDepartments as mockSubDepartments } from "../data/mock";
 import { toViewComplaint } from "./adapters";
 
 export const publicApi = {
@@ -13,7 +13,7 @@ export const publicApi = {
   webSiteVisitors: () =>
     withFallback(
       () => http.post("/public-portal/website-visitor", {}, { auth: false }),
-      () => mockResponse({ websiteVisitor: 248731 })
+      () => mockResponse({ websiteVisitor: 0 })
     ),
 
   fetchCounts: () =>
@@ -36,49 +36,57 @@ export const publicApi = {
     ),
 
   getDepartmentWiseSubDepartment: (departmentId) =>
-    http.post("/public-portal/get-department-wise-subdepartment", { departmentId }, { auth: false }),
+    withFallback(
+      () => http.post("/public-portal/get-department-wise-subdepartment", { departmentId }, { auth: false }),
+      () => {
+        const department = mockDepartments.find((item) => item.id === departmentId || item.name === departmentId);
+        return mockResponse({
+          subDepartmentList: mockSubDepartments.filter((item) => item.department === department?.name),
+        });
+      }
+    ),
 
   /* ------------ OTP flows ------------ */
   sendOTP: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/mobile-verification", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "OTP sent (demo)" })
+      () => mockResponse({ message: "Demo OTP step only; no SMS sent" })
     ),
 
   resendOTP: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/resend-otp", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "OTP resent (demo)" })
+      () => mockResponse({ message: "Demo OTP step repeated; no SMS sent" })
     ),
 
   verifyOTP: (mobileNumber, otp) =>
     withFallback(
       () => http.post("/public-portal/otp-verify", { mobileNumber, otp }, { auth: false }),
-      () => mockResponse({ message: "OTP verified (demo)" })
+      () => mockResponse({ message: "Demo OTP step accepted; no identity verification performed" })
     ),
 
   sendOTPToTrackComplaint: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/send-otp-for-track-complaint", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "OTP sent (demo)" })
+      () => mockResponse({ message: "Demo OTP step only; no SMS sent" })
     ),
 
   resendOTPToTrackComplaint: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/resend-otp-for-track-complaint", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "OTP resent (demo)" })
+      () => mockResponse({ message: "Demo OTP step repeated; no SMS sent" })
     ),
 
   sendOTPToForgetPassword: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/send-otp-for-forget-password", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "OTP sent (demo)" })
+      () => mockResponse({ message: "Demo OTP step only; no SMS sent" })
     ),
 
   resendOTPToForgetPassword: (mobileNumber) =>
     withFallback(
       () => http.post("/public-portal/resend-otp-for-forget-password", { mobileNumber }, { auth: false }),
-      () => mockResponse({ message: "OTP resent (demo)" })
+      () => mockResponse({ message: "Demo OTP step repeated; no SMS sent" })
     ),
 
   /* ------------ complaints ------------ */
@@ -99,14 +107,14 @@ export const publicApi = {
           category: cd.complaintType || "Other",
           department: cd.departmentName || "Revenue & Disaster Management",
           subDepartment: cd.subDepartmentName || "",
-          taluka: cd.panchayatSamiti || pd.taluka || "Jalgaon",
+          taluka: cd.panchayatSamiti || pd.taluka || "Nagpur Urban",
           village: cd.city || cd.gramPanchayat || pd.village || "",
           applicant: pd.applicantName || pd.name || "Citizen",
           mobile: f.mobileNumber || pd.mobileNumber || "",
           priority: cd.priority || "Medium",
           description: cd.complaintDescription || "",
         });
-        return mockResponse({ complaintId: id, message: "Complaint registered (demo)" });
+        return mockResponse({ complaintId: id, message: "Sample record created locally; not submitted" });
       }
     ),
 

@@ -33,10 +33,10 @@ export function complaintListFilter({
   return filter;
 }
 
-/** legacy-style complaint id: JLG-YYYY-##### */
+/** Nagpur prototype complaint id: NGP-YYYY-#### (sample format). */
 export async function generateComplaintId() {
   const seq = await nextSequence(`complaint-${new Date().getFullYear()}`);
-  return `JLG-${new Date().getFullYear()}-${String(seq).padStart(4, "0")}`;
+  return `NGP-${new Date().getFullYear()}-${String(seq).padStart(4, "0")}`;
 }
 
 export const LOG_LABELS = {

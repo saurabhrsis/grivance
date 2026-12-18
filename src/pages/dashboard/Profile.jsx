@@ -27,7 +27,11 @@ export default function Profile() {
 
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-ink-900">My Profile</h1>
-        <p className="mt-1 text-sm text-ink-500">Manage your account details, notifications and password.</p>
+        <p className="mt-1 text-sm text-ink-500">Local UI preview only. Profile, notification preferences and password changes are not saved or applied.</p>
+      </div>
+
+      <div role="note" className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-amber-900">
+        Synthetic demo account only. Editing this page does not update an account, send notifications, or change a password.
       </div>
 
       {/* Profile card */}
@@ -76,8 +80,8 @@ export default function Profile() {
             </Field>
           </div>
 
-          <button className="btn-primary mt-6" onClick={() => setToast({ title: "Profile updated", message: "Your details were saved successfully." })}>
-            <Save size={16} /> Save changes
+          <button className="btn-primary mt-6" onClick={() => setToast({ title: "Preview only", message: "Profile changes are not saved in this prototype." })}>
+            <Save size={16} /> Preview save action
           </button>
         </div>
       </div>
@@ -90,9 +94,9 @@ export default function Profile() {
           </h3>
           <div className="mt-5 space-y-4">
             {[
-              { key: "emailAlerts", label: "Email alerts for new assignments", text: "Get notified when a complaint is assigned to you." },
-              { key: "smsAlerts", label: "SMS alerts for escalations", text: "Immediate SMS when a complaint breaches its SLA." },
-              { key: "weeklyDigest", label: "Weekly performance digest", text: "A summary of your department’s resolution metrics." },
+              { key: "emailAlerts", label: "Email alert preference · preview", text: "No assignment emails are sent by this prototype." },
+              { key: "smsAlerts", label: "SMS alert preference · preview", text: "No SMS alerts or service-level notifications are sent." },
+              { key: "weeklyDigest", label: "Weekly digest preference · preview", text: "No digest is generated or sent." },
             ].map((p) => (
               <label key={p.key} className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-ink-100 p-4 transition-colors hover:border-royal-200">
                 <div>
@@ -113,7 +117,7 @@ export default function Profile() {
         {/* Password */}
         <div className="card p-7">
           <h3 className="flex items-center gap-2 font-bold text-ink-900">
-            <KeyRound size={18} className="text-royal-600" /> Change password
+            <KeyRound size={18} className="text-royal-600" /> Password flow preview
           </h3>
           <div className="mt-5 space-y-4">
             <Field label="Current password">
@@ -132,10 +136,10 @@ export default function Profile() {
               if (pw.next.length < 8) return setToast({ type: "error", title: "Password too short", message: "Use at least 8 characters." });
               if (pw.next !== pw.confirm) return setToast({ type: "error", title: "Passwords do not match" });
               setPw({ current: "", next: "", confirm: "" });
-              setToast({ title: "Password changed", message: "Use your new password at next sign-in." });
+              setToast({ title: "Preview only", message: "No password was changed. Demo credentials remain unchanged." });
             }}
           >
-            <KeyRound size={16} /> Update password
+            <KeyRound size={16} /> Preview password action
           </button>
         </div>
       </div>

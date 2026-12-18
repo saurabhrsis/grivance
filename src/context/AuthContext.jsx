@@ -12,8 +12,8 @@ export function useStore(coll) {
   );
 }
 
-/* ------------ auth (real backend + demo fallback) ------------ */
-const AUTH_KEY = "jlg-grievance-auth";
+/* ------------ synthetic demo authentication (no live government login) ------------ */
+const AUTH_KEY = "ngp-grievance-auth";
 
 const DEMO_ACCOUNTS = [
   {
@@ -21,40 +21,40 @@ const DEMO_ACCOUNTS = [
     username: "admin",
     password: "admin123",
     role: "Admin",
-    name: "Smt. A. R. Deshmukh",
-    designation: "District Collector",
-    department: "Collector Office, Jalgaon",
-    email: "collector.jalgaon@example.gov.in",
+    name: "Demo Administrator",
+    designation: "Demo district review role",
+    department: "Nagpur District · demo workspace",
+    email: "admin@example.invalid",
   },
   {
     id: "A02",
     username: "officer",
     password: "officer123",
     role: "Department User",
-    name: "Shri R. K. Patil",
-    designation: "Executive Engineer",
+    name: "Demo Department Officer",
+    designation: "Demo department role",
     department: "Public Works (PWD)",
-    email: "rpatil@example.gov.in",
+    email: "officer@example.invalid",
   },
   {
     id: "A03",
     username: "care",
     password: "care123",
     role: "Customer Care",
-    name: "Smt. P. R. Kadam",
-    designation: "Customer Care Executive",
-    department: "Collector Office, Jalgaon",
-    email: "pkadam@example.gov.in",
+    name: "Demo Customer Care User",
+    designation: "Demo customer-care role",
+    department: "Nagpur District · demo workspace",
+    email: "care@example.invalid",
   },
   {
     id: "A04",
     username: "super",
     password: "super123",
     role: "Super User",
-    name: "Shri G. T. Bhosale",
-    designation: "Additional Collector",
-    department: "Collector Office, Jalgaon",
-    email: "addl.collector@example.gov.in",
+    name: "Demo District Reviewer",
+    designation: "Demo review role",
+    department: "Nagpur District · demo workspace",
+    email: "reviewer@example.invalid",
   },
 ];
 
@@ -86,11 +86,7 @@ export function AuthProvider({ children }) {
     });
   }, []);
 
-  /**
-   * Sign in against the real backend (`POST /user/login`, legacy payload
-   * { userId, password }). When the backend is unreachable and mock fallback
-   * is enabled, demo accounts keep the portal usable.
-   */
+  /** API-compatible local sign-in; prototype mode never sends credentials over the network. */
   const login = async (userId, password) => {
     const uid = userId.trim();
     try {
@@ -111,19 +107,20 @@ export function AuthProvider({ children }) {
         setUser(acc);
         return { ok: true, user: acc };
       }
-      // backend responded but rejected the credentials: respect it
+      // Kept for legacy adapter compatibility; the prototype guard makes this path unreachable.
       return { ok: false, error: d.message || "Invalid user ID or password." };
     } catch (err) {
       const canFallback = config.MOCK_FALLBACK && err?.isNetworkError;
       if (!canFallback) return { ok: false, error: err?.message || "Sign in failed." };
-      console.info("[auth] backend unreachable: using demo accounts");
+      console.info("[auth] prototype mode: using local synthetic demo accounts");
     }
 
-    // demo fallback (backend offline)
-    const acc = DEMO_ACCOUNTS.find(
+    // Public, synthetic local demo profile; no credentials leave this prototype.
+    const matchedAccount = DEMO_ACCOUNTS.find(
       (a) => a.username === uid.toLowerCase() && a.password === password
     );
-    if (!acc) return { ok: false, error: "Invalid user ID or password." };
+    if (!matchedAccount) return { ok: false, error: "Invalid user ID or password." };
+    const { password: _demoPassword, ...acc } = matchedAccount;
     localStorage.setItem(AUTH_KEY, JSON.stringify(acc));
     setUser(acc);
     return { ok: true, user: acc };

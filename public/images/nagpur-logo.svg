@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Nagpur Grievance Portal emblem</title>
+  <desc id="desc">A custom portal mark inspired by Nagpur's Zero Mile Stone; not an official government seal.</desc>
+  <rect width="64" height="64" rx="16" fill="#173f8a"/>
+  <circle cx="32" cy="32" r="25" fill="#ffffff" opacity="0.98"/>
+  <circle cx="32" cy="32" r="21.5" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="2 2"/>
+  <path d="M29 12h6l1.4 25H27.6L29 12Z" fill="#c76b2b"/>
+  <path d="M25 37h14l3 5H22l3-5Z" fill="#173f8a"/>
+  <path d="M18 44c2.8-4.8 6.2-5.8 9.2-3.2l2.8 3.2H18Zm28 0c-2.8-4.8-6.2-5.8-9.2-3.2l-2.8 3.2H46Z" fill="#f59e0b"/>
+  <text x="32" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1" fill="#173f8a">NAGPUR</text>
+</svg>

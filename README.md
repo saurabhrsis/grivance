@@ -1,111 +1,82 @@
-# Jalgaon Grievance Portal · जनसमाधान
+# Nagpur District Grievance Workflow Prototype · जनसमाधान
 
-A complete, modern rebuild of the district **Public Grievance Redressal System**: this time for
-**Jalgaon district** (Nashik Division, Maharashtra, the Banana City of India), with a fresh design language that moves away
-from traditional government-software look-and-feel.
+> **Independent demonstration only — not an official Government of Maharashtra or Nagpur District Administration service.** This prototype does not submit real grievances, deliver SMS/OTP, contact public offices, assign officers, or promise service timelines. Its users, complaints, metrics, notifications, assignments and outcomes are synthetic. Do not enter real personal, sensitive, or complaint information.
 
-> 🖥️ **Backend included** (`backend/`): the legacy Vande Mataram Node/MongoDB backend, converted to a
-> modern **Mongoose schema + indexing** architecture (Express 5, Zod, helmet, rate limiting) with the
-> **exact same API endpoints and response contract**. Interactive **Swagger API docs** are served at
-> `/api-docs`. See [backend/README.md](backend/README.md).
+This repository converts an existing grievance-portal codebase into a trilingual Nagpur District workflow demonstration. It is designed for interface and API-contract evaluation, not public-service operation, production use, or government endorsement.
 
-> ⏱️ **Our promise:** every complaint is resolved within **30 days**. Portal tagline:
-> *"तुमची तक्रार, ३० दिवसांत निराकरण."* (Your grievance, resolved in 30 days.)
+## What the prototype demonstrates
 
-> 🎨 Design system: vivid **royal blue** (#4c63f5) + **flame orange** (#f96007) + gold accents, soft
-> cards, glass headers, Inter typography. A clean, contemporary SaaS-style experience with no dull
-> greens. The official **Jalgaon district** seal and the **Government of Maharashtra** mudra
-> are used in the header, footer and auth screens.
+- A public portal in Marathi, Hindi, and English, including district facts, official-source links, FAQs, an illustrative complaint flow, and sample tracking.
+- A role-based office dashboard backed by synthetic local demo data.
+- Existing API endpoint and payload adapters retained for compatibility review. A hard-coded client network guard blocks requests before `fetch`; the UI always uses local synthetic fixtures, even if a backend URL is configured.
+- Original vector artwork and a custom portal mark. They are not photographs, official seals, or government branding.
 
-## ✨ What's inside
+The displayed workflow stages, 30-day example, escalation, assignment, status history, and 15-day reopening path are illustrative UI content only. They are not notified service standards, operational assignments, official case records, or guarantees.
 
-### Public portal
-| Page | Highlights |
-|---|---|
-| **Home** | Hero carousel (3 slides with wave divider), live counters, quick actions, resolution-rate ring, how-it-works, departments, district administration, FAQ preview, CTA band |
-| **Raise a Complaint** | 3-step flow: mobile OTP verification → complaint form (category, taluka, village, priority) → confirmation with complaint ID |
-| **Track Complaint** | Lookup by complaint ID + mobile, full status timeline, SLA info |
-| **Departments** | All 10 district departments with heads & coverage |
-| **About / Contact / FAQ / Terms / Privacy** | Full content pages incl. Know Jalgaon (facts, famous things and places to visit with real photographs), contact form, taluka office directory |
-| **Gallery** | Photo grid + video cards with fullscreen lightbox (keyboard arrows, continuous browsing); videos embed from YouTube |
-
-### Office dashboard (role-based)
-| Panel | Role | Features |
-|---|---|---|
-| **Dashboard overview** | All | KPI cards, complaint trend chart, status donut, dept-wise bars, recent complaints, notifications |
-| **Complaint Lookups** | All | Tabs: All / New / In Progress / Resolved / Re-opened / Closed / Rejected · filters · CSV export · manage modal with status actions + remark timeline |
-| **Escalated Complaints** | Admin / Dept | SLA-breached complaints, overdue badges, district-review actions |
-| **Department / Sub-Department / Post / User / Super-User Management** | Admin | Full CRUD: search, create/edit modals, delete confirm, pagination |
-| **Notifications** | All | Type filters (escalation / assignment / resolution / info), mark-read |
-| **Reports** | All | Period & dept filters, 4 charts, month-wise summary table, CSV export, print |
-| **Raise Complaint (Citizen Desk)** | Customer Care | Counter-assisted filing with mobile OTP |
-| **Profile** | All | Account details, notification preferences, change password |
-| **Auth** | All | Split-screen sign-in with demo accounts, forgot-password (email/mobile OTP), reset password |
-| **Topbar tools** | All | Dark/light theme toggle · A-/A/A+ font-size multiplier · EN/हिंदी/मराठी language switcher (all persisted) |
-
-> Privacy: complaint data is never listed publicly. Citizens can only view their own complaint and its full details through Track Complaint (complaint ID + registered mobile).
->
-> Branding: the official Jalgaon district seal is used as the favicon and across the header, dashboard sidebar and auth screens (transparent logo asset `public/images/jalgaon-logo.png`).
-
-## 🧭 Demo accounts
+## Demo sign-in
 
 | Role | Username | Password |
 |---|---|---|
-| Admin (District Collector) | `admin` | `admin123` |
-| Department User (PWD) | `officer` | `officer123` |
-| Customer Care | `care` | `care123` |
-| Super User (Additional Collector) | `super` | `super123` |
+| Demo administrator | `admin` | `admin123` |
+| Demo department user | `officer` | `officer123` |
+| Demo customer-care user | `care` | `care123` |
+| Demo reviewer | `super` | `super123` |
 
-## 🏛 District data
-- **15 talukas**: Jalgaon, Bhusawal, Chopda, Yawal, Raver, Muktainagar, Bodwad, Erandol, Dharangaon, Amalner, Parola, Pachora, Bhadgaon, Chalisgaon, Jamner
-- 10 departments, complaint categories, gram panchayats, taluka offices
-- All complaint/officer data is **sample data** for demonstration: no real citizen information.
+These credentials are intentionally public test fixtures and are **not secure**. Never deploy them or use them with real citizen or government data. The OTP step in the frontend is a mock interaction; no SMS is sent. A separately run development API may write a test OTP to its console and also has no SMS gateway configured.
 
-## 🛠 Tech stack (all latest stable, Dec 2026)
-- **React 19.3** + **Vite 8** (Rolldown): latest compiler & dev server
-- **Tailwind CSS 4**: CSS-first `@theme` design tokens (ocean/sunset/ink/sand palette), `bg-linear-*` gradients
-- **React Router 8**: declarative `BrowserRouter` SPA routing (public + private role-based)
-- **Recharts 3** analytics charts · **lucide-react** icons · **Inter Variable** font (bundled)
-- Modern React idioms: `createRoot`, `useSyncExternalStore` for the reactive store, no legacy APIs
-- Client-side mock store with `localStorage` persistence (create/update/delete work across panels)
+## District facts and official references
 
-## 🔌 API layer (same endpoints as the legacy backend)
-All network calls go through `src/services/` and hit the **exact same endpoints** as the old
-Vande-Matram backend: but with one clean pipeline instead of copy-pasted axios blocks:
+District profile values are labelled by source/year where applicable. The profile currently uses the published figure of 14 talukas, 9,892 km², and Census 2011 population/literacy figures. Gram Panchayat totals differ across district and Zilla Parishad sources, so the UI calls out that discrepancy rather than treating a conflicting figure as operational truth. Contact details should be rechecked on the linked official pages before reuse.
 
-- `httpClient.js`: base URL + timeout + auth cookie from **`.env`** (`VITE_API_BASE_URL`, …),
-  Bearer JWT (legacy `vandeMataramToken` cookie contract kept), AbortController timeouts,
-  uniform `ApiError`, session-expiry handling (`JWT_INVALID` → auto sign-out), and a graceful
-  **demo fallback** (`VITE_USE_MOCK_FALLBACK`) so the portal works fully even with the backend offline
-- `publicApi.js`: all `/public-portal/*` routes (OTP flows, raise-complaint, track-complaint,
-  counts, departments, files)
-- `officeApi.js`: all authenticated routes grouped by domain: `/user/*`, `/department/*`,
-  `/sub-department/*`, `/post-department/*`, `/user-department/*`, `/complaint-management/*`,
-  `/data-to-export/*` (CRUD, lookups, escalated, graphs, notifications, exports)
+- [Nagpur District Administration](https://nagpur.gov.in/)
+- [Nagpur district profile](https://nagpur.gov.in/about-district/)
+- [Nagpur Collector Office](https://nagpur.gov.in/divisions/collector-office/)
+- [Nagpur District contact directory](https://nagpur.gov.in/contact-us/)
+- [Divisional Commissioner, Nagpur](https://divcomnagpur.maharashtra.gov.in/en/)
+- [District tourist places](https://nagpur.gov.in/tourist-places/)
+- [District map page](https://nagpur.gov.in/map-of-district/)
 
-Legacy request payloads (`{ personalDetail, mobileNumber, complaintData }`) and response shape
-(`{ status: "SUCCESS", … }`) are preserved, so the existing backend works unchanged.
+The Divisional Commissioner and Nagpur District Collector are distinct offices. Their names are shown only as source-linked public reference information; their presence does not indicate authorship, commissioning, or endorsement of this prototype.
 
-## 🚀 Run locally
+## Artwork and attribution
+
+No third-party photographs or video thumbnails are bundled or displayed. The hero illustrations, logo and favicon are original local SVG artwork; place cards use original geometric layouts and icons from [`lucide-react`](https://lucide.dev/). See [`public/images/ATTRIBUTION.md`](public/images/ATTRIBUTION.md) for the asset inventory and third-party service notes. No third-party map or media embed is used by the public pages; external official-source links remain ordinary links.
+
+## Run locally
+
+Requires Node.js `^20.19.0` or `>=22.12.0`.
 
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # production build in dist/
-node scripts/smoke.mjs   # SSR smoke test of every route
+npm ci
+npm run dev
+npm run build
+npm run smoke
 ```
 
-## 📁 Structure
-```
-src/
-├── data/            # Jalgaon district data, mock dataset, client store
-├── context/         # Auth (demo, role-based)
-├── components/      # Shared UI kit (badges, tables, modals, timeline…) + public layout
-├── lib/             # cn(), date helpers
-├── pages/
-│   ├── public/      # Home, About, Contact, Departments, FAQ, Raise/Track, Register, Legal
-│   ├── auth/        # SignIn, ForgotPassword, ResetPassword
-│   └── dashboard/   # Overview, ComplaintsPanel, Escalated, CrudPanel, Notifications,
-│                    # Reports, RaiseComplaintCC, Profile
-└── scripts/smoke.mjs
-```
+The client runs at the Vite URL printed in the terminal. The smoke script server-renders the public and dashboard routes against synthetic test state.
+
+## Optional API-compatible backend
+
+The Express/Mongoose API in [`backend/`](backend/) preserves the legacy route and response contract. It is optional for the frontend demonstration. Seeded development records are synthetic; seeding is refused in production and requires both `NODE_ENV=development` and `ALLOW_DEMO_SEED=true`. Seeded passwords are public demo credentials, not deployable credentials.
+
+The backend binds to loopback (`127.0.0.1`) by default. Its OTP utility logs test OTPs in the server console; no SMS gateway is configured. Never connect this prototype to a production database, real authentication provider, government service, or live citizen dataset. Keep any API compatibility tests isolated to local development and synthetic fixtures.
+
+See [`backend/README.md`](backend/README.md) for API setup and constraints.
+
+## Stack and layout
+
+- React 19, Vite 8, React Router, Tailwind CSS 4, Recharts, and lucide-react.
+- Express 5/Mongoose backend with in-memory demo fallback and OpenAPI documentation.
+- `src/data/district.js`: district profile, contacts, source links, and talukas.
+- `src/data/nagpurContent.js` and `src/data/i18n.js`: Marathi/Hindi/English content.
+- `src/data/mock.js` and `src/data/store.js`: synthetic sample records and local prototype state.
+- `src/data/storageMigration.js`: copies benign language/theme/font preferences and removes legacy district-specific sessions and sample state.
+- `src/services/`: legacy API-compatible request adapters and synthetic fallbacks.
+- `public/sw.js`, `public/manifest.webmanifest`: prototype PWA metadata and cache behavior.
+
+## Safety checklist before any reuse
+
+1. Replace the prototype banner and legal copy only after a service is formally authorized and its operator, privacy notice, security, accessibility, and support channels are verified.
+2. Remove all demo credentials and synthetic records; configure real authentication, SMS, privacy, retention, audit, and grievance rules through an authorized service owner.
+3. Confirm each district fact, contact number, third-party link, and asset right directly with its authoritative owner.
+4. Never treat the current workflow timing, mapping, dashboard, IDs, messages, or outcomes as government decisions.

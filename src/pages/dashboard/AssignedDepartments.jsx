@@ -1,52 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Link } from "react-router";
-import { Building2, Inbox, ArrowRight, ShieldCheck, Network, RefreshCcw, Users } from "lucide-react";
-import { officeApi } from "../../services/officeApi";
+import { Building2, Inbox, ArrowRight, ShieldCheck, Network, Users } from "lucide-react";
 import { list } from "../../data/store";
 import { departments as mockDepartments } from "../../data/mock";
 import { useAuth } from "../../context/AuthContext";
 import { clsx } from "../../lib/cn";
-import { EmptyState, Toast } from "../../components/ui";
 
 const tones = ["from-royal-500 to-royal-700", "from-flame-400 to-flame-500", "from-emerald-500 to-emerald-600", "from-violet-500 to-violet-600", "from-sky-500 to-sky-600", "from-ink-500 to-ink-700"];
 
 export default function AssignedDepartments() {
   const { user } = useAuth();
   const complaints = list("complaints");
-  const [departments, setDepartments] = useState(mockDepartments);
-  const [source, setSource] = useState("demo");
-  const [loading, setLoading] = useState(true);
-  const [toast, setToast] = useState(null);
-
-  // load departments in the super user's access scope (legacy:
-  // GET /department/get-user-access-wise-departments) with demo fallback
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const res = await officeApi.department.getUserAccessWise();
-        const d = res?.data || {};
-        const rows = d.departmentList || d.departments || d.result || (Array.isArray(d.data) ? d.data : null);
-        if (alive && Array.isArray(rows) && rows.length) {
-          setDepartments(rows);
-          setSource("live");
-        }
-      } catch {
-        /* demo fallback already in place */
-      } finally {
-        if (alive) setLoading(false);
-      }
-    })();
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2400);
-    return () => clearTimeout(t);
-  }, [toast]);
+  const departments = mockDepartments;
 
   const statFor = (name) => {
     const rows = complaints.filter((c) => c.department === name || c.department?.startsWith(name.slice(0, 12)));
@@ -59,29 +24,21 @@ export default function AssignedDepartments() {
 
   return (
     <div className="space-y-6">
-      <Toast toast={toast} onClose={() => setToast(null)} />
-
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-ink-900">
             <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-royal-50 text-royal-600">
               <Building2 size={21} />
             </span>
-            Assigned Departments
+            Sample department scope
           </h1>
           <p className="mt-1 text-sm text-ink-500">
-            Departments under your oversight as <b>{user?.designation || "Super User"}</b>: cross-department
-            complaint visibility and escalation review.
+            Fictional department list and complaint counts for the <b>{user?.designation || "demo reviewer"}</b> role. No real access scope or district review is represented.
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
-          <span className={clsx("chip", source === "live" ? "bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200" : "bg-amber-50 text-amber-600 ring-1 ring-amber-200")}>
-            <ShieldCheck size={13} /> {source === "live" ? "Live from backend" : "Demo scope (backend offline)"}
-          </span>
-          <button className="btn-ghost btn-sm" onClick={() => window.location.reload()}>
-            <RefreshCcw size={14} /> Refresh
-          </button>
-        </div>
+        <span className="chip bg-amber-50 text-amber-700 ring-1 ring-amber-200">
+          <ShieldCheck size={13} /> Local synthetic fixtures only
+        </span>
       </div>
 
       {/* summary strip */}
@@ -92,7 +49,7 @@ export default function AssignedDepartments() {
           </div>
           <div>
             <p className="text-2xl font-bold text-ink-900">{departments.length}</p>
-            <p className="text-sm text-ink-500">Departments in scope</p>
+            <p className="text-sm text-ink-500">Sample departments</p>
           </div>
         </div>
         <div className="card flex items-center gap-4 p-5">
@@ -103,7 +60,7 @@ export default function AssignedDepartments() {
             <p className="text-2xl font-bold text-ink-900">
               {departments.reduce((n, d) => n + statFor(d.name || d.departmentName).open, 0)}
             </p>
-            <p className="text-sm text-ink-500">Open complaints in scope</p>
+            <p className="text-sm text-ink-500">Open sample records</p>
           </div>
         </div>
         <div className="card flex items-center gap-4 p-5">
@@ -112,9 +69,9 @@ export default function AssignedDepartments() {
           </div>
           <div>
             <p className="text-2xl font-bold text-ink-900">
-              {departments.reduce((n, d) => n + (Number(d.talukas) || 9), 0)}
+              14
             </p>
-            <p className="text-sm text-ink-500">Taluka units covered</p>
+            <p className="text-sm text-ink-500">District talukas · not coverage reports</p>
           </div>
         </div>
       </div>
@@ -135,7 +92,7 @@ export default function AssignedDepartments() {
                 </span>
               </div>
               <h3 className="mt-4 font-bold text-ink-900">{name}</h3>
-              <p className="mt-1 text-sm text-ink-500">{d.head || "Department head"} · {d.talukas || 9} talukas</p>
+              <p className="mt-1 text-sm text-ink-500">{d.head || "Demo role"} · example coverage: {d.talukas || 14} talukas</p>
 
               <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-sand-50 p-3.5 text-center">
                 <div>
@@ -160,19 +117,9 @@ export default function AssignedDepartments() {
         })}
       </div>
 
-      {loading && (
-        <div className="card">
-          <EmptyState icon={Building2} title="Loading assigned departments…" text="Fetching your access scope from the backend." />
-        </div>
-      )}
-
-      <div className="rounded-2xl border border-royal-100 bg-royal-50/50 p-5">
-        <p className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-600">
-          <ShieldCheck size={18} className="mt-0.5 shrink-0 text-emerald-500" />
-          Super users see complaints across every department in their scope. Escalated (SLA-breached)
-          complaints from these departments are queued in <b>Escalated Review</b> for district-level
-          disposition: mirroring the weekly District Grievance Redressal Committee process.
-        </p>
+      <div role="note" className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900">
+        These fictional departments, routing examples and local counts do not represent official assignments,
+        committee activity, service performance, or district action.
       </div>
     </div>
   );

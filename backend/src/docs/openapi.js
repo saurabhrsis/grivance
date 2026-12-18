@@ -1,5 +1,5 @@
 /**
- * OpenAPI 3.0 spec for the Vande Mataram Grievance API.
+ * OpenAPI 3.0 spec for the Nagpur Grievance Workflow Prototype API.
  *
  * The endpoint table mirrors src/routes/index.js one-to-one (101 mounted
  * endpoints / 97 unique slugs). Every response keeps the legacy envelope
@@ -392,19 +392,19 @@ for (const [slug, summary] of exportsGet) {
 export const openApiSpec = {
   openapi: "3.0.3",
   info: {
-    title: "Vande Mataram Grievance API",
+    title: "Nagpur Grievance Prototype API",
     version: "2.0.0",
     description: [
-      "Jalgaon district Public Grievance Redressal API (Mongoose edition).",
+      "Nagpur District grievance-redressal prototype API (Express + Mongoose). Sample records and responses are for demonstration only; this is not an official government service.",
       "",
       "**Response envelope** (legacy compatible): every JSON response is `{ status: \"SUCCESS\" | \"FAILED\", message, ... }`.",
       "Business failures are answered with **HTTP 200 + status: FAILED** (legacy quirk preserved for frontend compatibility).",
       "",
-      "**Auth**: `POST /user/login` returns `jwtToken`; send it as `Authorization: Bearer <token>` or the `vandeMataramToken` cookie.",
+      "**Auth**: `POST /user/login` returns `jwtToken`; send it as `Authorization: Bearer <token>` or the `ngpPrototypeToken` cookie.",
       "",
       "**File uploads**: `raise-complaint` and the five complaint actions (`assign/resolve/re-open/reject/close-complaint`) accept multipart/form-data with up to **2 files** (PDF, images, DOC/DOCX, max 5 MB each) in any file field. JSON bodies remain supported when no file is attached. Uploaded files are served via `GET /public-portal/get-file?fileName=...`.",
       "",
-      "**SLA**: every complaint is resolved within **30 days**; stalled complaints auto-escalate after 7 days.",
+      "**Illustrative timing only**: this API defines no official SLA or resolution guarantee. Any displayed 30-day timeline or development escalation job is a mechanics example over synthetic data; no government office or real officer is notified by this prototype.",
     ].join("\n"),
   },
   servers: [
@@ -416,7 +416,7 @@ export const openApiSpec = {
   components: {
     securitySchemes: {
       bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
-      cookieAuth: { type: "apiKey", in: "cookie", name: "vandeMataramToken" },
+      cookieAuth: { type: "apiKey", in: "cookie", name: "ngpPrototypeToken" },
     },
     schemas: {
       ApiResponse: envelope(),

@@ -1,7 +1,7 @@
 {
-  "name": "Jalgaon Grievance Portal · जनसमाधान",
-  "short_name": "जनसमाधान",
-  "description": "Jalgaon district Public Grievance Redressal System, the Banana City of India. Raise, track and resolve citizen complaints. Every complaint resolved within 30 days.",
+  "name": "Nagpur District Grievance Prototype · जनसमाधान",
+  "short_name": "जनसमाधान · नागपूर",
+  "description": "Independent demonstration prototype for a Nagpur District grievance workflow. Sample complaints and statistics only; not an official government service.",
   "lang": "mr",
   "dir": "ltr",
   "start_url": "/",
@@ -12,51 +12,16 @@
   "orientation": "any",
   "background_color": "#f6f7fb",
   "theme_color": "#2850e0",
-  "categories": ["government", "productivity", "utilities"],
+  "categories": ["productivity", "utilities"],
   "icons": [
-    {
-      "src": "/icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icons/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/icons/apple-touch-icon-180.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/apple-touch-icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ],
   "shortcuts": [
-    {
-      "name": "तक्रार नोंदवा · Raise Complaint",
-      "short_name": "Raise",
-      "url": "/raise-complaint",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "तक्रार ट्रॅक करा · Track Complaint",
-      "short_name": "Track",
-      "url": "/track-complaint",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "अधिकारी डॅशबोर्ड · Officer Dashboard",
-      "short_name": "Dashboard",
-      "url": "/dashboard",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
-    }
+    { "name": "तक्रार नोंदवा · Raise a sample complaint", "short_name": "Raise", "url": "/raise-complaint", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "तक्रार ट्रॅक करा · Track sample", "short_name": "Track", "url": "/track-complaint", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "डेमो डॅशबोर्ड · Demo Dashboard", "short_name": "Dashboard", "url": "/dashboard", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
